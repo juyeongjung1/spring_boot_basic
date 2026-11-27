@@ -1628,7 +1628,7 @@ public class Sample5 extends HttpServlet {
 
 ::: {#p090-b03 .paragraph}
 
-[この節では「]{.s009}[SELECT \* FROM WHERE id = ?]{.s007}[」&#32;]{.s009}[の&#32;]{.s009}[SQL]{.s007}[&#32;文のような、主キーを使った条件検]{.s009}\
+[この節では「]{.s009}[SELECT \* FROM product WHERE id = ?]{.s007}[」&#32;]{.s009}[の&#32;]{.s009}[SQL]{.s007}[&#32;文のような、主キーを使った条件検]{.s009}\
 [索の仕方について説明します。]{.s009}
 
 :::
@@ -2089,7 +2089,7 @@ public interface ProductRepository extends JpaRepository<Product, Integer>{
 ::: {#p097-b05 .paragraph}
 
 [findBy 列名 のメソッドを定義する際に注意しないといけないのは、]{.s038}[エンティティに定義され]{.s031}\
-[ているフィール名と列名に1 文字でも誤字があったら、アプリケーションが起動しなくなります]{.s031}\
+[ているフィールド名と列名に1 文字でも誤字があったら、アプリケーションが起動しなくなります]{.s031}\
 [ので、特にリポジトリを定義する時は、小文字・大文字や誤字に注意しましょう。]{.s038}
 
 :::
@@ -3481,7 +3481,7 @@ public String insertProduct2(ProductForm productForm, Model model) {
 
 ::: {#p121-b05 .paragraph}
 
-[上記のコードは、単純の分岐ですが、登録と更新を一つにまとめることができるので、開発効]{.s009}\
+[上記のコードは、単純な分岐ですが、登録と更新を一つにまとめることができるので、開発効]{.s009}\
 [率を高めることができます。]{.s009}
 
 :::
@@ -3997,7 +3997,7 @@ public interface ProductService {
 ::: {#p129-b05 .paragraph}
 
 [・7 行目： implements ProductService]{.s011}\
-[前の手順で作成たサービスインターフェースと繋げるために、implements します。]{.s009}
+[前の手順で作成したサービスインターフェースと繋げるために、implements します。]{.s009}
 
 :::
 

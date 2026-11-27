@@ -1141,15 +1141,16 @@
 <use data-text="t" xlink:href="#font_16_87" transform="matrix(11.039667,0,0,-11.040052,40.864198,19.648728)" fill="#262626" />
 <use data-text="s" xlink:href="#font_16_86" transform="matrix(11.039667,0,0,-11.040052,45.567098,19.648728)" fill="#262626" />
 <use data-text="t" xlink:href="#font_16_87" transform="matrix(11.039667,0,0,-11.040052,51.638914,19.648728)" fill="#262626" />
-<use data-text="a" xlink:href="#font_16_68" transform="matrix(11.039667,0,0,-11.040052,56.341814,19.648728)" fill="#262626" />
-<use data-text="p" xlink:href="#font_16_83" transform="matrix(11.039667,0,0,-11.040052,63.296804,19.648728)" fill="#262626" />
+<use data-text="r" xlink:href="#font_16_85" transform="matrix(11.039667,0,0,-11.040052,56.341814,19.648728)" fill="#262626" />
+<use data-text="a" xlink:href="#font_16_68" transform="matrix(11.039667,0,0,-11.040052,61.5274388,19.648728)" fill="#262626" />
+<use data-text="p" xlink:href="#font_16_83" transform="matrix(11.039667,0,0,-11.040052,68.4824288,19.648728)" fill="#262626" />
 </g>
 <g clip-path="url(#clip_70)">
-<use data-text="の" xlink:href="#font_21_23768" transform="matrix(11.039667,0,0,-11.040052,70.63002,19.648728)" fill="#262626" />
-<use data-text="導" xlink:href="#font_21_2833" transform="matrix(11.039667,0,0,-11.040052,80.753398,19.648728)" fill="#262626" />
-<use data-text="入" xlink:href="#font_21_2507" transform="matrix(11.039667,0,0,-11.040052,91.79307,19.648728)" fill="#262626" />
-<use data-text="方" xlink:href="#font_21_2509" transform="matrix(11.039667,0,0,-11.040052,102.83273,19.648728)" fill="#262626" />
-<use data-text="法" xlink:href="#font_21_2535" transform="matrix(11.039667,0,0,-11.040052,113.91656,19.648728)" fill="#262626" />
+<use data-text="の" xlink:href="#font_21_23768" transform="matrix(11.039667,0,0,-11.040052,75.8156448,19.648728)" fill="#262626" />
+<use data-text="導" xlink:href="#font_21_2833" transform="matrix(11.039667,0,0,-11.040052,85.9390228,19.648728)" fill="#262626" />
+<use data-text="入" xlink:href="#font_21_2507" transform="matrix(11.039667,0,0,-11.040052,96.9786948,19.648728)" fill="#262626" />
+<use data-text="方" xlink:href="#font_21_2509" transform="matrix(11.039667,0,0,-11.040052,108.0183548,19.648728)" fill="#262626" />
+<use data-text="法" xlink:href="#font_21_2535" transform="matrix(11.039667,0,0,-11.040052,119.1021848,19.648728)" fill="#262626" />
 </g>
 <g clip-path="url(#clip_71)">
 <use data-text="◼" xlink:href="#font_72_132" transform="matrix(11.999638,0,0,-12.000057,18.407593,41.77884)" fill="#5c5c5c" />

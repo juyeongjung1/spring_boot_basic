@@ -354,7 +354,7 @@ public class Category {
 ::: {#p199-b08 .paragraph}
 
 [@OneToMany アノテーションには&#32;]{.s009}[mappedBy 属性]{.s010}[があります。この属性は、後述する]{.s009}\
-[Product エンティティに定義されるフィール名を記載します。Product エンティティの説明の後]{.s009}\
+[Product エンティティに定義されるフィールド名を記載します。Product エンティティの説明の後]{.s009}\
 [に、再度ご確認ください。]{.s009}
 
 :::
@@ -2127,7 +2127,7 @@ productRepository.findByNameLikeOrCategoryNameLikeOrDescriptionLikeOrBrandLikeOr
 
 :::
 
-![スライド](assets/p225-f16.svg){#p225-f16}
+![スライド](assets/p225-f16-revised.svg){#p225-f16}
 
 ::: {#p225-b02 .heading}
 

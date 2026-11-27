@@ -8,19 +8,26 @@
   "all_chapter_to_assembly_text_pages_verified": true,
   "uri_annotations_verified": 65,
   "maximum_uri_coordinate_delta_pt": 0.0,
-  "pdf_sha256": "c81173dd2e3d66f43681a2a13e473f82d3069a449032a190c366b86bbc1d0643",
-  "verification": "docs/textbook/verification.md#第5版の表記と開きかぎ括弧",
+  "pdf_sha256": "eaeef11a519f31c79f72d094035f71864f56656de14f8007dcd710139c91fa88",
+  "verification": "docs/textbook/verification.md#第三者レビューで確認した本文の校正",
   "reviewed_pages": [
-    1,
-    24,
+    37,
     41,
-    90,
-    332,
-    334,
-    335,
-    336,
-    338,
-    343,
+    45,
+    50,
+    58,
+    67,
+    105,
+    113,
+    141,
+    150,
+    171,
+    205,
+    236,
+    266,
+    288,
+    289,
+    325,
     352
   ],
   "chapter_page_counts": {
@@ -42,40 +49,37 @@
   "index_entries": 219,
   "index_internal_links_verified": 483,
   "print_layout": {
-    "introduction_page": 7,
     "blank_pages": [
       70,
       160,
       198
     ],
-    "colophon_page": 352
+    "colophon_page": 352,
+    "introduction_page": 7
   },
   "page_comparison": {
-    "base_commit": "65ecdea",
+    "base_commit": "67678d9",
     "changed_pages": [
-      1,
-      24,
+      37,
       41,
-      90,
-      332,
-      334,
-      335,
-      336,
-      338,
-      343,
+      45,
+      50,
+      58,
+      67,
+      105,
+      113,
+      141,
+      150,
+      171,
+      205,
+      236,
+      266,
+      288,
+      289,
+      325,
       352
     ],
-    "identical_pages": 341,
+    "identical_pages": 334,
     "section_start_pages_match": true
-  },
-  "opening_quotes": {
-    "checked": 217,
-    "corrected_by_page": {
-      "332": 1,
-      "334": 1,
-      "335": 2,
-      "336": 1,
-      "338": 1
-    }
   }
 }

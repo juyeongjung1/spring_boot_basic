@@ -901,7 +901,7 @@
       {
         "line_label": "10 行目",
         "code": "    社員番号 ：<span th:text = \"${user.id}\"></span><br>",
-        "meaning": "この部分はThymeleaf 独自のスクレプト文法の一つの、th:text 属性を使用しています。\n\nController からModel に格納した「user」というキーの後ろに、「.フィールド名」を記載すること\nで、id の値を出力できます。\n例えば、user.id が1234 であれば、出力は<span>1234</span>となります。",
+        "meaning": "この部分はThymeleaf 独自のスクリプト文法の一つの、th:text 属性を使用しています。\n\nController からModel に格納した「user」というキーの後ろに、「.フィールド名」を記載すること\nで、id の値を出力できます。\n例えば、user.id が1234 であれば、出力は<span>1234</span>となります。",
         "source_ids": [
           "p060-b06",
           "p060-b07",
@@ -929,7 +929,7 @@
             "start": 0,
             "end": 49,
             "role": "meaning",
-            "text": "この部分はThymeleaf 独自のスクレプト文法の一つの、th:text 属性を使用しています。"
+            "text": "この部分はThymeleaf 独自のスクリプト文法の一つの、th:text 属性を使用しています。"
           },
           {
             "source_id": "p060-b08",
@@ -954,7 +954,7 @@
       "p060-b04": "・2 行目 <html xmlns:th=\"http://www.thymeleaf.org\">",
       "p060-b05": "10 行と、11 行には、th:text というthymeleaf 固有の属性が登場していますが、そのためには、\n予め宣言をする必要があります。",
       "p060-b06": "・10 行目 <span th:text = \"${user.id}\"></span>",
-      "p060-b07": "この部分はThymeleaf 独自のスクレプト文法の一つの、th:text 属性を使用しています。",
+      "p060-b07": "この部分はThymeleaf 独自のスクリプト文法の一つの、th:text 属性を使用しています。",
       "p060-b08": "Controller からModel に格納した「user」というキーの後ろに、「.フィールド名」を記載すること\nで、id の値を出力できます。\n例えば、user.id が1234 であれば、出力は<span>1234</span>となります。"
     },
     "source_pages": [
@@ -2565,7 +2565,7 @@
       {
         "line_label": "7 行目",
         "code": "public class ProductServiceImpl implements ProductService{",
-        "meaning": "前の手順で作成たサービスインターフェースと繋げるために、implements します。",
+        "meaning": "前の手順で作成したサービスインターフェースと繋げるために、implements します。",
         "source_ids": [
           "p129-b05"
         ],
@@ -2596,9 +2596,9 @@
           {
             "source_id": "p129-b05",
             "start": 33,
-            "end": 76,
+            "end": 77,
             "role": "meaning",
-            "text": "前の手順で作成たサービスインターフェースと繋げるために、implements します。"
+            "text": "前の手順で作成したサービスインターフェースと繋げるために、implements します。"
           }
         ],
         "word_paragraph_breaks": [],
@@ -2610,7 +2610,7 @@
       "p129-b02": "・6 行目： @RequiredArgsConstructor",
       "p129-b03": "3.3.1「依存性の注入」の【依存性の注入方法③】でご紹介した書き方です。",
       "p129-b04": "9-10 行目のコードと連携します。\n単体テストのしやすさのために、サービス実装クラスではこの方法が推奨されます。",
-      "p129-b05": "・7 行目： implements ProductService\n前の手順で作成たサービスインターフェースと繋げるために、implements します。"
+      "p129-b05": "・7 行目： implements ProductService\n前の手順で作成したサービスインターフェースと繋げるために、implements します。"
     },
     "source_pages": [
       129
