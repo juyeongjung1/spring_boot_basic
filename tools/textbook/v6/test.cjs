@@ -18,6 +18,21 @@ async function open(name) {
   return page;
 }
 
+test('見本の17枚と41ページがOfficeの表示順と一致し、各目次が該当ページを指す', async () => {
+  const [slides, book] = await Promise.all([open('sample-slides'), open('sample-book')]);
+  assert.equal(await slides.locator('.slide').count(), 17);
+  assert.equal(await slides.locator('.slide').nth(9).getAttribute('id'), 'slide-topic');
+  assert.equal(await slides.locator('.icons img').count(), 8);
+  assert.equal(await book.locator('.paper').count(), 41);
+  assert.equal(await book.locator('.bibliography > div').count(), 17);
+  const links = await book.locator('.contents-line').evaluateAll(rows => rows.map(a => [
+    a.firstElementChild.textContent, document.querySelector(a.hash).querySelector('main').textContent
+  ]));
+  assert.equal(links.length, 23);
+  for (const [label, content] of links) assert.ok(content.includes(label), label);
+  await Promise.all([slides.close(), book.close()]);
+});
+
 test('画面サイズとキー操作を変えても16:9のスライドを1枚だけ表示する', async () => {
   const page = await open('slides');
   const slides = page.locator('.slide');

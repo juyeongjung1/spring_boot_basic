@@ -1,0 +1,54 @@
+/* テンプレートの説明図と空欄。完成した教材には読み込まない。 */
+.slide.blank::before { display: none; }
+.slide :is(.icons, .course-map) {
+  position: absolute;
+  inset: -75.7px 0 0 -45.38px;
+  margin-top: 0;
+}
+.slide .icons img { position: absolute; width: 96px; height: 96px; }
+.slide .course-map p {
+  position: absolute;
+  left: 414px;
+  width: 453px;
+  height: 97px;
+  border: 3px solid var(--gray);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: 28pt;
+  padding-top: 6px;
+  background: white;
+}
+.slide .course-map p:first-child { top: 103px; height: 141px; }
+.slide .course-map p:nth-child(2) { top: 312px; background: #fbdcd2; border-color: var(--brand); }
+.slide .course-map p:nth-child(n+3) { left: 184px; top: 568px; width: 381px; }
+.slide .course-map p:last-child { left: 716px; }
+.slide .course-map::before, .slide .course-map::after { position: absolute; content: ""; }
+.slide .course-map::before { top: 244px; left: 638px; height: 242px; border-left: 5px solid var(--gray); }
+.slide .course-map::after { left: 372px; top: 486px; width: 527px; height: 77px;
+  border: 5px solid var(--gray); border-bottom: none; }
+
+.paper .placeholder { height: 235.5pt; margin-top: -5.3pt; }
+.paper .subsection + .placeholder { margin-top: -2.4pt; }
+.paper main > p > :is(.para, .continuation, .step-continuation) { display: block; }
+.paper .continuation.level2 { margin-left: 63.5pt; }
+.paper .continuation.level3 { margin-left: 85pt; }
+.paper .bullet.level4 { margin-left: 91pt; padding-left: 14pt; }
+.paper .bullet.level4::before { top: .7em; width: .28em; height: .28em; border-radius: 50%; }
+.paper .continuation.level4 { margin-left: 105pt; }
+.paper .bullet.level5 { margin-left: 106pt; padding-left: 14pt; }
+.paper .bullet.level5::before { top: .74em; width: .28em; height: .28em; transform: rotate(45deg); }
+.paper .continuation.level5 { margin-left: 120pt; }
+.paper p + p:has(.para) { margin-top: 6pt; }
+.paper p:has(.continuation) + p:has(.para) { margin-top: 9pt; }
+.paper .step { padding-left: 21pt; }
+.paper .step.level2, .paper .step-continuation { margin-left: 21pt; }
+.paper .step.level3 { margin-left: 44pt; }
+.paper .step.level4, .paper .step-continuation.level3 { margin-left: 66pt; }
+.paper .step.level5 { margin-left: 88pt; }
+.paper .index-area { margin-top: 17pt; }
+.paper.references + .paper > footer { top: calc(277mm - 12.2pt); }
+.paper .bibliography { display: grid; grid-template-rows: repeat(10, 61.5pt); grid-auto-flow: column;
+  grid-auto-columns: 1fr; gap: 0 21pt; padding-top: 16.8pt; font: 9pt/18pt var(--mincho); }
+.paper .bibliography p:first-child { padding-bottom: 1.5pt; border-bottom: .5pt solid; margin-inline: -1.4pt; padding-inline: 1.4pt; }
+.paper.divider.second-exercise .title-line { bottom: 474.8pt; }

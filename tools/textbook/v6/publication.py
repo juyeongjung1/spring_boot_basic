@@ -2,7 +2,7 @@
 from html import escape
 import re
 
-from .template import ASSETS, DOCS, document, markdown_html, read_slides, slide
+from .template import ASSETS, DOCS, document, markdown_html, page, read_slides, slide
 
 
 def heading(text):
@@ -55,6 +55,24 @@ PUBLISHER = ('<div class="publisher"><span class="author">著　 者<br>発行�
 REPLACEMENT = '落丁本、乱丁本はお取り替えいたします。'
 
 
+def slide_trademarks():
+    return '<h3>商標</h3>' + markdown_html(ASSETS / 'slide-trademarks.md')
+
+
+def slide_credits(meta):
+    publisher = PUBLISHER.replace('号<br>住友', '号 住友').replace(' 27階', ' ２７階')
+    return ('<div class="columns"><div class="column">' + meta['history'] + '</div>'
+            '<div class="column wide">' + NOTICE + publisher + '</div></div>'
+            f'<p class="copyright">{REPLACEMENT}<br>{meta["copyright"]}</p>')
+
+
+def book_credits(meta):
+    return page('<div class="colophon"><div class="row notice"><div>' + escape(meta['title']) + '<br>' +
+                escape(meta['subtitle']).replace(' 演習ガイド', '<br>演習ガイド') + '</div>' + NOTICE + '</div><div class="row publication">' +
+                meta['history'] + PUBLISHER + '</div><div class="row copyright"><div>' + REPLACEMENT +
+                '<br>' + meta['copyright'] + '</div><span>' + escape(meta['code']) + '</span></div></div>', 'back')
+
+
 def agenda(nodes):
     sections = []
     for node in nodes.values():
@@ -78,7 +96,7 @@ def make_deck(chapters, meta):
         return html
 
     add('cover', escape(meta['title']), f'<p>{escape(meta["code"])}</p><p>{escape(meta["subtitle"])}</p>', 'cover')
-    add('trademarks', '', '<h3>商標</h3>' + meta['marks'], 'trademarks')
+    add('trademarks', '', slide_trademarks(), 'trademarks')
     add('intro', 'はじめに', '<ul><li>コースの目標</li><li>コースの概要</li><li>コースの位置付け</li><li>テキストの構成</li></ul>')
     for chapter, (nodes, figures, order) in chapters.items():
         if chapter.isdecimal():
@@ -100,9 +118,6 @@ def make_deck(chapters, meta):
     originals.add('structure')
     if source or originals != embedded.keys():
         raise ValueError(f'スライドと図版の対応が不正です {source.keys()} / {originals ^ embedded.keys()}')
-    credits = ('<div class="columns"><div class="column">' + meta['history'] + '</div>'
-               '<div class="column wide">' + NOTICE + PUBLISHER + '</div></div>'
-               f'<p class="copyright">{REPLACEMENT}<br>{meta["copyright"]}</p>')
-    add('credits', '', credits, 'credits')
+    add('credits', '', slide_credits(meta), 'credits')
     add('closing', '', '', 'closing')
     return document(meta['title'], ''.join(slides), deck=True), embedded

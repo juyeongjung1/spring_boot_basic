@@ -18,7 +18,7 @@ def data_url(path):
     return 'data:image/' + mime + ';base64,' + base64.b64encode(path.read_bytes()).decode()
 
 
-def document(title, body, deck=False):
+def document(title, body, deck=False, sample=False):
     css = (HERE / 'slides.css').read_text('utf-8')
     for name in ('corner.png', 'rule.png'):
         css = css.replace(f'url({name})', f'url({data_url(ASSETS / name)})')
@@ -27,6 +27,8 @@ def document(title, body, deck=False):
         script = '<script>' + (HERE / 'deck.js').read_text('utf-8') + '</script>'
     else:
         css += (HERE / 'book.css').read_text('utf-8') + (HERE / 'body.css').read_text('utf-8')
+    if sample:
+        css += (HERE / 'sample.css').read_text('utf-8')
     return ('<!doctype html>\n<html lang="ja"><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{escape(title)}</title><style>{css}</style>\n'
@@ -57,6 +59,8 @@ def read_slides(path):
 
 
 def slide(ident, title, content, kind='', number=None):
+    if kind == 'blank':
+        return f'<article class="slide blank" id="slide-{ident}"><div class="content"></div></article>\n'
     logo = '' if kind in ('credits', 'trademarks') else '<img class="logo" alt="TRAINOCATE" src="' + data_url(ASSETS / 'logo.svg') + '">'
     heading = '' if kind in ('credits', 'trademarks', 'closing') else f'<h2>{title}</h2>'
     folio = f'<span class="folio">{number}</span>' if number and not kind else ''

@@ -4,7 +4,7 @@
 
 ## 現行版 v6.0.1
 
-[Word・PowerPointに合わせた見本と書式](templates/v6.0.1/README.md) を使い、Markdownから投影用のスライドと、A4縦の本文教材・演習ガイドを生成します。
+[Word・PowerPointに合わせた見本と書式](templates/v6.0.1/README.md) を使い、Markdownから投影用のスライドと、A4縦の本文教材・演習ガイドを生成します。[原本と再現版の照合画面](../../output/html/v6.0.1/comparison.html) で見本の全58ページを比較できます。
 
 | 教材 | ブラウザー版 | 配布・印刷用 |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ HTMLはローカルに保存してMicrosoft Edgeで開きます。スライド�
 ### 編集と再生成
 
 - [slides.md](slides.md) が全スライドの本文です。レベル2の見出しで区切り、図版IDで各章の `chapter.md` と対応させます。65枚すべてを16:9で組み直し、前付に「テキストの構成」を追加しています。章の概要と章のまとめには、同じ節見出しを順番に使います。章扉の目標、表紙のタイトルとテキストコード、奥付の版・発行日は各冊の原稿から取得します。
-- [テキストの表記](chapters/front/notation.md) と [商標](templates/v6.0.1/trademarks.md) はv6.0.1の共通書式です。各章の `baseline.md` と旧版の図は比較のために保存します。新しい冊子のスライドは投影用と同じHTMLを使います。
+- [テキストの表記](chapters/front/notation.md) と 商標（[冊子用](templates/v6.0.1/trademarks.md)・[投影用](templates/v6.0.1/slide-trademarks.md)）はv6.0.1の共通書式です。各章の `baseline.md` と旧版の図は比較のために保存します。新しい冊子のスライドは投影用と同じHTMLを使います。
 - 章扉と付録扉は奇数ページ、奥付は最終偶数ページです。本文の目次は見出し、[索引](index.md) は原稿内のIDから実際の参照先を計算します。改ページ後にしおりとリンクを付けます。
 
 Windows、Python 3.12、Pandoc 3.9、Node.js 20以上、Microsoft Edgeと[指定フォント](templates/v6.0.1/README.md) を使います。リポジトリ直下で初回のみ依存関係を用意します。

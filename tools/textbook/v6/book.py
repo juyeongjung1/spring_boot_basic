@@ -11,7 +11,7 @@ from build import plain_symbols, typographic_parts
 from code_geometry import FILE_LABEL
 from figure_numbers import figure_numbers
 from links import URL
-from .publication import NOTICE, PUBLISHER, REPLACEMENT, cover_data, heading
+from .publication import book_credits, cover_data, heading
 from .template import DOCS, divider, document, frame, page, title_page, markdown_html
 
 
@@ -265,8 +265,5 @@ def book(collection, chapters, meta, slides):
     body += [chapter_body(k, data, slides) for k, data in chapters.items() if k not in ('ex-front', 'ex-back')]
     if 'index' in collection:
         body.append(index_html(DOCS / 'index.md', chapters))
-    body.append(page('<div class="colophon"><div class="row notice"><div>' + escape(meta['title']) + '<br>' +
-                     escape(meta['subtitle']).replace(' 演習ガイド', '<br>演習ガイド') + '</div>' + NOTICE + '</div><div class="row publication">' +
-                     meta['history'] + PUBLISHER + '</div><div class="row copyright"><div>' + REPLACEMENT +
-                     '<br>' + meta['copyright'] + '</div><span>' + escape(meta['code']) + '</span></div></div>', 'back'))
+    body.append(book_credits(meta))
     return document(collection['title'], '\n'.join(body))

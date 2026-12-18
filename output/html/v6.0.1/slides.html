@@ -190,22 +190,23 @@ a:visited { color: #9e4f7d; }
 .slide.chapter li:nth-child(n+4) { padding-right: 180px; }
 .slide:is(.closing, .trademarks, .credits)::before { display: none; }
 .slide.closing .logo { left: 265.24px; top: 291.59px; width: 749.53px; }
-.slide.trademarks .content { top: auto; bottom: 35px; font: 11.35pt/15.1px var(--gothic); }
+.slide.trademarks .content { top: auto; bottom: 35px; font: 10.5pt/15.1px var(--gothic); }
+.slide.trademarks sup, .paper.marks sup { vertical-align: .45em; font-size: 65%; line-height: 0; }
 .slide.trademarks .content > ul { margin-top: 13px; }
 .slide.trademarks .content > p { margin-top: 0; }
 .slide.trademarks h3 { font-size: 12pt; }
 .slide.trademarks li { padding-left: 18px; margin: 0; }
-.slide.credits .content { top: 366px; font: 15pt/1.15 var(--gothic); }
-.slide.credits .columns { display: grid; grid-template-columns: 502px auto; }
+.slide.trademarks li::before { left: .5px; top: .25em; }
+.slide.credits .content { top: 366px; font: 14pt/1.2 var(--gothic); }
+.slide.credits .columns { display: grid; grid-template-columns: 501px auto; }
 .slide.credits .editions > div { display: grid; grid-template-columns: 227px 75px auto; }
-.slide.credits strong { display: inline-block; margin-bottom: 10px; }
-.slide.credits .publisher { position: relative; margin: 26px 0 0 75px; }
-.slide.credits .author { position: absolute; left: -75px; top: -10px; }
-.slide.credits .address { margin-top: 19px; font-size: 14.25pt; }
-.slide.credits .address br:nth-child(2) { display: none; }
-.slide.credits .web { color: inherit; text-decoration: none; }
-.slide.credits .editions { font-size: 13pt; line-height: 1.5; }
-.slide.credits .copyright { position: absolute; bottom: 6px; font-size: 16pt; line-height: 1.4; }
+.slide.credits strong { display: inline-block; font-size: 16pt; margin-bottom: 9px; }
+.slide.credits .publisher { position: relative; margin: 26px 0 0 76px; font-size: 16pt; }
+.slide.credits .author { position: absolute; left: -76px; top: -10px; font-size: 14pt; }
+.slide.credits .address { margin-top: 19px; font-size: 14pt; }
+.slide.credits .web { display: block; color: inherit; text-decoration: none; font-size: 14pt; }
+.slide.credits .editions { font-size: 12pt; line-height: 1.4; }
+.slide.credits .copyright { position: absolute; bottom: 1px; font-size: 16pt; line-height: 1.575; }
 @media screen {
   .deck { background: #191919; overflow: hidden; }
   .deck > .slide { display: none; position: absolute; top: 50%; left: 50%;
@@ -221,14 +222,14 @@ a:visited { color: #9e4f7d; }
 <article class="slide trademarks" id="slide-trademarks"><div class="content"><h3>商標</h3><ul>
 <li>アマゾン ウェブ サービス、AWSおよびAmazon Web Servicesロゴは、米国その他の諸国における、Amazon.com, Inc.またはその関連会社の商標です。</li>
 <li>Cisco、Cisco Systems、Cisco Systemsロゴは、Cisco Systems, Inc.および関連会社の米国ならびに他の国における商標もしくは登録商標です。</li>
-<li>IIBA®、BABOK® は、IIBA® (International Institute of Business Analysis™) の登録商標です。</li>
+<li>IIBA<sup>®</sup> 、BABOK<sup>®</sup> は、IIBA<sup>®</sup> (International Institute of Business Analysis™) の登録商標です。</li>
 <li>Intel、インテルは、米国およびその他の国におけるIntel Corporationの商標です。</li>
-<li>ITIL®は、PeopleCert groupの登録商標であり、PeopleCert Group の許可のもとに使用されています。すべての権利は留保されています。</li>
+<li>ITIL<sup>®</sup>はPeopleCert group の登録商標であり、PeopleCert Group の許可のもとに使用されています。すべての権利は留保されています。</li>
 <li>Microsoft、Windowsは、米国Microsoft Corporationの、米国およびその他の国における登録商標または商標です。</li>
-<li>OracleとJavaは、Oracle Corporationおよびその子会社、関連会社の米国およびその他の国における登録商標です。</li>
+<li>OracleとJavaは、Oracle Corporation およびその子会社、関連会社の米国およびその他の国における登録商標です。</li>
 <li>PMI、PMP、PMBOKは、プロジェクトマネジメント協会(Project Management Institute, Inc.)の登録商標です。</li>
 <li>VMware、VMwareロゴは、VMware, Inc.の米国および各国での商標または登録商標です。</li>
-<li>BOOT CAMP、NEW TRAIN、MIX TRAIN、TRAINOCAMPは、トレノケート株式会社の登録商標です。</li>
+<li>BOOT CAMP、NEW TRAIN、MIX TRAIN、TRAINOCAMPはトレノケート株式会社の登録商標です。</li>
 </ul>
 <p>その他の会社名、製品名およびサービス名は、それぞれ各社の商標または登録商標です。</p>
 </div></article>
@@ -1378,7 +1379,7 @@ List&lt;Product&gt; findByNameContainingAndPrice(String name, int price);</code>
 <li>生成したプロジェクトをEclipseに取り込む</li>
 </ol>
 <p>選択できるSpring Bootのバージョンは時期によって変わる。実習では配布プロジェクトのバージョンを確認する。</p></div><span class="folio">76</span></article>
-<article class="slide credits" id="slide-credits"><div class="content"><div class="columns"><div class="column"><div class="editions"><div><span>2024年02月06日</span><span>第1版</span><span>発行</span></div><div><span>2024年03月15日</span><span>第2版</span><span>改訂</span></div><div><span>2024年12月20日</span><span>第3版</span><span>改訂</span></div><div><span>2026年03月13日</span><span>第4版</span><span>改訂</span></div><div><span>2026年11月16日</span><span>第5版</span><span>改訂</span></div></div></div><div class="column wide"><div><strong><u>無断複写・複製の禁止</u></strong><br>本書は著作権法上の保護を受けています。<br>本書の全部または一部を無断で複写複製することは禁じられています。</div><div class="publisher"><span class="author">著　 者<br>発行者</span>トレノケート株式会社<div class="address">〒 163-6027<br>東京都新宿区西新宿6丁目8番1号<br>住友不動産新宿オークタワー 27階<br>電話 03-3347-9686</div><a class="web" href="https://www.trainocate.co.jp/">https://www.trainocate.co.jp/</a></div></div></div><p class="copyright">落丁本、乱丁本はお取り替えいたします。<br>© 2024 Trainocate Japan, Ltd.</p></div></article>
+<article class="slide credits" id="slide-credits"><div class="content"><div class="columns"><div class="column"><div class="editions"><div><span>2024年02月06日</span><span>第1版</span><span>発行</span></div><div><span>2024年03月15日</span><span>第2版</span><span>改訂</span></div><div><span>2024年12月20日</span><span>第3版</span><span>改訂</span></div><div><span>2026年03月13日</span><span>第4版</span><span>改訂</span></div><div><span>2026年11月16日</span><span>第5版</span><span>改訂</span></div></div></div><div class="column wide"><div><strong><u>無断複写・複製の禁止</u></strong><br>本書は著作権法上の保護を受けています。<br>本書の全部または一部を無断で複写複製することは禁じられています。</div><div class="publisher"><span class="author">著　 者<br>発行者</span>トレノケート株式会社<div class="address">〒 163-6027<br>東京都新宿区西新宿6丁目8番1号 住友不動産新宿オークタワー ２７階<br>電話 03-3347-9686</div><a class="web" href="https://www.trainocate.co.jp/">https://www.trainocate.co.jp/</a></div></div></div><p class="copyright">落丁本、乱丁本はお取り替えいたします。<br>© 2024 Trainocate Japan, Ltd.</p></div></article>
 <article class="slide closing" id="slide-closing"><img class="logo" alt="TRAINOCATE" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTEzMy44NiAyMDYuOTMiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIGlkPSJf44Os44Kk44Ok44O8XzEiIG92ZXJmbG93PSJoaWRkZW4iPjxkZWZzPjwvZGVmcz48cGF0aCBkPSJNMTIyLjEzIDEzOC41NCA5MS4yNSAxMzguNTYgMTYwLjQ4IDY5LjY4IDE5OS42MyAxMDguODNDMTk5Ljc4IDEwNy4wNyAxOTkuODcgMTA1LjI5IDE5OS44NyAxMDMuNSAxOTkuODcgNjcuNDggMTcwLjY4IDM4LjI5IDEzNC42NyAzOC4yOSA5OC42NiAzOC4yOSA2OS40NSA2Ny40OCA2OS40NSAxMDMuNSA2OS40NSAxMzkuNTIgOTguNjUgMTY4LjcgMTM0LjY3IDE2OC43IDE2MC4xNCAxNjguNyAxODIuMTggMTU0LjA4IDE5Mi45MSAxMzIuNzlMMTYwLjQ4IDEwMC4zNyAxMjIuMTMgMTM4LjUzWiIgZmlsbD0iI0ZGNDcxMyIvPjxnPjxwYXRoIGQ9Ik0yNjcuMjEgODguOTggMjQ2Ljk2IDg4Ljk4IDI0Ni45NiA2OS40NyAzMTAuNDYgNjkuNDcgMzEwLjQ2IDg4Ljk4IDI5MC4yMSA4OC45OCAyOTAuMjEgMTM4LjQ0IDI2Ny4yMSAxMzguNDQgMjY3LjIxIDg4Ljk4WiIgZmlsbD0iIzc2Nzc3QSIvPjxwYXRoIGQ9Ik0zMzIuNCA2OS40NyAzNjYuMDEgNjkuNDdDMzc4LjIxIDY5LjQ3IDM4NS45NyA3Mi41MiAzOTAuNzkgNzcuMzYgMzk0LjkyIDgxLjQ5IDM5Ny4wOCA4Ni42MiAzOTcuMDggOTMuN0wzOTcuMDggOTMuOUMzOTcuMDggMTAzLjk1IDM5MS44OCAxMTAuOTUgMzgzLjUyIDExNC45OUwzOTkuNTQgMTM4LjQ0IDM3My4zIDEzOC40NCAzNjAuMzMgMTE4LjczIDM1NS40MSAxMTguNzMgMzU1LjQxIDEzOC40NCAzMzIuNCAxMzguNDQgMzMyLjQgNjkuNDdaTTM2NS4zMiAxMDIuMjlDMzcwLjgzIDEwMi4yOSAzNzQuMTcgOTkuODIgMzc0LjE3IDk1LjU4TDM3NC4xNyA5NS4zOUMzNzQuMTcgOTAuOTYgMzcwLjcyIDg4Ljc5IDM2NS40MiA4OC43OUwzNTUuNCA4OC43OSAzNTUuNCAxMDIuMjkgMzY1LjMyIDEwMi4yOVoiIGZpbGw9IiM3Njc3N0EiLz48cGF0aCBkPSJNNTA5LjMgNjkuNDcgNTMyLjMxIDY5LjQ3IDUzMi4zMSAxMzguNDQgNTA5LjMgMTM4LjQ0IDUwOS4zIDY5LjQ3WiIgZmlsbD0iIzc2Nzc3QSIvPjxwYXRoIGQ9Ik01NjIuMDMgNjkuNDcgNTgzLjU2IDY5LjQ3IDYwOC4wMyA5OS45MiA2MDguMDMgNjkuNDcgNjMwLjgzIDY5LjQ3IDYzMC44MyAxMzguNDQgNjEwLjM4IDEzOC40NCA1ODQuODMgMTA2LjYyIDU4NC44MyAxMzguNDQgNTYyLjAyIDEzOC40NCA1NjIuMDIgNjkuNDdaIiBmaWxsPSIjNzY3NzdBIi8+PHBhdGggZD0iTTY1MC44OSAxMDQuMTYgNjUwLjg5IDEwMy45N0M2NTAuODkgODMuOTYgNjY3LjMgNjggNjg4LjU0IDY4IDcwOS43OCA2OCA3MjUuOTkgODMuNzcgNzI1Ljk5IDEwMy43N0w3MjUuOTkgMTAzLjk3QzcyNS45OSAxMjMuOTcgNzA5LjU3IDEzOS45MyA2ODguMzQgMTM5LjkzIDY2Ny4xMSAxMzkuOTMgNjUwLjkgMTI0LjE3IDY1MC45IDEwNC4xNlpNNzAyLjggMTA0LjE2IDcwMi44IDEwMy45N0M3MDIuOCA5NS43OSA2OTcuMiA4OC40IDY4OC4zNCA4OC40IDY3OS40OCA4OC40IDY3NC4wOSA5NS42OCA2NzQuMDkgMTAzLjc2TDY3NC4wOSAxMDMuOTZDNjc0LjA5IDExMi4xMyA2NzkuNjkgMTE5LjUyIDY4OC41NSAxMTkuNTIgNjk3LjQxIDExOS41MiA3MDIuOCAxMTIuMjMgNzAyLjggMTA0LjE1WiIgZmlsbD0iIzc2Nzc3QSIvPjxwYXRoIGQ9Ik04NTcuNDQgNjguOTggODgwLjI0IDY4Ljk4IDkwOS4yNCAxMzguNDQgODg0LjI4IDEzOC40NCA4ODAuNjQgMTI5LjE4IDg1Ni41NiAxMjkuMTggODUzLjAyIDEzOC40NCA4MjguNDQgMTM4LjQ0IDg1Ny40MyA2OC45OFpNODc0Ljk1IDExMi44MyA4NjguNjUgOTYuMDggODYyLjM2IDExMi44MyA4NzQuOTUgMTEyLjgzWiIgZmlsbD0iIzc2Nzc3QSIvPjxwYXRoIGQ9Ik00MzkuNTkgNjguOTggNDYyLjM5IDY4Ljk4IDQ5MS4zOCAxMzguNDQgNDY2LjQzIDEzOC40NCA0NjIuNzggMTI5LjE4IDQzOC43MSAxMjkuMTggNDM1LjE4IDEzOC40NCA0MTAuNjEgMTM4LjQ0IDQzOS42IDY4Ljk4Wk00NTcuMDggMTEyLjgzIDQ1MC43OSA5Ni4wOCA0NDQuNSAxMTIuODMgNDU3LjA4IDExMi44M1oiIGZpbGw9IiM3Njc3N0EiLz48cGF0aCBkPSJNOTM4LjAxIDg4Ljk4IDkxNy43NyA4OC45OCA5MTcuNzcgNjkuNDcgOTgxLjI3IDY5LjQ3IDk4MS4yNyA4OC45OCA5NjEuMDIgODguOTggOTYxLjAyIDEzOC40NCA5MzguMDEgMTM4LjQ0IDkzOC4wMSA4OC45OFoiIGZpbGw9IiM3Njc3N0EiLz48cGF0aCBkPSJNMTAwNS4yNCA2OS40NyAxMDY0LjQxIDY5LjQ3IDEwNjQuNDEgODguMzkgMTAyNy44NSA4OC4zOSAxMDI3Ljg1IDk1LjM5IDEwNTguNDMgOTUuMzkgMTA1OC40MyAxMTIuMDMgMTAyNy44NSAxMTIuMDMgMTAyNy44NSAxMTkuNTIgMTA2NC40MSAxMTkuNTIgMTA2NC40MSAxMzguNDQgMTAwNS4yNSAxMzguNDQgMTAwNS4yNSA2OS40N1oiIGZpbGw9IiM3Njc3N0EiLz48cGF0aCBkPSJNNzgwLjQ1IDExOS41M0M3NzEuNiAxMTkuNTMgNzY2LjAxIDExMi4xNCA3NjYuMDEgMTAzLjk3TDc2Ni4wMSAxMDMuNzdDNzY2LjAxIDk1LjY5IDc3MS41MSA4OC40MSA3ODAuMjYgODguNDEgNzg2LjA3IDg4LjQxIDc5MC40NiA5MS41OSA3OTIuOCA5Ni4wOUw4MTcuMDggOTYuMDlDODEzLjUzIDc5Ljg4IDc5OC44OSA2OC4wMSA3ODAuNDYgNjguMDEgNzU5LjIzIDY4LjAxIDc0Mi44MSA4My45NyA3NDIuODEgMTAzLjk4TDc0Mi44MSAxMDQuMTdDNzQyLjgxIDEyNC4xOCA3NTkuMDMgMTM5Ljk0IDc4MC4yNiAxMzkuOTQgNzk4LjI0IDEzOS45NCA4MTIuNzYgMTI4LjQ5IDgxNi43OSAxMTIuODRMNzkyLjM1IDExMi44NEM3ODkuOTMgMTE2LjgxIDc4NS44MSAxMTkuNTQgNzgwLjQ2IDExOS41NFoiIGZpbGw9IiM3Njc3N0EiLz48L2c+PC9zdmc+"><div class="content"></div></article>
 <script>// ファイルを直接開いて投影できるよう、外部通信を行わない。
 const slides = [...document.querySelectorAll('.deck > .slide')];

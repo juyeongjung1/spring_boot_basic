@@ -73,10 +73,10 @@
   height: .58em;
   background: currentColor;
 }
-.paper.marks main { top: auto; bottom: 29mm; left: 33.44mm; right: 33.44mm; font-size: 9pt; line-height: 11.2pt; }
+.paper.marks main { top: auto; bottom: 29.15mm; left: 33.44mm; right: 33.44mm; font-size: 9pt; line-height: 11pt; }
 .paper.marks h2 { font-size: 16pt; line-height: 22pt; margin-bottom: 15pt; }
 .paper.marks ul { list-style: none; padding-left: 42pt; }
-.paper.marks li { position: relative; margin-bottom: 5.5pt; }
+.paper.marks li { position: relative; margin-bottom: 6pt; text-autospace: normal; text-align: justify; }
 .paper.marks li::before { position: absolute; left: -21pt; content: "•"; }
 .paper.marks p { margin-left: 21pt; }
 .paper .page-title { font-size: 24pt; line-height: 36pt; padding-top: 13pt; margin-bottom: 18pt;
@@ -96,10 +96,11 @@
 }
 .paper .slide-frame .slide {
   position: absolute;
-  left: 2.45pt;
-  top: 1pt;
+  left: 5.5pt;
+  top: 1.65pt;
   zoom: .4369;
 }
+.paper .intro-head + .slide-frame .slide { top: 2.35pt; }
 .paper .slide-frame.ruled { margin-bottom: 26.8pt; }
 .paper .slide-frame.ruled::after {
   content: "";
@@ -111,6 +112,14 @@
   background: black;
 }
 .paper .para { text-indent: 1em; }
+.paper :is(.para, .bullet, .step, .step-continuation, .continuation, .explanation-paragraph) {
+  font-size: 11.04pt;
+  text-autospace: normal;
+  text-align: justify;
+}
+.paper :is(.step, .bullet) .marker { text-autospace: no-autospace; }
+.paper .section:not(:has(+ .slide-frame)) { line-height: 18pt; }
+.paper .subsection + .subsection { margin-top: 2pt; }
 .paper .bullet, .paper .step { display: block; position: relative; margin-left: 21pt; padding-left: 21pt; }
 .paper .bullet.level2 { margin-left: 42.5pt; }
 .paper .bullet.level2::before { border-radius: 50%; }
@@ -136,6 +145,8 @@
   font: bold 12pt/18pt Arial, "BIZ UDGothic", var(--gothic);
 }
 .paper .leader { flex: 1 0 6pt; margin-inline: 2pt; border-bottom: 1pt dotted; }
+.paper .contents-line { text-autospace: normal; }
+.paper .contents-line .leader { position: relative; top: -1pt; }
 .paper .contents-line + .depth1 { margin-top: 18pt; }
 .paper .depth1 + .depth2 { margin-top: 12pt; }
 .paper .depth2 { font-size: 10pt; margin-left: 11pt; }
@@ -150,11 +161,11 @@
 .colophon .row { display: grid; grid-template-columns: 53.55% 46.45%; padding-inline: 5pt; }
 .colophon .notice { height: 72pt; padding-bottom: 11.7pt; align-items: end; border-bottom: .5pt solid; }
 .colophon .publication { height: 167pt; padding-top: 10pt; border-bottom: .5pt solid; }
-.colophon .publisher { padding-top: 21pt; position: relative; }
-.colophon .author { position: absolute; left: -45pt; top: 15pt; }
+.colophon .publisher { padding-top: 21.6pt; position: relative; }
+.colophon .author { position: absolute; left: -45pt; top: 15.4pt; word-spacing: 5pt; }
 .colophon .address { margin-top: 8pt; }
-.colophon .web { display: block; margin-top: 13pt; color: inherit; text-decoration: none; }
-.colophon .copyright { padding-top: 4pt; align-items: center; }
+.colophon .web { display: block; margin-top: 19pt; color: inherit; text-decoration: none; }
+.colophon .copyright { padding-top: 5.7pt; align-items: center; }
 .colophon .copyright span { text-align: right; padding-right: 35pt; }
 .editions > div { display: grid; grid-template-columns: 7.65em 3.2em auto; gap: .8em; white-space: nowrap; }
 @media screen {
