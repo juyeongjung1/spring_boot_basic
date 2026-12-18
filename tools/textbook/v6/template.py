@@ -18,7 +18,7 @@ def data_url(path):
     return 'data:image/' + mime + ';base64,' + base64.b64encode(path.read_bytes()).decode()
 
 
-def document(title, body, deck=False, sample=False):
+def document(title, body, deck=False, sample=False, review=False):
     css = (HERE / 'slides.css').read_text('utf-8')
     for name in ('corner.png', 'rule.png'):
         css = css.replace(f'url({name})', f'url({data_url(ASSETS / name)})')
@@ -26,7 +26,13 @@ def document(title, body, deck=False, sample=False):
     if deck:
         script = '<script>' + (HERE / 'deck.js').read_text('utf-8') + '</script>'
     else:
-        css += (HERE / 'book.css').read_text('utf-8') + (HERE / 'body.css').read_text('utf-8')
+        css += (HERE / 'book.css').read_text('utf-8')
+        if review:
+            css += (HERE.parent / 'components.css').read_text('utf-8') + (HERE / 'review-book.css').read_text('utf-8')
+        else:
+            css += (HERE / 'body.css').read_text('utf-8')
+    if review:
+        css += (HERE / 'review-slides.css').read_text('utf-8')
     if sample:
         css += (HERE / 'sample.css').read_text('utf-8')
     return ('<!doctype html>\n<html lang="ja"><meta charset="utf-8">'

@@ -1,0 +1,333 @@
+/* v6.0.1 の見出し、ロゴ、ページ番号を維持し、図と本文は旧版の実寸に合わせる。 */
+.slide .content { color: #474747; font: 27.5pt/1.2 "Meiryo UI", sans-serif; }
+.slide .content .red { color: red; }
+.slide .content li { padding-left: 1em; }
+.slide .content li::before { background: #5c5c5c; }
+.slide .content code { font: inherit; }
+.slide .content :is(li, p) { text-wrap: wrap; }
+#slide-p009-f01 .content { top: 97px; font-size: 32.5pt; }
+#slide-p009-f01 li + li { margin-top: 21px; }
+#slide-p009-f01 .term { white-space: nowrap; }
+
+/* コースの位置付け */
+.course-path { text-align: center; font: 20pt/1.13 "HGPｺﾞｼｯｸE", "Meiryo UI", sans-serif; color: black; }
+.course-path p {
+  width: 810px;
+  margin: 0 auto;
+  padding: 11px 0;
+  border: 2px solid #ffcc86;
+  background: linear-gradient(#ffe597, #fff 52%, #ffedcd);
+}
+.course-path p + p { position: relative; margin-top: 42px; }
+.course-path p + p::before {
+  content: "";
+  position: absolute;
+  top: -39px;
+  left: calc(50% - 17px);
+  width: 34px;
+  height: 33px;
+  background: #808080;
+  clip-path: polygon(39% 0, 61% 0, 61% 56%, 85% 27%, 100% 40%, 50% 100%, 0 40%, 15% 27%, 39% 56%);
+}
+.course-path p:last-child {
+  width: 990px;
+  font-size: 23pt;
+  border: 6px double #ca00ff;
+  background: linear-gradient(#e5b8d7, #fff 52%, #e0b3d5);
+}
+.course-path p:last-child::first-line { font-size: 26pt; }
+
+/* フレームワークの共通機能と実装方法 */
+.slide .framework {
+  display: grid;
+  grid-template-columns: 534px 477px;
+  justify-content: space-between;
+  margin: 26px 52px 0;
+  text-align: center;
+  color: black;
+  font: 21pt/1.2 "HGPｺﾞｼｯｸE", "Meiryo UI", sans-serif;
+}
+.framework h3 { font: inherit; font-size: 23pt; margin-bottom: 10px; }
+.framework .features ul, .framework .approaches p {
+  background: #ccf2f9;
+  border: 2.5px solid #333;
+  border-radius: 15px;
+  box-shadow: 9px 9px 1px #0004;
+}
+.framework .features ul { background: #9df1b9; padding: 15px 38px; border-radius: 32px; }
+.slide .framework .features li { margin: 0; padding: 0; }
+.slide .framework .features li::before { content: none; }
+.slide .framework .features li:nth-child(odd) {
+  line-height: 62px;
+  background: #66ccff;
+  border: 2px solid black;
+  border-radius: 12px;
+  box-shadow: 7px 8px 1px #0004;
+}
+.slide .framework .features li:nth-child(3) { background: #ff6699; }
+.slide .framework .features li:nth-child(even) { line-height: 65px; text-align: right; padding-right: 26px; }
+.framework .approaches p {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: space-around;
+  height: 135px;
+  padding: 7px 18px;
+  font: bold 30pt/1.2 Meiryo, sans-serif;
+  color: #262626;
+}
+.slide .framework .approaches img { width: 230px; height: 118px; object-fit: contain; margin: 0; background: white; }
+.framework .approaches p + h3 { margin-top: 53px; color: red; }
+.framework .approaches p::before {
+  content: "";
+  position: absolute;
+  width: 144px;
+  height: 39px;
+  left: -128px;
+  top: 124px;
+  background: #e6571a;
+  clip-path: polygon(0 25%, 80% 25%, 80% 0, 100% 50%, 80% 100%, 80% 75%, 0 75%);
+  transform: rotate(-39deg);
+}
+.framework .approaches p:last-child::before { top: -10px; transform: rotate(39deg); }
+
+/* MVC の読み順は①～⑨。GET と POST の接続を区別する。 */
+#slide-p038-f05 .content > ul { font-size: 32.5pt; }
+#slide-p038-f05 li ul { font-size: 27.5pt; margin-left: 12px; }
+#slide-p038-f05 .role { display: inline-block; min-width: 445px; }
+.slide .mvc {
+  position: relative;
+  width: 1160px;
+  height: 352px;
+  margin: 28px auto 0;
+  color: black;
+  font: 21pt/1.14 "HGPｺﾞｼｯｸE", "Meiryo UI", sans-serif;
+  text-align: center;
+}
+.mvc p, .mvc p > * { position: absolute; }
+.mvc .controller, .mvc .view, .mvc .model {
+  display: grid;
+  align-content: center;
+  border: 1.5px solid #747474;
+  border-radius: 15px;
+  height: 88px;
+  background: #ccecf9;
+}
+.mvc .controller { background: #00efb9; }
+.mvc .model { background: #ffff7f; }
+.mvc :is(p, span)::before, .mvc :is(p, span)::after { position: absolute; }
+.mvc p:nth-child(1) { left: 645px; top: 230px; width: 515px; }
+.mvc .request { left: 26px; top: 80px; }
+.slide .mvc p:first-child img { width: 178px; top: -13px; right: 6px; }
+.mvc p:first-child::before, .mvc .receive::before, .mvc .pass::before {
+  content: "";
+  height: 20px;
+  background: black;
+  clip-path: polygon(0 50%, 22px 0, 22px 8px, 100% 8px, 100% 12px, 22px 12px, 22px 100%);
+}
+.mvc p:first-child::before { left: 0; width: 342px; top: 63px; }
+.mvc p:nth-child(2) { left: 295px; top: 260px; }
+.mvc p:nth-child(2) .controller { width: 350px; }
+.mvc p:nth-child(3) { top: 130px; }
+.mvc .http { background: #f5bca3; font: 20pt/36px Meiryo, sans-serif; width: 96px; z-index: 1; }
+.mvc p:nth-child(3) .http { left: 174px; top: 162px; }
+.mvc .view { width: 282px; }
+.mvc p:nth-child(3)::before {
+  content: "";
+  left: 140px;
+  top: 88px;
+  width: 151px;
+  height: 87px;
+  border-left: 4px solid;
+  border-bottom: 4px solid;
+}
+.mvc p:nth-child(3)::after {
+  content: "";
+  left: 132px;
+  top: 88px;
+  border: 10px solid transparent;
+  border-top: 0;
+  border-bottom: 19px solid black;
+}
+.mvc p:nth-child(4) { left: 140px; top: 65px; width: 348px; height: 65px; border-top: 4px solid; border-left: 4px solid; }
+.mvc .send { width: 242px; left: 5px; top: -79px; }
+.mvc p:nth-child(4) .http { left: 84px; top: -15px; }
+.mvc p:nth-child(4)::after, .mvc p:nth-child(7)::after {
+  content: "";
+  right: -1px;
+  top: -12px;
+  border: 10px solid transparent;
+  border-right: 0;
+  border-left: 21px solid black;
+}
+.mvc p:nth-child(5) { left: 488px; top: 17px; }
+.mvc p:nth-child(5) .controller { width: 248px; }
+.mvc p:nth-child(6) { left: 736px; width: 424px; }
+.mvc .model { top: 17px; right: 0; width: 202px; }
+.mvc .pass, .mvc .receive { left: 0; width: 222px; }
+.mvc .pass { top: 1px; }
+.mvc .receive { top: 82px; }
+.mvc .pass::before { top: 32px; left: 0; width: 100%; transform: rotate(180deg); }
+.mvc .receive::before { top: -13px; left: 0; width: 100%; }
+.mvc p:nth-child(7) { top: 105px; left: 610px; height: 71px; width: 264px; border-left: 4px solid; border-bottom: 4px solid; }
+.mvc p:nth-child(7)::after { top: auto; bottom: -12px; }
+.mvc .move { width: 322px; left: -114px; top: 77px; }
+.mvc p:nth-child(8) { left: 874px; top: 130px; }
+.mvc p:nth-child(8) .view { width: 286px; }
+
+/* リポジトリの宣言と呼び出しを赤枠と矢印で結ぶ。 */
+#slide-p095-f30 .content { font-size: 24pt; }
+#slide-p095-f30 li + li { margin-top: 3px; }
+#slide-p095-f30 .red { font-weight: bold; }
+#slide-p095-f30 .sql { text-decoration: underline; }
+#slide-p095-f30 :is(.repository, .handler) {
+  font: bold 21pt/1.2 Meiryo, sans-serif;
+  color: #111;
+  padding: 4px 10px;
+  background: #e7e6e6;
+  border: 2px solid #aaa;
+  white-space: nowrap;
+}
+#slide-p095-f30 .repository { font-size: 19pt; }
+#slide-p095-f30 .handler { margin: 5px 20px 0 26px; }
+#slide-p095-f30 :is(.definition, .indent) { margin-left: 1.9em; }
+#slide-p095-f30 .keyword { color: #7f0055; }
+#slide-p095-f30 .string { color: #2a00ff; }
+#slide-p095-f30 .field { color: #0000c0; }
+#slide-p095-f30 .variable { color: #6a3e3e; }
+#slide-p095-f30 .indent .keyword { text-decoration: underline; }
+#slide-p095-f30 .handler p > code:first-child { color: #646464; }
+#slide-p095-f30 :is(.definition, .invocation) {
+  display: inline-block;
+  line-height: 1;
+  outline: 3px solid red;
+  padding-inline: 5px;
+  position: relative;
+}
+#slide-p095-f30 .definition { anchor-name: --definition; }
+#slide-p095-f30 .invocation { anchor-name: --invocation; }
+#slide-p095-f30 .content::after, #slide-p095-f30 .handler::after {
+  content: "";
+  position: absolute;
+  left: anchor(--definition right);
+  top: anchor(--definition center);
+  right: 6%;
+  bottom: anchor(--invocation center);
+  border-top: 4px solid red;
+  border-right: 4px solid red;
+}
+#slide-p095-f30 .handler::after {
+  left: anchor(--invocation right);
+  top: auto;
+  border-right: 0;
+}
+#slide-p095-f30 .handler p::after {
+  content: "";
+  position: absolute;
+  left: anchor(--invocation right);
+  top: calc(anchor(--invocation center) - 13px);
+  border: 11px solid transparent;
+  border-left: 0;
+  border-right: 20px solid red;
+}
+.slide .price-search { display: flex; gap: 104px; align-items: center; justify-content: center; }
+.slide .price-search img { height: 101px; width: 439px; object-fit: contain; border: 2px solid #aaa; }
+.price-search p + p { position: relative; }
+.price-search p + p::before {
+  content: "";
+  position: absolute;
+  left: -100px;
+  top: 36px;
+  width: 96px;
+  height: 37px;
+  background: #e6571a;
+  clip-path: polygon(0 28%, 78% 28%, 78% 0, 100% 50%, 78% 100%, 78% 72%, 0 72%);
+}
+
+/* キーワード全9行を1枚に収める。列ごとに必要な幅を確保する。 */
+#slide-p103-f38 table {
+  table-layout: fixed;
+  height: 596px;
+  font: 17pt/1.13 Arial, "Meiryo UI", sans-serif;
+  color: #262626;
+}
+#slide-p103-f38 :is(td, th) { border: 1.6px solid #555; padding: 2.5px 7px; background: white; }
+#slide-p103-f38 th { text-align: center; background: #ffe593; padding-block: 6px; }
+#slide-p103-f38 th:first-child { width: 14%; }
+#slide-p103-f38 th:nth-child(2) { width: 32.5%; }
+#slide-p103-f38 th:nth-child(3) { width: 17.5%; }
+#slide-p103-f38 td :is(code, .line) { display: block; }
+
+/* Service の有無を比較する2段の図 */
+#slide-p125-f64 .content li + li { margin-top: 6px; }
+#slide-p125-f64 .content > ul { margin-bottom: 32px; }
+.slide .architecture {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 166px;
+  padding: 9px 24px 0;
+  border: 2px solid #777;
+  background: #dee4f4;
+  color: #262626;
+  text-align: center;
+  font: bold 21pt/1.16 Meiryo, sans-serif;
+}
+.slide .architecture.service { margin-top: 27px; background: #c2f8f8; }
+.architecture h3 {
+  position: absolute;
+  left: 0;
+  top: -16px;
+  width: 250px;
+  line-height: 44px;
+  background: white;
+  border: 1.5px solid #5a65c9;
+  font-size: 18pt;
+}
+.architecture.service h3 { color: red; border-color: #119898; line-height: 1.1; padding: 4px; }
+.architecture h3 span { display: block; }
+.architecture p { position: relative; width: 204px; }
+.architecture p:first-of-type { top: 12px; width: 174px; }
+.architecture p:last-of-type { width: 110px; }
+/* 旧図 p125-f64.svg の双方向矢印を両段で共用。 */
+.architecture p + p::before {
+  content: "";
+  position: absolute;
+  left: -116px;
+  top: calc(50% - 25px);
+  width: 82px;
+  height: 50px;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='72.5 51.5 23.5 14.3'%3E%3Cpath fill='white' stroke='%23262626' stroke-width='.5' d='M73.054 58.63 79.624 65.2V61.915H88.927V65.2L95.497 58.63 88.927 52.06V55.345H79.624V52.06Z'/%3E%3C/svg%3E");
+  filter: drop-shadow(3px 4px 2px #0004);
+}
+.architecture.service p + p::before { left: -66px; width: 58px; }
+.architecture p:nth-of-type(2), .architecture p > span {
+  display: grid;
+  place-content: center;
+  border: 2px solid #555;
+  border-radius: 50%;
+  height: 130px;
+  background: white;
+  box-shadow: 5px 5px 5px #0005;
+}
+.architecture p .web { border-radius: 0; height: 85px; font-size: 18pt; }
+.architecture p .business { height: 121px; }
+.architecture p:has(.business) { width: 153px; outline: 2px solid red; outline-offset: 1px; }
+.architecture p :is(.entity, .repo) { height: 73px; width: 100%; }
+.architecture p .entity { font-size: 23pt; }
+.architecture p .repo { position: relative; margin-top: -2px; }
+.architecture p .database {
+  height: 112px;
+  border-radius: 50% / 12%;
+  font-size: 23pt;
+  padding-top: 11px;
+}
+.architecture .database::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 22px;
+  border: 2px solid #555;
+  border-radius: 50%;
+}

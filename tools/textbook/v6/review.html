@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring Boot 入門　代表ページの比較</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #eceff2; color: #192737; font: 14px/1.45 "Meiryo UI", sans-serif; }
+header { background: white; border-top: 4px solid #e94b22; padding: 12px 2vw; }
+header, nav, .controls, figcaption { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+header, nav, figcaption { justify-content: space-between; }
+h1 { margin: 0; font-size: 18px; }
+h1 span { margin-left: 14px; font-size: 15px; font-weight: normal; color: #465567; }
+a { color: #145788; text-underline-offset: 3px; }
+header a + a { margin-left: 16px; }
+nav { padding: 10px 2vw; border-block: 1px solid #ced4dd; background: #f8f9fb; }
+select, button { color: inherit; font: inherit; height: 36px; border: 1px solid #bac4ce; border-radius: 5px; background: white; padding: 0 10px; }
+select { max-width: 100%; }
+button:disabled { opacity: .36; }
+button:enabled { cursor: pointer; }
+button:enabled:hover, select:hover { border-color: #174c73; }
+label { display: inline-flex; align-items: center; gap: 7px; }
+.controls { max-width: 100%; }
+#item { width: 370px; font-weight: bold; }
+main { display: flex; padding: 0 1.5vw 1.5vw; gap: 1.2vw; }
+figure { min-width: 0; flex: 1; margin: 0; }
+figcaption { min-height: 45px; padding: 7px 0; }
+figcaption strong { font-size: 16px; }
+figcaption small { margin-left: 10px; color: #485666; font-size: 14px; }
+figcaption button { font-size: 13px; height: 29px; }
+figure:last-child strong { color: #ac3415; }
+.sheet { max-height: calc(100dvh - 170px); overflow: auto; box-shadow: 0 1px 5px #30425f26; background: white; }
+.sheet img { display: block; width: var(--zoom,100%); }
+@media(max-width: 900px) {
+  main { flex-direction: column; padding-inline: 10px; }
+  .sheet { max-height: none; }
+  .controls:first-child { display: grid; grid-template-columns: auto minmax(0,1fr) auto; }
+  #item { width: 100%; }
+}
+@media(max-width: 520px) {
+  button,select { height: 44px; padding-inline: 6px; }
+  h1 { font-size: 16px; }
+  header, nav { padding-inline: 10px; }
+  figcaption { min-height: 38px; }
+}
+</style>
+<header>
+  <h1>Spring Boot 入門<span>代表ページの比較</span></h1>
+  <div><a id="html" target="_blank">修正版のHTML</a><a id="pdf" target="_blank">修正版のPDF</a></div>
+</header>
+<nav aria-label="見本の選択">
+  <div class="controls">
+    <button id="prev" aria-label="前の見本">←</button>
+    <select id="item" aria-label="ページ"></select>
+    <button id="next" aria-label="次の見本">→</button>
+  </div>
+  <div class="controls">
+    <select id="mode" aria-label="比較方法">
+      <option value="02">旧版と修正版</option>
+      <option value="12">現行版と修正版</option>
+      <option value="012">3版を比較</option>
+      <option value="2">修正版のみ</option>
+    </select>
+    <label>拡大
+      <select id="zoom">
+        <option value="100%">幅に合わせる</option>
+        <option>125%</option><option>150%</option><option>200%</option><option>300%</option>
+      </select>
+    </label>
+  </div>
+</nav>
+<main aria-live="polite"></main>
+<template>
+  <figure>
+    <figcaption><div><strong></strong><small></small></div></figcaption>
+    <div class="sheet"><img alt=""></div>
+  </figure>
+</template>
+<script>
+const records = /* 原稿と各版の画像 */[];
+const item = document.querySelector('#item');
+const mode = document.querySelector('#mode');
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+const main = document.querySelector('main');
+const zoom = document.querySelector('#zoom');
+for (const group of ['本冊', '演習', 'スライド']) {
+  const list = document.createElement('optgroup');
+  list.label = group;
+  for (const row of records.filter(r => r.group === group)) {
+    list.append(new Option(group + ' ' + row.number + '　' + row.title, row.id));
+  }
+  item.append(list);
+}
+if (innerWidth <= 900) mode.value = '2';
+function display() {
+  const row = records[item.selectedIndex];
+  prev.disabled = item.selectedIndex === 0;
+  next.disabled = item.selectedIndex === records.length - 1;
+  const stem = row.group === 'スライド' ? 'review-slides' : 'review-book';
+  document.querySelector('#html').href = stem + '.html#' + row.anchor;
+  document.querySelector('#pdf').href = '../../pdf/v6.0.1/' + stem + '.pdf#page=' + row.page;
+  main.replaceChildren();
+  for (const id of mode.value) {
+    const view = document.querySelector('template').content.cloneNode(true);
+    const img = view.querySelector('img');
+    const caption = view.querySelector('figcaption');
+    const version = ['旧版','現行版','修正版'][id];
+    caption.querySelector('strong').textContent = version;
+    function show([label, data]) {
+      caption.querySelector('small').textContent = label;
+      img.alt = version + ' ' + label + ' ' + row.title;
+      img.src = 'data:image/webp;base64,' + data;
+    }
+    show(row.images[id]);
+    if (id === '1' && row.extra) {
+      const change = document.createElement('button');
+      let other = false;
+      function update() {
+        show(other ? row.extra : row.images[1]);
+        change.textContent = (other ? row.images[1] : row.extra)[0] + 'を表示';
+      }
+      change.onclick = () => { other = !other; update(); };
+      update();
+      caption.append(change);
+    }
+    main.append(view);
+  }
+  history.replaceState(null, '', '#' + row.id);
+  window.scrollTo(0, 0);
+}
+function jump() {
+  item.value = location.hash.slice(1);
+  if (item.selectedIndex < 0) item.value = 'book-10';
+  display();
+}
+prev.onclick = () => { item.selectedIndex--; display(); };
+next.onclick = () => { item.selectedIndex++; display(); };
+item.onchange = mode.onchange = display;
+zoom.onchange = () => main.style.setProperty('--zoom', zoom.value);
+addEventListener('hashchange', jump);
+addEventListener('keydown', event => {
+  if (event.target.matches('select') || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === 'ArrowLeft') prev.click();
+  if (event.key === 'ArrowRight') next.click();
+});
+jump();
+</script>
+</html>

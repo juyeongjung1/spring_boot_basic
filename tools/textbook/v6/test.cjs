@@ -101,3 +101,59 @@ for (const name of ['textbook', 'exercise']) {
     await page.close();
   });
 }
+
+test('代表ページは旧図1枚につき投影1枚で、紙面にも同じ内容を載せる', async () => {
+  const [deck, book] = await Promise.all([open('review-slides'), open('review-book')]);
+  const extract = page => page.locator('.slide').evaluateAll(items => items.map(el => [
+    el.id, el.textContent, Number(el.querySelector('.folio').textContent)
+  ]));
+  const [projected, printed] = await Promise.all([extract(deck), extract(book)]);
+  assert.deepEqual(projected.map(s => s[2]), [4, 6, 10, 19, 34, 36, 40]);
+  assert.deepEqual(projected, printed);
+  assert.equal(await book.locator('.paper').count(), 15);
+  assert.equal(await book.locator('#slide-p103-f38 tbody tr').count(), 9);
+  for (const [id] of projected) {
+    const box = await deck.locator('.current').boundingBox();
+    assert.ok(Math.abs(box.width / box.height - 16 / 9) < .001);
+    assert.equal(await deck.locator('.current').getAttribute('id'), id);
+    await deck.keyboard.press('ArrowRight');
+  }
+  await Promise.all([deck.close(), book.close()]);
+});
+
+test('受講条件、Serviceの段落間隔、赤い強調、行番号と構文色を復元する', async () => {
+  const book = await open('review-book');
+  const sql = book.locator('[data-ids="p011-b08 p011-b09"]');
+  assert.match(await sql.innerText(), /「データベース入門」を受講しているか、\nSQL\(SELECT\/INSERT\/UPDATE\/DELETE\)/);
+  const style = (selector, prop = 'color') =>
+    book.locator(selector).first().evaluate((el, prop) => getComputedStyle(el)[prop], prop);
+  assert.equal(await style('[data-ids^="p011-b08"]', 'textAlign'), 'left');
+  const y = async key => (await book.locator('[data-ids="' + key + '"]').boundingBox()).y;
+  assert.ok(Math.abs(await y('p126-b05') - await y('p126-b04') - 32) < .1);
+  assert.equal(await style('[data-ids="p097-b06"] .source-style'), 'rgb(255, 0, 0)');
+  assert.equal(await style('.definition', 'outlineColor'), 'rgb(255, 0, 0)');
+  assert.equal(await style('.invocation', 'outlineStyle'), 'solid');
+  assert.equal(await style('.code-card .annotation'), 'rgb(198, 40, 40)');
+  assert.equal(await style('.code-card .comment'), 'rgb(0, 128, 0)');
+  assert.equal(await style('.code-card .thymeleaf'), 'rgb(124, 58, 237)');
+  assert.equal(await book.locator('[data-ids^="p156-b02"] .line-number').count(), 26);
+  assert.equal(await book.locator('[data-ids^="p145-b06"] .line-number').count(), 7);
+  assert.deepEqual(await book.locator('#proof-03-116 .line-label').allTextContents(), ['6～7行目', '8～9行目', '10行目']);
+  await book.close();
+});
+
+test('比較画面から全見本、3版の画像、改ページ前後を確認できる', async () => {
+  const page = await open('review');
+  await page.selectOption('#mode', '012');
+  const items = await page.locator('#item option').count();
+  assert.equal(items, 22);
+  for (let i = 0; i < items; i++) {
+    await page.selectOption('#item', { index: i });
+    assert.equal(await page.locator('main img').count(), 3);
+    await page.evaluate(() => Promise.all([...document.images].map(img => img.decode())));
+  }
+  await page.selectOption('#item', 'book-101');
+  await page.click('figcaption button');
+  assert.match(await page.locator('figcaption').nth(1).innerText(), /102ページ/);
+  await page.close();
+});
