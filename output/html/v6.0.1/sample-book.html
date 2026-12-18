@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>冊子用テンプレート v6.0.1</title><style>/* Template_v6.0.1 のマスター。座標は 96 dpi（1 pt = 4/3 px）。 */
+:root {
+  --gothic: "BIZ UDPGothic", "BIZ UDPゴシック", sans-serif;
+  --mincho: "BIZ UDPMincho Medium", "BIZ UDP明朝 Medium", serif;
+  --code: Consolas, "BIZ UDGothic", monospace;
+  --ink: #111;
+  --dark: #4d4d50;
+  --gray: #8a8d8f;
+  --brand: #e94b22;
+  --blue: #0072b2;
+}
+* { box-sizing: border-box; }
+body { margin: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+a { color: var(--blue); }
+a:visited { color: #9e4f7d; }
+.slide {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  background: white;
+  color: var(--ink);
+  font: 24pt/1.2015 var(--gothic);
+  text-align: left;
+  text-indent: 0;
+  letter-spacing: normal;
+  line-break: strict;
+  overflow-wrap: normal;
+  font-variant-ligatures: none;
+}
+.slide h2, .slide h3, .slide p, .slide pre, .slide ul, .slide ol { margin: 0; }
+.slide h2 {
+  position: absolute;
+  left: 45.43px;
+  top: .5px;
+  font: bold 28pt/56.69px var(--gothic);
+  white-space: nowrap;
+}
+.slide::before {
+  content: "";
+  position: absolute;
+  inset: 54.69px 0 auto;
+  height: 4px;
+  background: #d0cfcf;
+}
+.slide .content {
+  position: absolute;
+  inset: 75.7px 44.26px 32.13px 45.38px;
+}
+.slide .logo {
+  position: absolute;
+  left: .94px;
+  top: 688.83px;
+  width: 151.18px;
+}
+.slide .folio {
+  position: absolute;
+  top: 693.8px;
+  right: 22px;
+  font: bold 10.6pt/21px var(--gothic);
+}
+.slide ul, .slide ol { list-style: none; padding: 0; }
+.slide li { position: relative; padding-left: 37.8px; }
+.slide li::before {
+  position: absolute;
+  content: "";
+  top: .34em;
+  left: .08em;
+  width: .58em;
+  height: .58em;
+  background: currentColor;
+}
+.slide ol { counter-reset: item; }
+.slide ol > li { counter-increment: item; }
+.slide ol > li::before {
+  content: counter(item) ".";
+  background: transparent;
+  top: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+}
+.slide li ul { font-size: 22pt; margin: 6pt 0 0 10px; }
+.slide li li { padding-left: 30px; }
+.slide li li::before { border-radius: 50%; }
+.slide li li ul { font-size: 20pt; }
+.slide li li li::before { content: "-"; top: 0; background: transparent; }
+.slide li + li, .slide .content > * + *, .slide .column > * + * { margin-top: 6pt; }
+.slide h3 { font-size: 24pt; }
+.slide code, .slide pre { font: 20pt/1.24 var(--code); }
+.slide :not(pre) > code { font-size: 1em; line-height: inherit; }
+.slide pre {
+  padding: 7pt 10pt;
+  border: 1.5pt solid var(--gray);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+.slide pre code { font: inherit; }
+.slide .content > * + :is(pre, table, .columns, h3, .diagram) { margin-top: 15pt; }
+.slide .columns { display: flex; gap: 28px; align-items: flex-start; }
+.slide .column { flex: 1; min-width: 0; }
+.slide .wide { flex: 1.5; }
+.slide img:not(.logo) { display: block; max-width: 100%; max-height: 410px; margin: auto; }
+.slide table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 19pt/1.23 var(--gothic);
+}
+.slide th, .slide td { border: 1pt solid var(--gray); padding: 6pt 8pt; text-align: left; }
+.slide th { background: var(--gray); }
+.slide tr:nth-child(odd) td { background: #eceded; }
+.slide .dense table, .slide .dense pre { font-size: 16.5pt; }
+.slide .dense th, .slide .dense td { padding: 4pt 6pt; }
+.slide .diagram { width: 85%; margin: auto; font-size: 21pt; text-align: center; }
+.slide .diagram p { border: 2pt solid var(--gray); padding: 8pt; }
+.slide .diagram p + p { margin-top: 23px; position: relative; }
+.slide .diagram p + p::before {
+  content: "";
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  height: 24px;
+  border-left: 3px solid var(--gray);
+}
+.slide .diagram p:has(strong:only-child) { border-color: var(--brand); background: #fbdcd2; }
+.slide .diagram strong { font-weight: normal; }
+.slide .plain li { padding-left: 0; }
+.slide .plain li::before { display: none; }
+
+/* 表紙・章扉の帯と右下の図形はテンプレートの元画像を使用する。 */
+.slide:is(.cover, .chapter) {
+  background: white url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABWMAAAOnCAMAAAByI6TaAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA/BpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYxIDY0LjE0MDk0OSwgMjAxMC8xMi8wNy0xMDo1NzowMSAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1wTU06T3JpZ2luYWxEb2N1bWVudElEPSJ1dWlkOjY1RTYzOTA2ODZDRjExREJBNkUyRDg4N0NFQUNCNDA3IiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOjA5M0YwNjFBMzZDRDExRTdBQTlDQzRGRjRCODQ3RTM2IiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjA5M0YwNjE5MzZDRDExRTdBQTlDQzRGRjRCODQ3RTM2IiB4bXA6Q3JlYXRvclRvb2w9IkFkb2JlIElsbHVzdHJhdG9yIENDIDIwMTcgKFdpbmRvd3MpIj4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InV1aWQ6ZGIzY2FjM2YtMjIwNS00OTRhLTgxMzctMWNlZTBhOTc3YWI4IiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjc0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SazEAl0AJVZigS6BEiuxQBdBiZVYoMugxEos0IVQYiUW6CIrsRILdJGVWIkFushKrMQCXWQlVmKBLrISK7HASmMlTGKBrLESJrFA1lgJk1gga6yESSyQNVbCJBbIGithEgtkjZUwiQWyxkqYxAJZYyVMYoGssRImsUDWWAmTWCBrrIRJLJA1VsIkFsgaK2ESC2SNlTCJBbLGSpjEAlljJUxigayxEiaxQNZYCZNYIGushEkskDVWwiQWyBorYRILZI2VMIkFssZKmMQCWWMlTGKBrLESJrFA1lgJk1gga6yESSyQNVbCJBbIGithEgtkjZUwiQWyxkqYxAJZYyVMYoGssRImsUDWWAmTWCBrrIRJLJA1VsIkFsgaK2ESC2SNlTCJBbLGSpjEAlljJUxigayxEiaxQNZYCZNYIGushEkskDVWwiQWyBorYRILZI2VMIkFssZKmMQCWWMlTGKBrLESJrFA1lgJk1gga6yESSyQNVbCJBbIGithEgtkjZUwiQWyxkqYxAJZYyVMYoGssRImsUDWWAmTWCBrrIRJLJA1VsIkFsgaK2ESC2SNlTCJBbLGSpjEAlljJUxigayxEiaxQNZYCZNYIGushEkskDVWwiQWyBorYRILZI2VMIkFssZKmMQCWWMlTGKBrLESJrFA1lgJk1gga6yESSyQNVbCJBbIGithEgtkjZUEgMxfgAEALINDfQAKiokAAAAASUVORK5CYII=) 969.6px 510.24px / 310.15px 210.22px no-repeat;
+}
+.slide:is(.cover, .chapter)::before {
+  left: 86.22px;
+  top: 279.7px;
+  width: 1108.66px;
+  height: 9.01px;
+  background: url(data:image/png;base64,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) center / 100% 100%;
+}
+.slide:is(.cover, .chapter) .logo { left: 35.78px; top: 38.73px; width: 441.02px; }
+.slide:is(.cover, .chapter) h2 { left: .56px; width: calc(100% - .56px); top: 225px; text-align: center; }
+.slide.cover::before { top: 372.4px; }
+.slide.cover h2 { top: 315px; font-size: 32pt; }
+.slide.cover .content { inset: 392px 0 0 .55px; text-align: center; font-weight: bold; }
+.slide.cover .content p:nth-child(2) {
+  position: absolute;
+  left: 126.5px;
+  top: 263px;
+  font: 18pt/1.2 var(--gothic);
+}
+.slide.chapter .content { inset: 302px 93px 48px 94.55px; }
+.slide.chapter .content > ul { margin-top: 8.5px; }
+.slide.chapter li:nth-child(n+4) { padding-right: 180px; }
+.slide:is(.closing, .trademarks, .credits)::before { display: none; }
+.slide.closing .logo { left: 265.24px; top: 291.59px; width: 749.53px; }
+.slide.trademarks .content { top: auto; bottom: 35px; font: 10.5pt/15.2px var(--gothic); }
+.slide.trademarks h3 { font-size: 12pt; }
+.slide.trademarks li { padding-left: 18px; margin: 0; }
+.slide.credits .content { top: 366px; font: 15pt/1.15 var(--gothic); }
+.slide.credits .editions { font-size: 13pt; line-height: 1.5; }
+.slide.credits .copyright { position: absolute; bottom: 6px; }
+@media screen {
+  .deck { background: #191919; overflow: hidden; }
+  .deck > .slide { display: none; position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(var(--scale, 1)); }
+  .deck > .slide.current { display: block; }
+}
+@media print {
+  @page wide { size: 960pt 540pt; margin: 0; }
+  .deck > .slide { page: wide; break-after: page; }
+}
+/* Textcode_v6.0.1 の A4 縦、上下左右 30/20/30/30 mm。 */
+@page { size: A4; margin: 0; }
+.paper {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  break-after: page;
+  background: white;
+  color: black;
+  font: 11pt/18pt "Times New Roman", var(--mincho);
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+.paper > header, .paper > footer {
+  position: absolute;
+  text-align: center;
+  left: 29.5mm;
+  right: 29.5mm;
+}
+.paper > header {
+  top: 14.8mm;
+  font: 11pt/16pt var(--gothic);
+  border-bottom: .48pt solid;
+}
+.paper > footer { top: 277mm; font: 11pt/16pt "Times New Roman"; }
+.paper > main { position: absolute; inset: 30mm 30mm 20mm; }
+.paper :is(h1, h2, h3, h4, p, ul, ol, figure, pre) { margin: 0; }
+.paper > main > :is(h1, h2, h3, h4), .paper strong, .paper b {
+  font-family: Arial, var(--gothic);
+  font-weight: 700;
+}
+.paper .title-line {
+  position: absolute;
+  left: -.5mm;
+  right: -.5mm;
+  bottom: 456.8pt;
+  padding: 0 1.4pt 0;
+  text-align: center;
+  font-size: 24pt;
+  line-height: 30pt;
+  border-bottom: .48pt solid;
+  text-wrap: balance;
+}
+.paper.title .title-line { font-size: 28pt; line-height: 34pt; bottom: 444.7pt; padding-bottom: 9.5pt; }
+.paper .book-code { position: absolute; top: 270pt; right: 0; font: 11pt/14pt Arial; }
+.paper .subtitle { position: absolute; top: 330pt; width: 100%; text-align: center; font: bold 16pt/22pt Arial, var(--gothic); }
+.paper .chapter-no {
+  position: absolute;
+  right: -30mm;
+  top: -30mm;
+  width: 134pt;
+  height: 127.8pt;
+  padding-right: 36pt;
+  letter-spacing: -3.6pt;
+  background: var(--brand);
+  color: white;
+  font: 72pt/121pt "Arial Black";
+  text-align: right;
+}
+.paper.intro .title-line { bottom: 462.8pt; padding-bottom: 3pt; }
+.paper.divider:not(.intro) .title-line { line-height: 27.5pt; }
+.paper.appendix .title-line { bottom: 474.8pt; }
+.paper .goals { position: absolute; top: 262pt; width: 100%; font: bold 14pt/24pt Arial, var(--gothic); }
+.paper .goals h2 { font-size: 18pt; margin-bottom: 8pt; }
+.paper .goals ul { padding-left: 11pt; list-style: none; }
+.paper .goals li { padding-left: 31.5pt; position: relative; }
+.paper .goals li::before, .paper .bullet::before {
+  content: "";
+  position: absolute;
+  left: .07em;
+  top: .56em;
+  width: .58em;
+  height: .58em;
+  background: currentColor;
+}
+.paper.marks main { top: auto; bottom: 29mm; left: 33.44mm; right: 33.44mm; font-size: 9pt; line-height: 11.1pt; }
+.paper.marks h2 { font-size: 16pt; line-height: 22pt; margin-bottom: 13pt; }
+.paper.marks ul { list-style: disc; padding-left: 42pt; }
+.paper.marks li { padding-left: 0; margin-bottom: 5.5pt; }
+.paper.marks li::marker { font: 9pt "Times New Roman"; }
+.paper.marks p { margin-left: 21pt; }
+.paper .page-title { font-size: 24pt; line-height: 36pt; padding-top: 11pt; margin-bottom: 18pt;
+  text-align: center; letter-spacing: 20pt; }
+.paper .section { font-size: 16pt; line-height: 21pt; margin-bottom: 8pt; }
+.paper .subsection { font-size: 14pt; line-height: 19pt; margin-bottom: 5pt; }
+.paper .minor { font-size: 12pt; line-height: 18pt; margin: 12pt 0 6pt; }
+.paper main > :first-child { margin-top: 0; }
+.paper .intro-head { padding-top: 8pt; }
+.paper .slide-frame {
+  position: relative;
+  height: 247.5pt;
+  width: calc(100% + .72pt);
+  margin-left: -.36pt;
+  margin-bottom: 24.5pt;
+  border: .72pt solid;
+}
+.paper .slide-frame .slide {
+  position: absolute;
+  left: 2.45pt;
+  top: 1pt;
+  zoom: .4369;
+}
+.paper .slide-frame.ruled { margin-bottom: 26.8pt; }
+.paper .slide-frame.ruled::after {
+  content: "";
+  position: absolute;
+  left: -1.8pt;
+  right: -1.8pt;
+  bottom: -8.25pt;
+  height: .72pt;
+  background: black;
+}
+.paper .para { text-indent: 1em; }
+.paper .bullet, .paper .step { display: block; position: relative; margin-left: 21pt; padding-left: 21pt; }
+.paper .bullet.level2 { margin-left: 42.5pt; }
+.paper .bullet.level2::before { border-radius: 50%; }
+.paper .bullet.level3 { margin-left: 63.8pt; }
+.paper .bullet.level3::before { top: .78em; height: .6pt; width: .45em; }
+.paper .step { margin-left: 0; padding-left: 18pt; }
+.paper .step .marker { position: absolute; left: 0; }
+.paper .step.nested { margin-left: 21pt; padding-left: 21pt; }
+.paper .continuation { margin-left: 42pt; }
+.paper .example {
+  margin: 2pt 14mm 12pt;
+  padding: 0 10pt;
+  border: .5pt solid;
+  box-shadow: .8pt .8pt black;
+  font: 10pt/18pt var(--code);
+  white-space: pre-wrap;
+}
+.paper .example em { font-weight: bold; }
+.paper .contents-line, .paper .index-line {
+  display: flex;
+  align-items: baseline;
+  color: black;
+  text-decoration: none;
+  font: bold 12pt/18pt Arial, "BIZ UDGothic", var(--gothic);
+}
+.paper .leader { flex: 1 0 6pt; margin-inline: 2pt; border-bottom: 1pt dotted; }
+.paper .contents-line + .depth1 { margin-top: 18pt; }
+.paper .depth1 + .depth2 { margin-top: 12pt; }
+.paper .depth2 { font-size: 10pt; margin-left: 11pt; }
+.paper .depth3 { font: 10pt/18pt Arial, var(--gothic); margin-left: 22pt; }
+.paper .index-area { display: grid; grid-template-columns: 1fr 1fr; gap: 36pt; }
+.paper .index-area > div { min-width: 0; }
+.paper .index-area h3 { font: bold 11pt/24pt var(--gothic); margin-top: 6pt; }
+.paper .index-line { font: inherit; }
+.paper .index-line a { color: black; text-decoration: none; }
+.paper .index-line .targets { flex-shrink: 0; }
+.paper .colophon { position: absolute; top: 418pt; width: 100%; font: 10pt/13pt Arial, var(--gothic); }
+.colophon .row { display: grid; grid-template-columns: 52% 48%; padding-inline: 5pt; }
+.colophon .notice { height: 72pt; padding-bottom: 10pt; align-items: end; border-bottom: .5pt solid; }
+.colophon .publication { height: 167pt; padding-top: 10pt; border-bottom: .5pt solid; }
+.colophon .publisher { padding-top: 21pt; position: relative; }
+.colophon .author { position: absolute; left: -45pt; top: 15pt; }
+.colophon .address { margin-top: 8pt; }
+.colophon .web { display: block; margin-top: 13pt; color: inherit; text-decoration: none; }
+.colophon .copyright { padding-top: 4pt; align-items: center; }
+.colophon .copyright span { text-align: right; padding-right: 35pt; }
+.editions > div { display: grid; grid-template-columns: 6.5em 3em auto; gap: 1em; }
+@media screen {
+  body.book { background: #dedede; }
+  .paper { margin: 16px auto; box-shadow: 0 2px 6px #0003; }
+}
+</style>
+<body class="book"><section class="paper title"><main><h1 class="title-line">テキストタイトル</h1><div class="book-code">TEXT CODE</div><div class="subtitle">テキストサブタイトル</div></main></section>
+<section class="paper divider intro"><main><div class="chapter-no"></div><h1 class="title-line">はじめに</h1></main></section>
+<section class="paper "><header>はじめに</header><main><h2 class="section intro-head">コースの目標</h2><div class="slide-frame ruled"><article class="slide " id="slide-goals"><img class="logo" alt="TRAINOCATE" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTEzMy44NiAyMDYuOTMiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIGlkPSJf44Os44Kk44Ok44O8XzEiIG92ZXJmbG93PSJoaWRkZW4iPjxkZWZzPjwvZGVmcz48cGF0aCBkPSJNMTIyLjEzIDEzOC41NCA5MS4yNSAxMzguNTYgMTYwLjQ4IDY5LjY4IDE5OS42MyAxMDguODNDMTk5Ljc4IDEwNy4wNyAxOTkuODcgMTA1LjI5IDE5OS44NyAxMDMuNSAxOTkuODcgNjcuNDggMTcwLjY4IDM4LjI5IDEzNC42NyAzOC4yOSA5OC42NiAzOC4yOSA2OS40NSA2Ny40OCA2OS40NSAxMDMuNSA2OS40NSAxMzkuNTIgOTguNjUgMTY4LjcgMTM0LjY3IDE2OC43IDE2MC4xNCAxNjguNyAxODIuMTggMTU0LjA4IDE5Mi45MSAxMzIuNzlMMTYwLjQ4IDEwMC4zNyAxMjIuMTMgMTM4LjUzWiIgZmlsbD0iI0ZGNDcxMyIvPjxnPjxwYXRoIGQ9Ik0yNjcuMjEgODguOTggMjQ2Ljk2IDg4Ljk4IDI0Ni45NiA2OS40NyAzMTAuNDYgNjkuNDcgMzEwLjQ2IDg4Ljk4IDI5MC4yMSA4OC45OCAyOTAuMjEgMTM4LjQ0IDI2Ny4yMSAxMzguNDQgMjY3LjIxIDg4Ljk4WiIgZmlsbD0iIzc2Nzc3QSIvPjxwYXRoIGQ9Ik0zMzIuNCA2OS40NyAzNjYuMDEgNjkuNDdDMzc4LjIxIDY5LjQ3IDM4NS45NyA3Mi41MiAzOTAuNzkgNzcuMzYgMzk0LjkyIDgxLjQ5IDM5Ny4wOCA4Ni42MiAzOTcuMDggOTMuN0wzOTcuMDggOTMuOUMzOTcuMDggMTAzLjk1IDM5MS44OCAxMTAuOTUgMzgzLjUyIDExNC45OUwzOTkuNTQgMTM4LjQ0IDM3My4zIDEzOC40NCAzNjAuMzMgMTE4LjczIDM1NS40MSAxMTguNzMgMzU1LjQxIDEzOC40NCAzMzIuNCAxMzguNDQgMzMyLjQgNjkuNDdaTTM2NS4zMiAxMDIuMjlDMzcwLjgzIDEwMi4yOSAzNzQuMTcgOTkuODIgMzc0LjE3IDk1LjU4TDM3NC4xNyA5NS4zOUMzNzQuMTcgOTAuOTYgMzcwLjcyIDg4Ljc5IDM2NS40MiA4OC43OUwzNTUuNCA4OC43OSAzNTUuNCAxMDIuMjkgMzY1LjMyIDEwMi4yOVoiIGZpbGw9IiM3Njc3N0EiLz48cGF0aCBkPSJNNTA5LjMgNjkuNDcgNTMyLjMxIDY5LjQ3IDUzMi4zMSAxMzguNDQgNTA5LjMgMTM4LjQ0IDUwOS4zIDY5LjQ3WiIgZmlsbD0iIzc2Nzc3QSIvPjxwYXRoIGQ9Ik01NjIuMDMgNjkuNDcgNTgzLjU2IDY5LjQ3IDYwOC4wMyA5OS45MiA2MDguMDMgNjkuNDcgNjMwLjgzIDY5LjQ3IDYzMC44MyAxMzguNDQgNjEwLjM4IDEzOC40NCA1ODQuODMgMTA2LjYyIDU4NC44MyAxMzguNDQgNTYyLjAyIDEzOC40NCA1NjIuMDIgNjkuNDdaIiBmaWxsPSIjNzY3NzdBIi8+PHBhdGggZD0iTTY1MC44OSAxMDQuMTYgNjUwLjg5IDEwMy45N0M2NTAuODkgODMuOTYgNjY3LjMgNjggNjg4LjU0IDY4IDcwOS43OCA2OCA3MjUuOTkgODMuNzcgNzI1Ljk5IDEwMy43N0w3MjUuOTkgMTAzLjk3QzcyNS45OSAxMjMuOTcgNzA5LjU3IDEzOS45MyA2ODguMzQgMTM5LjkzIDY2Ny4xMSAxMzkuOTMgNjUwLjkgMTI0LjE3IDY1MC45IDEwNC4xNlpNNzAyLjggMTA0LjE2IDcwMi44IDEwMy45N0M3MDIuOCA5NS43OSA2OTcuMiA4OC40IDY4OC4zNCA4OC40IDY3OS40OCA4OC40IDY3NC4wOSA5NS42OCA2NzQuMDkgMTAzLjc2TDY3NC4wOSAxMDMuOTZDNjc0LjA5IDExMi4xMyA2NzkuNjkgMTE5LjUyIDY4OC41NSAxMTkuNTIgNjk3LjQxIDExOS41MiA3MDIuOCAxMTIuMjMgNzAyLjggMTA0LjE1WiIgZmlsbD0iIzc2Nzc3QSIvPjxwYXRoIGQ9Ik04NTcuNDQgNjguOTggODgwLjI0IDY4Ljk4IDkwOS4yNCAxMzguNDQgODg0LjI4IDEzOC40NCA4ODAuNjQgMTI5LjE4IDg1Ni41NiAxMjkuMTggODUzLjAyIDEzOC40NCA4MjguNDQgMTM4LjQ0IDg1Ny40MyA2OC45OFpNODc0Ljk1IDExMi44MyA4NjguNjUgOTYuMDggODYyLjM2IDExMi44MyA4NzQuOTUgMTEyLjgzWiIgZmlsbD0iIzc2Nzc3QSIvPjxwYXRoIGQ9Ik00MzkuNTkgNjguOTggNDYyLjM5IDY4Ljk4IDQ5MS4zOCAxMzguNDQgNDY2LjQzIDEzOC40NCA0NjIuNzggMTI5LjE4IDQzOC43MSAxMjkuMTggNDM1LjE4IDEzOC40NCA0MTAuNjEgMTM4LjQ0IDQzOS42IDY4Ljk4Wk00NTcuMDggMTEyLjgzIDQ1MC43OSA5Ni4wOCA0NDQuNSAxMTIuODMgNDU3LjA4IDExMi44M1oiIGZpbGw9IiM3Njc3N0EiLz48cGF0aCBkPSJNOTM4LjAxIDg4Ljk4IDkxNy43NyA4OC45OCA5MTcuNzcgNjkuNDcgOTgxLjI3IDY5LjQ3IDk4MS4yNyA4OC45OCA5NjEuMDIgODguOTggOTYxLjAyIDEzOC40NCA5MzguMDEgMTM4LjQ0IDkzOC4wMSA4OC45OFoiIGZpbGw9IiM3Njc3N0EiLz48cGF0aCBkPSJNMTAwNS4yNCA2OS40NyAxMDY0LjQxIDY5LjQ3IDEwNjQuNDEgODguMzkgMTAyNy44NSA4OC4zOSAxMDI3Ljg1IDk1LjM5IDEwNTguNDMgOTUuMzkgMTA1OC40MyAxMTIuMDMgMTAyNy44NSAxMTIuMDMgMTAyNy44NSAxMTkuNTIgMTA2NC40MSAxMTkuNTIgMTA2NC40MSAxMzguNDQgMTAwNS4yNSAxMzguNDQgMTAwNS4yNSA2OS40N1oiIGZpbGw9IiM3Njc3N0EiLz48cGF0aCBkPSJNNzgwLjQ1IDExOS41M0M3NzEuNiAxMTkuNTMgNzY2LjAxIDExMi4xNCA3NjYuMDEgMTAzLjk3TDc2Ni4wMSAxMDMuNzdDNzY2LjAxIDk1LjY5IDc3MS41MSA4OC40MSA3ODAuMjYgODguNDEgNzg2LjA3IDg4LjQxIDc5MC40NiA5MS41OSA3OTIuOCA5Ni4wOUw4MTcuMDggOTYuMDlDODEzLjUzIDc5Ljg4IDc5OC44OSA2OC4wMSA3ODAuNDYgNjguMDEgNzU5LjIzIDY4LjAxIDc0Mi44MSA4My45NyA3NDIuODEgMTAzLjk4TDc0Mi44MSAxMDQuMTdDNzQyLjgxIDEyNC4xOCA3NTkuMDMgMTM5Ljk0IDc4MC4yNiAxMzkuOTQgNzk4LjI0IDEzOS45NCA4MTIuNzYgMTI4LjQ5IDgxNi43OSAxMTIuODRMNzkyLjM1IDExMi44NEM3ODkuOTMgMTE2LjgxIDc4NS44MSAxMTkuNTQgNzgwLjQ2IDExOS41NFoiIGZpbGw9IiM3Njc3N0EiLz48L2c+PC9zdmc+"><h2>コースの目標</h2><div class="content"><ul>
+<li>既存のテキストを改訂できる</li>
+<li>新規テキストを開発できる</li>
+<li>既存テキストの不備を指摘できる</li>
+</ul></div><span class="folio">6</span></article>
+</div><p class="para">箇条書きの例</p><p class="bullet">箇条書き1</p><p class="bullet">箇条書きで1行を超える文が正しくインデントされるかどうかを確かめる必要があるので、長く書く</p><p class="continuation">段落番号継続行</p></main><footer>6</footer></section>
+<section class="paper divider "><main><div class="chapter-no">1</div><h1 class="title-line">第1章 章見出し</h1><div class="goals"><h2>章の目標</h2><ul><li>章の学習目標</li><li>章の学習目標</li></ul></div></main></section>
+<section class="paper "><header>第1章 章見出し</header><main><h2 class="section">章の概要</h2><div class="slide-frame"><article class="slide " id="slide-outline"><img class="logo" alt="TRAINOCATE" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTEzMy44NiAyMDYuOTMiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIGlkPSJf44Os44Kk44Ok44O8XzEiIG92ZXJmbG93PSJoaWRkZW4iPjxkZWZzPjwvZGVmcz48cGF0aCBkPSJNMTIyLjEzIDEzOC41NCA5MS4yNSAxMzguNTYgMTYwLjQ4IDY5LjY4IDE5OS42MyAxMDguODNDMTk5Ljc4IDEwNy4wNyAxOTkuODcgMTA1LjI5IDE5OS44NyAxMDMuNSAxOTkuODcgNjcuNDggMTcwLjY4IDM4LjI5IDEzNC42NyAzOC4yOSA5OC42NiAzOC4yOSA2OS40NSA2Ny40OCA2OS40NSAxMDMuNSA2OS40NSAxMzkuNTIgOTguNjUgMTY4LjcgMTM0LjY3IDE2OC43IDE2MC4xNCAxNjguNyAxODIuMTggMTU0LjA4IDE5Mi45MSAxMzIuNzlMMTYwLjQ4IDEwMC4zNyAxMjIuMTMgMTM4LjUzWiIgZmlsbD0iI0ZGNDcxMyIvPjxnPjxwYXRoIGQ9Ik0yNjcuMjEgODguOTggMjQ2Ljk2IDg4Ljk4IDI0Ni45NiA2OS40NyAzMTAuNDYgNjkuNDcgMzEwLjQ2IDg4Ljk4IDI5MC4yMSA4OC45OCAyOTAuMjEgMTM4LjQ0IDI2Ny4yMSAxMzguNDQgMjY3LjIxIDg4Ljk4WiIgZmlsbD0iIzc2Nzc3QSIvPjxwYXRoIGQ9Ik0zMzIuNCA2OS40NyAzNjYuMDEgNjkuNDdDMzc4LjIxIDY5LjQ3IDM4NS45NyA3Mi41MiAzOTAuNzkgNzcuMzYgMzk0LjkyIDgxLjQ5IDM5Ny4wOCA4Ni42MiAzOTcuMDggOTMuN0wzOTcuMDggOTMuOUMzOTcuMDggMTAzLjk1IDM5MS44OCAxMTAuOTUgMzgzLjUyIDExNC45OUwzOTkuNTQgMTM4LjQ0IDM3My4zIDEzOC40NCAzNjAuMzMgMTE4LjczIDM1NS40MSAxMTguNzMgMzU1LjQxIDEzOC40NCAzMzIuNCAxMzguNDQgMzMyLjQgNjkuNDdaTTM2NS4zMiAxMDIuMjlDMzcwLjgzIDEwMi4yOSAzNzQuMTcgOTkuODIgMzc0LjE3IDk1LjU4TDM3NC4xNyA5NS4zOUMzNzQuMTcgOTAuOTYgMzcwLjcyIDg4Ljc5IDM2NS40MiA4OC43OUwzNTUuNCA4OC43OSAzNTUuNCAxMDIuMjkgMzY1LjMyIDEwMi4yOVoiIGZpbGw9IiM3Njc3N0EiLz48cGF0aCBkPSJNNTA5LjMgNjkuNDcgNTMyLjMxIDY5LjQ3IDUzMi4zMSAxMzguNDQgNTA5LjMgMTM4LjQ0IDUwOS4zIDY5LjQ3WiIgZmlsbD0iIzc2Nzc3QSIvPjxwYXRoIGQ9Ik01NjIuMDMgNjkuNDcgNTgzLjU2IDY5LjQ3IDYwOC4wMyA5OS45MiA2MDguMDMgNjkuNDcgNjMwLjgzIDY5LjQ3IDYzMC44MyAxMzguNDQgNjEwLjM4IDEzOC40NCA1ODQuODMgMTA2LjYyIDU4NC44MyAxMzguNDQgNTYyLjAyIDEzOC40NCA1NjIuMDIgNjkuNDdaIiBmaWxsPSIjNzY3NzdBIi8+PHBhdGggZD0iTTY1MC44OSAxMDQuMTYgNjUwLjg5IDEwMy45N0M2NTAuODkgODMuOTYgNjY3LjMgNjggNjg4LjU0IDY4IDcwOS43OCA2OCA3MjUuOTkgODMuNzcgNzI1Ljk5IDEwMy43N0w3MjUuOTkgMTAzLjk3QzcyNS45OSAxMjMuOTcgNzA5LjU3IDEzOS45MyA2ODguMzQgMTM5LjkzIDY2Ny4xMSAxMzkuOTMgNjUwLjkgMTI0LjE3IDY1MC45IDEwNC4xNlpNNzAyLjggMTA0LjE2IDcwMi44IDEwMy45N0M3MDIuOCA5NS43OSA2OTcuMiA4OC40IDY4OC4zNCA4OC40IDY3OS40OCA4OC40IDY3NC4wOSA5NS42OCA2NzQuMDkgMTAzLjc2TDY3NC4wOSAxMDMuOTZDNjc0LjA5IDExMi4xMyA2NzkuNjkgMTE5LjUyIDY4OC41NSAxMTkuNTIgNjk3LjQxIDExOS41MiA3MDIuOCAxMTIuMjMgNzAyLjggMTA0LjE1WiIgZmlsbD0iIzc2Nzc3QSIvPjxwYXRoIGQ9Ik04NTcuNDQgNjguOTggODgwLjI0IDY4Ljk4IDkwOS4yNCAxMzguNDQgODg0LjI4IDEzOC40NCA4ODAuNjQgMTI5LjE4IDg1Ni41NiAxMjkuMTggODUzLjAyIDEzOC40NCA4MjguNDQgMTM4LjQ0IDg1Ny40MyA2OC45OFpNODc0Ljk1IDExMi44MyA4NjguNjUgOTYuMDggODYyLjM2IDExMi44MyA4NzQuOTUgMTEyLjgzWiIgZmlsbD0iIzc2Nzc3QSIvPjxwYXRoIGQ9Ik00MzkuNTkgNjguOTggNDYyLjM5IDY4Ljk4IDQ5MS4zOCAxMzguNDQgNDY2LjQzIDEzOC40NCA0NjIuNzggMTI5LjE4IDQzOC43MSAxMjkuMTggNDM1LjE4IDEzOC40NCA0MTAuNjEgMTM4LjQ0IDQzOS42IDY4Ljk4Wk00NTcuMDggMTEyLjgzIDQ1MC43OSA5Ni4wOCA0NDQuNSAxMTIuODMgNDU3LjA4IDExMi44M1oiIGZpbGw9IiM3Njc3N0EiLz48cGF0aCBkPSJNOTM4LjAxIDg4Ljk4IDkxNy43NyA4OC45OCA5MTcuNzcgNjkuNDcgOTgxLjI3IDY5LjQ3IDk4MS4yNyA4OC45OCA5NjEuMDIgODguOTggOTYxLjAyIDEzOC40NCA5MzguMDEgMTM4LjQ0IDkzOC4wMSA4OC45OFoiIGZpbGw9IiM3Njc3N0EiLz48cGF0aCBkPSJNMTAwNS4yNCA2OS40NyAxMDY0LjQxIDY5LjQ3IDEwNjQuNDEgODguMzkgMTAyNy44NSA4OC4zOSAxMDI3Ljg1IDk1LjM5IDEwNTguNDMgOTUuMzkgMTA1OC40MyAxMTIuMDMgMTAyNy44NSAxMTIuMDMgMTAyNy44NSAxMTkuNTIgMTA2NC40MSAxMTkuNTIgMTA2NC40MSAxMzguNDQgMTAwNS4yNSAxMzguNDQgMTAwNS4yNSA2OS40N1oiIGZpbGw9IiM3Njc3N0EiLz48cGF0aCBkPSJNNzgwLjQ1IDExOS41M0M3NzEuNiAxMTkuNTMgNzY2LjAxIDExMi4xNCA3NjYuMDEgMTAzLjk3TDc2Ni4wMSAxMDMuNzdDNzY2LjAxIDk1LjY5IDc3MS41MSA4OC40MSA3ODAuMjYgODguNDEgNzg2LjA3IDg4LjQxIDc5MC40NiA5MS41OSA3OTIuOCA5Ni4wOUw4MTcuMDggOTYuMDlDODEzLjUzIDc5Ljg4IDc5OC44OSA2OC4wMSA3ODAuNDYgNjguMDEgNzU5LjIzIDY4LjAxIDc0Mi44MSA4My45NyA3NDIuODEgMTAzLjk4TDc0Mi44MSAxMDQuMTdDNzQyLjgxIDEyNC4xOCA3NTkuMDMgMTM5Ljk0IDc4MC4yNiAxMzkuOTQgNzk4LjI0IDEzOS45NCA4MTIuNzYgMTI4LjQ5IDgxNi43OSAxMTIuODRMNzkyLjM1IDExMi44NEM3ODkuOTMgMTE2LjgxIDc4NS44MSAxMTkuNTQgNzgwLjQ2IDExOS41NFoiIGZpbGw9IiM3Njc3N0EiLz48L2c+PC9zdmc+"><h2>章の概要</h2><div class="content"><ol type="1">
+<li>スライドマスターとは</li>
+<li>スライドマスターの利用</li>
+<li>スライドマスターの修正</li>
+<li>概要とまとめは同じ内容</li>
+<li>節番号にあわせて数字を入れる</li>
+</ol></div><span class="folio">11</span></article>
+</div><p class="para">索引項目</p></main><footer>15</footer></section>
+<section class="paper divider "><main><div class="chapter-no">L1</div><h1 class="title-line">演習 1 演習見出し</h1></main></section>
+<section class="paper divider appendix"><main><div class="chapter-no">A</div><h1 class="title-line">付録 A 付録の見出し</h1></main></section>
+</body></html>

@@ -1,0 +1,172 @@
+/* Template_v6.0.1 のマスター。座標は 96 dpi（1 pt = 4/3 px）。 */
+:root {
+  --gothic: "BIZ UDPGothic", "BIZ UDPゴシック", sans-serif;
+  --mincho: "BIZ UDPMincho Medium", "BIZ UDP明朝 Medium", serif;
+  --code: Consolas, "BIZ UDGothic", monospace;
+  --ink: #111;
+  --dark: #4d4d50;
+  --gray: #8a8d8f;
+  --brand: #e94b22;
+  --blue: #0072b2;
+}
+* { box-sizing: border-box; }
+body { margin: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+a { color: var(--blue); }
+a:visited { color: #9e4f7d; }
+.slide {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  background: white;
+  color: var(--ink);
+  font: 24pt/1.2015 var(--gothic);
+  text-align: left;
+  text-indent: 0;
+  letter-spacing: normal;
+  line-break: strict;
+  overflow-wrap: normal;
+  font-variant-ligatures: none;
+}
+.slide h2, .slide h3, .slide p, .slide pre, .slide ul, .slide ol { margin: 0; }
+.slide h2 {
+  position: absolute;
+  left: 45.43px;
+  top: .5px;
+  font: bold 28pt/56.69px var(--gothic);
+  white-space: nowrap;
+}
+.slide::before {
+  content: "";
+  position: absolute;
+  inset: 54.69px 0 auto;
+  height: 4px;
+  background: #d0cfcf;
+}
+.slide .content {
+  position: absolute;
+  inset: 75.7px 44.26px 32.13px 45.38px;
+}
+.slide .logo {
+  position: absolute;
+  left: .94px;
+  top: 688.83px;
+  width: 151.18px;
+}
+.slide .folio {
+  position: absolute;
+  top: 693.8px;
+  right: 22px;
+  font: bold 10.6pt/21px var(--gothic);
+}
+.slide ul, .slide ol { list-style: none; padding: 0; }
+.slide li { position: relative; padding-left: 37.8px; }
+.slide li::before {
+  position: absolute;
+  content: "";
+  top: .34em;
+  left: .08em;
+  width: .58em;
+  height: .58em;
+  background: currentColor;
+}
+.slide ol { counter-reset: item; }
+.slide ol > li { counter-increment: item; }
+.slide ol > li::before {
+  content: counter(item) ".";
+  background: transparent;
+  top: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+}
+.slide li ul { font-size: 22pt; margin: 6pt 0 0 10px; }
+.slide li li { padding-left: 30px; }
+.slide li li::before { border-radius: 50%; }
+.slide li li ul { font-size: 20pt; }
+.slide li li li::before { content: "-"; top: 0; background: transparent; }
+.slide li + li, .slide .content > * + *, .slide .column > * + * { margin-top: 6pt; }
+.slide h3 { font-size: 24pt; }
+.slide code, .slide pre { font: 20pt/1.24 var(--code); }
+.slide :not(pre) > code { font-size: 1em; line-height: inherit; }
+.slide pre {
+  padding: 7pt 10pt;
+  border: 1.5pt solid var(--gray);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+.slide pre code { font: inherit; }
+.slide .content > * + :is(pre, table, .columns, h3, .diagram) { margin-top: 15pt; }
+.slide .columns { display: flex; gap: 28px; align-items: flex-start; }
+.slide .column { flex: 1; min-width: 0; }
+.slide .wide { flex: 1.5; }
+.slide img:not(.logo) { display: block; max-width: 100%; max-height: 410px; margin: auto; }
+.slide table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 19pt/1.23 var(--gothic);
+}
+.slide th, .slide td { border: 1pt solid var(--gray); padding: 6pt 8pt; text-align: left; }
+.slide th { background: var(--gray); }
+.slide tr:nth-child(odd) td { background: #eceded; }
+.slide .dense table, .slide .dense pre { font-size: 16.5pt; }
+.slide .dense th, .slide .dense td { padding: 4pt 6pt; }
+.slide .diagram { width: 85%; margin: auto; font-size: 21pt; text-align: center; }
+.slide .diagram p { border: 2pt solid var(--gray); padding: 8pt; }
+.slide .diagram p + p { margin-top: 23px; position: relative; }
+.slide .diagram p + p::before {
+  content: "";
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  height: 24px;
+  border-left: 3px solid var(--gray);
+}
+.slide .diagram p:has(strong:only-child) { border-color: var(--brand); background: #fbdcd2; }
+.slide .diagram strong { font-weight: normal; }
+.slide .plain li { padding-left: 0; }
+.slide .plain li::before { display: none; }
+
+/* 表紙・章扉の帯と右下の図形はテンプレートの元画像を使用する。 */
+.slide:is(.cover, .chapter) {
+  background: white url(corner.png) 969.6px 510.24px / 310.15px 210.22px no-repeat;
+}
+.slide:is(.cover, .chapter)::before {
+  left: 86.22px;
+  top: 279.7px;
+  width: 1108.66px;
+  height: 9.01px;
+  background: url(rule.png) center / 100% 100%;
+}
+.slide:is(.cover, .chapter) .logo { left: 35.78px; top: 38.73px; width: 441.02px; }
+.slide:is(.cover, .chapter) h2 { left: .56px; width: calc(100% - .56px); top: 225px; text-align: center; }
+.slide.cover::before { top: 372.4px; }
+.slide.cover h2 { top: 315px; font-size: 32pt; }
+.slide.cover .content { inset: 392px 0 0 .55px; text-align: center; font-weight: bold; }
+.slide.cover .content p:nth-child(2) {
+  position: absolute;
+  left: 126.5px;
+  top: 263px;
+  font: 18pt/1.2 var(--gothic);
+}
+.slide.chapter .content { inset: 302px 93px 48px 94.55px; }
+.slide.chapter .content > ul { margin-top: 8.5px; }
+.slide.chapter li:nth-child(n+4) { padding-right: 180px; }
+.slide:is(.closing, .trademarks, .credits)::before { display: none; }
+.slide.closing .logo { left: 265.24px; top: 291.59px; width: 749.53px; }
+.slide.trademarks .content { top: auto; bottom: 35px; font: 10.5pt/15.2px var(--gothic); }
+.slide.trademarks h3 { font-size: 12pt; }
+.slide.trademarks li { padding-left: 18px; margin: 0; }
+.slide.credits .content { top: 366px; font: 15pt/1.15 var(--gothic); }
+.slide.credits .editions { font-size: 13pt; line-height: 1.5; }
+.slide.credits .copyright { position: absolute; bottom: 6px; }
+@media screen {
+  .deck { background: #191919; overflow: hidden; }
+  .deck > .slide { display: none; position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(var(--scale, 1)); }
+  .deck > .slide.current { display: block; }
+}
+@media print {
+  @page wide { size: 960pt 540pt; margin: 0; }
+  .deck > .slide { page: wide; break-after: page; }
+}

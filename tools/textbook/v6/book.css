@@ -1,0 +1,164 @@
+/* Textcode_v6.0.1 の A4 縦、上下左右 30/20/30/30 mm。 */
+@page { size: A4; margin: 0; }
+.paper {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  break-after: page;
+  background: white;
+  color: black;
+  font: 11pt/18pt "Times New Roman", var(--mincho);
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+.paper > header, .paper > footer {
+  position: absolute;
+  text-align: center;
+  left: 29.5mm;
+  right: 29.5mm;
+}
+.paper > header {
+  top: 14.8mm;
+  font: 11pt/16pt var(--gothic);
+  border-bottom: .48pt solid;
+}
+.paper > footer { top: 277mm; font: 11pt/16pt "Times New Roman"; }
+.paper > main { position: absolute; inset: 30mm 30mm 20mm; }
+.paper :is(h1, h2, h3, h4, p, ul, ol, figure, pre) { margin: 0; }
+.paper > main > :is(h1, h2, h3, h4), .paper strong, .paper b {
+  font-family: Arial, var(--gothic);
+  font-weight: 700;
+}
+.paper .title-line {
+  position: absolute;
+  left: -.5mm;
+  right: -.5mm;
+  bottom: 456.8pt;
+  padding: 0 1.4pt 0;
+  text-align: center;
+  font-size: 24pt;
+  line-height: 30pt;
+  border-bottom: .48pt solid;
+  text-wrap: balance;
+}
+.paper.title .title-line { font-size: 28pt; line-height: 34pt; bottom: 444.7pt; padding-bottom: 9.5pt; }
+.paper .book-code { position: absolute; top: 270pt; right: 0; font: 11pt/14pt Arial; }
+.paper .subtitle { position: absolute; top: 330pt; width: 100%; text-align: center; font: bold 16pt/22pt Arial, var(--gothic); }
+.paper .chapter-no {
+  position: absolute;
+  right: -30mm;
+  top: -30mm;
+  width: 134pt;
+  height: 127.8pt;
+  padding-right: 36pt;
+  letter-spacing: -3.6pt;
+  background: var(--brand);
+  color: white;
+  font: 72pt/121pt "Arial Black";
+  text-align: right;
+}
+.paper.intro .title-line { bottom: 462.8pt; padding-bottom: 3pt; }
+.paper.divider:not(.intro) .title-line { line-height: 27.5pt; }
+.paper.appendix .title-line { bottom: 474.8pt; }
+.paper .goals { position: absolute; top: 262pt; width: 100%; font: bold 14pt/24pt Arial, var(--gothic); }
+.paper .goals h2 { font-size: 18pt; margin-bottom: 8pt; }
+.paper .goals ul { padding-left: 11pt; list-style: none; }
+.paper .goals li { padding-left: 31.5pt; position: relative; }
+.paper .goals li::before, .paper .bullet::before {
+  content: "";
+  position: absolute;
+  left: .07em;
+  top: .56em;
+  width: .58em;
+  height: .58em;
+  background: currentColor;
+}
+.paper.marks main { top: auto; bottom: 29mm; left: 33.44mm; right: 33.44mm; font-size: 9pt; line-height: 11.1pt; }
+.paper.marks h2 { font-size: 16pt; line-height: 22pt; margin-bottom: 13pt; }
+.paper.marks ul { list-style: disc; padding-left: 42pt; }
+.paper.marks li { padding-left: 0; margin-bottom: 5.5pt; }
+.paper.marks li::marker { font: 9pt "Times New Roman"; }
+.paper.marks p { margin-left: 21pt; }
+.paper .page-title { font-size: 24pt; line-height: 36pt; padding-top: 11pt; margin-bottom: 18pt;
+  text-align: center; letter-spacing: 20pt; }
+.paper .section { font-size: 16pt; line-height: 21pt; margin-bottom: 8pt; }
+.paper .subsection { font-size: 14pt; line-height: 19pt; margin-bottom: 5pt; }
+.paper .minor { font-size: 12pt; line-height: 18pt; margin: 12pt 0 6pt; }
+.paper main > :first-child { margin-top: 0; }
+.paper .intro-head { padding-top: 8pt; }
+.paper .slide-frame {
+  position: relative;
+  height: 247.5pt;
+  width: calc(100% + .72pt);
+  margin-left: -.36pt;
+  margin-bottom: 24.5pt;
+  border: .72pt solid;
+}
+.paper .slide-frame .slide {
+  position: absolute;
+  left: 2.45pt;
+  top: 1pt;
+  zoom: .4369;
+}
+.paper .slide-frame.ruled { margin-bottom: 26.8pt; }
+.paper .slide-frame.ruled::after {
+  content: "";
+  position: absolute;
+  left: -1.8pt;
+  right: -1.8pt;
+  bottom: -8.25pt;
+  height: .72pt;
+  background: black;
+}
+.paper .para { text-indent: 1em; }
+.paper .bullet, .paper .step { display: block; position: relative; margin-left: 21pt; padding-left: 21pt; }
+.paper .bullet.level2 { margin-left: 42.5pt; }
+.paper .bullet.level2::before { border-radius: 50%; }
+.paper .bullet.level3 { margin-left: 63.8pt; }
+.paper .bullet.level3::before { top: .78em; height: .6pt; width: .45em; }
+.paper .step { margin-left: 0; padding-left: 18pt; }
+.paper .step .marker { position: absolute; left: 0; }
+.paper .step.nested { margin-left: 21pt; padding-left: 21pt; }
+.paper .continuation { margin-left: 42pt; }
+.paper .example {
+  margin: 2pt 14mm 12pt;
+  padding: 0 10pt;
+  border: .5pt solid;
+  box-shadow: .8pt .8pt black;
+  font: 10pt/18pt var(--code);
+  white-space: pre-wrap;
+}
+.paper .example em { font-weight: bold; }
+.paper .contents-line, .paper .index-line {
+  display: flex;
+  align-items: baseline;
+  color: black;
+  text-decoration: none;
+  font: bold 12pt/18pt Arial, "BIZ UDGothic", var(--gothic);
+}
+.paper .leader { flex: 1 0 6pt; margin-inline: 2pt; border-bottom: 1pt dotted; }
+.paper .contents-line + .depth1 { margin-top: 18pt; }
+.paper .depth1 + .depth2 { margin-top: 12pt; }
+.paper .depth2 { font-size: 10pt; margin-left: 11pt; }
+.paper .depth3 { font: 10pt/18pt Arial, var(--gothic); margin-left: 22pt; }
+.paper .index-area { display: grid; grid-template-columns: 1fr 1fr; gap: 36pt; }
+.paper .index-area > div { min-width: 0; }
+.paper .index-area h3 { font: bold 11pt/24pt var(--gothic); margin-top: 6pt; }
+.paper .index-line { font: inherit; }
+.paper .index-line a { color: black; text-decoration: none; }
+.paper .index-line .targets { flex-shrink: 0; }
+.paper .colophon { position: absolute; top: 418pt; width: 100%; font: 10pt/13pt Arial, var(--gothic); }
+.colophon .row { display: grid; grid-template-columns: 52% 48%; padding-inline: 5pt; }
+.colophon .notice { height: 72pt; padding-bottom: 10pt; align-items: end; border-bottom: .5pt solid; }
+.colophon .publication { height: 167pt; padding-top: 10pt; border-bottom: .5pt solid; }
+.colophon .publisher { padding-top: 21pt; position: relative; }
+.colophon .author { position: absolute; left: -45pt; top: 15pt; }
+.colophon .address { margin-top: 8pt; }
+.colophon .web { display: block; margin-top: 13pt; color: inherit; text-decoration: none; }
+.colophon .copyright { padding-top: 4pt; align-items: center; }
+.colophon .copyright span { text-align: right; padding-right: 35pt; }
+.editions > div { display: grid; grid-template-columns: 6.5em 3em auto; gap: 1em; }
+@media screen {
+  body.book { background: #dedede; }
+  .paper { margin: 16px auto; box-shadow: 0 2px 6px #0003; }
+}
