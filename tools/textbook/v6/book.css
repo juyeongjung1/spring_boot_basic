@@ -73,13 +73,13 @@
   height: .58em;
   background: currentColor;
 }
-.paper.marks main { top: auto; bottom: 29mm; left: 33.44mm; right: 33.44mm; font-size: 9pt; line-height: 11.1pt; }
-.paper.marks h2 { font-size: 16pt; line-height: 22pt; margin-bottom: 13pt; }
-.paper.marks ul { list-style: disc; padding-left: 42pt; }
-.paper.marks li { padding-left: 0; margin-bottom: 5.5pt; }
-.paper.marks li::marker { font: 9pt "Times New Roman"; }
+.paper.marks main { top: auto; bottom: 29mm; left: 33.44mm; right: 33.44mm; font-size: 9pt; line-height: 11.2pt; }
+.paper.marks h2 { font-size: 16pt; line-height: 22pt; margin-bottom: 15pt; }
+.paper.marks ul { list-style: none; padding-left: 42pt; }
+.paper.marks li { position: relative; margin-bottom: 5.5pt; }
+.paper.marks li::before { position: absolute; left: -21pt; content: "•"; }
 .paper.marks p { margin-left: 21pt; }
-.paper .page-title { font-size: 24pt; line-height: 36pt; padding-top: 11pt; margin-bottom: 18pt;
+.paper .page-title { font-size: 24pt; line-height: 36pt; padding-top: 13pt; margin-bottom: 18pt;
   text-align: center; letter-spacing: 20pt; }
 .paper .section { font-size: 16pt; line-height: 21pt; margin-bottom: 8pt; }
 .paper .subsection { font-size: 14pt; line-height: 19pt; margin-bottom: 5pt; }
@@ -120,13 +120,12 @@
 .paper .step .marker { position: absolute; left: 0; }
 .paper .step.nested { margin-left: 21pt; padding-left: 21pt; }
 .paper .continuation { margin-left: 42pt; }
-.paper .example {
-  margin: 2pt 14mm 12pt;
-  padding: 0 10pt;
+.paper .example, .paper .notation pre {
+  margin: 2pt 14mm 0;
+  padding: 0 10.7pt;
   border: .5pt solid;
   box-shadow: .8pt .8pt black;
-  font: 10pt/18pt var(--code);
-  white-space: pre-wrap;
+  font: 11pt/18pt var(--code);
 }
 .paper .example em { font-weight: bold; }
 .paper .contents-line, .paper .index-line {
@@ -148,8 +147,8 @@
 .paper .index-line a { color: black; text-decoration: none; }
 .paper .index-line .targets { flex-shrink: 0; }
 .paper .colophon { position: absolute; top: 418pt; width: 100%; font: 10pt/13pt Arial, var(--gothic); }
-.colophon .row { display: grid; grid-template-columns: 52% 48%; padding-inline: 5pt; }
-.colophon .notice { height: 72pt; padding-bottom: 10pt; align-items: end; border-bottom: .5pt solid; }
+.colophon .row { display: grid; grid-template-columns: 53.55% 46.45%; padding-inline: 5pt; }
+.colophon .notice { height: 72pt; padding-bottom: 11.7pt; align-items: end; border-bottom: .5pt solid; }
 .colophon .publication { height: 167pt; padding-top: 10pt; border-bottom: .5pt solid; }
 .colophon .publisher { padding-top: 21pt; position: relative; }
 .colophon .author { position: absolute; left: -45pt; top: 15pt; }
@@ -157,7 +156,7 @@
 .colophon .web { display: block; margin-top: 13pt; color: inherit; text-decoration: none; }
 .colophon .copyright { padding-top: 4pt; align-items: center; }
 .colophon .copyright span { text-align: right; padding-right: 35pt; }
-.editions > div { display: grid; grid-template-columns: 6.5em 3em auto; gap: 1em; }
+.editions > div { display: grid; grid-template-columns: 7.65em 3.2em auto; gap: .8em; white-space: nowrap; }
 @media screen {
   body.book { background: #dedede; }
   .paper { margin: 16px auto; box-shadow: 0 2px 6px #0003; }

@@ -333,7 +333,7 @@ def explanation_html(record, nodes, layout=None):
     return '<section class="card explanation-card">'+header('コードの読み方')+'<div class="card-content">'+''.join(output)+'</div></section>'
 
 
-def prepare(folder, config, layout, nodes, figures, order):
+def component_specs(folder, config, layout, nodes, figures, order):
     chapter = folder.name
     fixed = set(config.get('native_pages',[]))
     pages = {ident:page['source_page'] for page in order for ident in page['entries']}
@@ -416,7 +416,12 @@ def prepare(folder, config, layout, nodes, figures, order):
             if ident in consume:
                 raise ValueError('HTML部品の二重取り込み: '+ident)
             consume[ident]=spec['id']
-    _render(specs,chapter)
+    return specs, consume
+
+
+def prepare(folder, config, layout, nodes, figures, order):
+    specs, consume = component_specs(folder, config, layout, nodes, figures, order)
+    _render(specs,folder.name)
     parts, anchors, expected = {}, {}, []
     for spec in specs:
         rendered = spec['result']['parts']

@@ -181,6 +181,12 @@ def assemble(name, collection):
             introduction_page=part_pages[intro_local-1]
         if collection.get('index'):
             collect_anchor_pages(chapter,marks,part_pages,anchor_pages)
+            # 付録の索引はv6でブロック単位に移行した。旧固定版では同じ原頁を参照する。
+            for source in layout['pages']:
+                key=f"{chapter}:__native-page-{source['source_page']}"
+                if key in anchor_pages:
+                    for ident in source['entries']:
+                        anchor_pages.setdefault(f'{chapter}:{ident}',anchor_pages[key])
         nodes,_,_=read_markdown(folder/'chapter.md')
         local_positions={}
         for mark in marks:

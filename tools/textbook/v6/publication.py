@@ -1,0 +1,108 @@
+"""冊子と投影で共用する原稿。章名・節名・目標・版情報は本文から取得する。"""
+from html import escape
+import re
+
+from .template import ASSETS, DOCS, document, markdown_html, read_slides, slide
+
+
+def heading(text):
+    text = ' '.join(text.split())
+    text = re.sub(r'(?<=[A-Za-z0-9]) (?=[ぁ-龯])|(?<=[ぁ-龯]) (?=[A-Za-z0-9])', '', text)
+    text = re.sub(r'^(第\d+章)\s*', r'\1 ', text)
+    return re.sub(r'^(演習|付録)([0-9A-Z]+)(?![.\d])\s*', r'\1 \2 ', text)
+
+
+def cover_data(nodes, order):
+    entries = order[0]['entries']
+    label, title = (heading(nodes[k]['text']) for k in entries[:2])
+    if title.startswith('演習'):
+        label = 'L' + label
+    goals = []
+    for key in entries[3:]:
+        text = nodes[key]['text'].strip()
+        if text.startswith(('◼', '■')):
+            goals.append(text[1:].strip())
+        else:
+            goals[-1] += text
+    return title, label, [heading(text) for text in goals]
+
+
+def metadata(front, back):
+    nodes, _, pages = front
+    title, code, *subtitle = [nodes[k]['text'] for k in pages[0]['entries']]
+    subtitle = ' '.join(subtitle).replace('~', '～')
+    trademarks = markdown_html(ASSETS / 'trademarks.md')
+
+    nodes, _, pages = back
+    raw = ''.join(nodes[key]['text'] for key in pages[-1]['entries'])
+    editions = re.findall(r'(\d{4}年\d+月\d+日)(第\d+版)(発行|改訂)', re.sub(r'\s+', '', raw))
+    if not editions or code not in raw:
+        raise ValueError('表紙と奥付のテキストコード・版情報を確認してください')
+    history = '<div class="editions">' + ''.join(
+        f'<div><span>{date}</span><span>{number}</span><span>{action}</span></div>'
+        for date, number, action in editions) + '</div>'
+    year = editions[0][0][:4]
+    return dict(title=title, code=code, subtitle=subtitle, marks=trademarks, history=history,
+                copyright=f'© {year} Trainocate Japan, Ltd.')
+
+
+NOTICE = ('<div><strong><u>無断複写・複製の禁止</u></strong><br>本書は著作権法上の保護を受けています。<br>'
+          '本書の全部または一部を無断で複写複製することは禁じられています。</div>')
+PUBLISHER = ('<div class="publisher"><span class="author">著　 者<br>発行者</span>トレノケート株式会社'
+             '<div class="address">〒 163-6027<br>東京都新宿区西新宿6丁目8番1号<br>'
+             '住友不動産新宿オークタワー 27階<br>電話 03-3347-9686</div>'
+             '<a class="web" href="https://www.trainocate.co.jp/">https://www.trainocate.co.jp/</a></div>')
+REPLACEMENT = '落丁本、乱丁本はお取り替えいたします。'
+
+
+def agenda(nodes):
+    sections = []
+    for node in nodes.values():
+        if node['kind'] == 'heading':
+            match = re.match(r'^\d+\.(\d+)\.\s+(.+)', node['text'].strip())
+            if match:
+                if int(match[1]) != len(sections) + 1:
+                    raise ValueError('章内の節番号が連続していません ' + match[0])
+                sections.append('<li>' + escape(heading(match[2])) + '</li>')
+    return '<ol>' + ''.join(sections) + '</ol>'
+
+
+def make_deck(chapters, meta):
+    source = read_slides(DOCS / 'slides.md')
+    embedded = {}
+    slides = []
+
+    def add(key, title, content, kind=''):
+        html = slide(key, title, content, kind, len(slides) + 1)
+        slides.append(html)
+        return html
+
+    add('cover', escape(meta['title']), f'<p>{escape(meta["code"])}</p><p>{escape(meta["subtitle"])}</p>', 'cover')
+    add('trademarks', '', '<h3>商標</h3>' + meta['marks'], 'trademarks')
+    add('intro', 'はじめに', '<ul><li>コースの目標</li><li>コースの概要</li><li>コースの位置付け</li><li>テキストの構成</li></ul>')
+    for chapter, (nodes, figures, order) in chapters.items():
+        if chapter.isdecimal():
+            title, _, goals = cover_data(nodes, order)
+            content = '<p>章の目標</p><ul>' + ''.join('<li>' + escape(g) + '</li>' for g in goals) + '</ul>'
+            add('chapter-' + chapter, escape(title), content, 'chapter')
+        for key in figures:
+            if key not in source:
+                continue
+            title, body, kind = source.pop(key)
+            if title in ('章の概要', '章のまとめ'):
+                body = agenda(nodes)
+            if not body:
+                raise ValueError('スライド本文がありません ' + key)
+            embedded[key] = add(key, title, body, kind)
+        if chapter == 'front':
+            embedded['structure'] = add('structure', *source.pop('structure'))
+    originals = {f.stem for f in (DOCS / 'chapters').glob('*/assets/*.sldx')}
+    originals.add('structure')
+    if source or originals != embedded.keys():
+        raise ValueError(f'スライドと図版の対応が不正です {source.keys()} / {originals ^ embedded.keys()}')
+    credits = ('<div class="columns"><div class="column">' + meta['history'] + '</div>'
+               '<div class="column wide">' + NOTICE + PUBLISHER + '</div></div>'
+               f'<p class="copyright">{REPLACEMENT}<br>{meta["copyright"]}</p>')
+    add('credits', '', credits, 'credits')
+    add('closing', '', '', 'closing')
+    return document(meta['title'], ''.join(slides), deck=True), embedded

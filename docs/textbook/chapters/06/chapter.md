@@ -1668,7 +1668,7 @@ Repeated column in mapping for entity: Product column: category_id
 
 ::: {#p221-b03 .paragraph}
 
-[➀ 任意のデータを入力・選択し、「登録」ボタンをクリックします。]{.s010}
+[➀ 任意のデータを入力・選択し、\[登録\]ボタンをクリックします。]{.s010}
 
 :::
 

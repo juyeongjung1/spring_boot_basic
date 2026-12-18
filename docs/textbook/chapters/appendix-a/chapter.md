@@ -296,7 +296,7 @@
 
 ::: {#p289-b01 .paragraph}
 
-[「Maven」と「Java 21」を選び、「ADD DEPENDENCIES」をクリックします。]{.s008}
+[\[Maven\]と\[Java 21\]を選び、\[ADD DEPENDENCIES\]をクリックします。]{.s008}
 
 :::
 
@@ -317,7 +317,7 @@
 
 ::: {#p289-b04 .paragraph}
 
-[記載完了後、「GENERATE」ボタンをクリックすると、zip ファイルとしてExport されます。]{.s008}
+[記載完了後、\[GENERATE\]ボタンをクリックすると、zip ファイルとしてExport されます。]{.s008}
 
 :::
 

@@ -15,7 +15,7 @@
 | Bootstrap |  | 07:p241-b01 07:p245-b01 |
 | border |  | 07:p256-b01 |
 | btn |  | 07:p254-b03 07:p255-b01 |
-| BUILD SUCCESS |  | 01:p027-b03 appendix-a:__native-page-285 |
+| BUILD SUCCESS |  | 01:p027-b03 appendix-a:p285-b04 |
 | Category |  | 06:p196-b04 06:p199-b02 |
 | CategoryRepository |  | 06:p202-b01 06:p216-b07 |
 | Caused by |  | appendix-b:revision-errors-name appendix-b:illustration-2026-error-cause-chain-caption |
@@ -35,7 +35,7 @@
 | DI |  | 01:p020-b02 03:p079-b03 03:revision-di-caption |
 | doGet |  | 02:p037-b02 03:p083-b04 |
 | DTO |  | 06:p233-b07 06:p235-b03 |
-| Eclipse |  | 01:p026-b03 03:revision-service-quick-fix-1 appendix-a:__native-page-283 appendix-a:__native-page-287 |
+| Eclipse |  | 01:p026-b03 03:revision-service-quick-fix-1 appendix-a:p283-b04 appendix-a:p287-b02 |
 | @Entity |  | 03:p074-b01 03:p075-b10 |
 | findAll |  | 03:p085-b02 03:revision-service-examples-list-definition 06:p204-b05 |
 | findById |  | 03:p092-b04 03:p093-b01 06:p209-b01 |
@@ -58,7 +58,7 @@
 | @Id |  | 03:p075-b05 |
 | implements |  | 03:p129-b05 03:revision-service-quick-fix-1 |
 | insertable |  | 06:p220-b09 |
-| Java 21 | | appendix-a:__native-page-287 appendix-a:__native-page-288 |
+| Java 21 | | appendix-a:p287-b03 appendix-a:p288-f13 |
 | JavaScript |  | 05:p178-b01 05:illustration-expansion-2026-static-public-path-caption |
 | JDBC |  | 03:p068-b01 03:p071-b03 |
 | @JoinColumn |  | 06:p200-b04 06:p220-b04 |
@@ -74,13 +74,13 @@
 | layout.html |  | 05:p183-b02 05:p185-b04 |
 | LIKE |  | 03:p103-b05 06:p230-b01 |
 | localhost |  | 02:p045-b08 02:p052-b06 |
-| Lombok |  | 03:p070-b03 03:p074-b05 appendix-a:__native-page-287 |
-| .m2/repository |  | appendix-b:__native-page-294 appendix-b:__native-page-295 |
+| Lombok |  | 03:p070-b03 03:p074-b05 appendix-a:p287-b08 |
+| .m2/repository |  | appendix-b:p294-b10 appendix-b:p295-b01 |
 | @ManyToOne |  | 06:p200-b04 06:p220-b10 |
 | mappedBy |  | 06:p199-b08 06:illustration-expansion-2026-relationship-field-column-caption |
 | Maven |  | 01:p024-b01 01:p027-b01 01:p028-b01 |
-| Maven install |  | 01:p027-b01 appendix-a:__native-page-285 appendix-b:__native-page-294 |
-| Maven Repository |  | 01:p025-b03 appendix-b:__native-page-295 |
+| Maven install |  | 01:p027-b01 appendix-a:p285-b02 appendix-b:p294-b03 |
+| Maven Repository |  | 01:p025-b03 appendix-b:p295-b02 |
 | messages.properties |  | 04:p160-b01 04:p161-b01 04:revision-messages-files |
 | @Min |  | 06:revision-category-validation-form |
 | Model |  | 02:p038-b04 02:p058-b01 04:illustration-expansion-2026-model-session-lifetime-caption |
@@ -98,7 +98,7 @@
 | @Param |  | 06:p235-b04 |
 | @PathVariable |  | 03:p117-b05 03:p123-b07 06:revision-category-validation-update |
 | @Pattern |  | 04:p157-b05 |
-| Pleiades |  | appendix-a:__native-page-287 appendix-b:revision-errors-trace-read |
+| Pleiades |  | appendix-a:p287-b02 appendix-b:revision-errors-trace-read |
 | pom.xml |  | 01:p026-b03 04:p149-b04 05:p182-b03 06:revision-category-validation-intro |
 | POST |  | 02:p049-b05 02:p051-b04 |
 | @PostMapping |  | 02:p051-b04 02:p051-b06 |
@@ -121,14 +121,14 @@
 | Servlet |  | 02:p036-b01 02:p037-b02 |
 | @SessionAttributes |  | 04:p147-b01 |
 | @Size |  | 04:p150-b08 06:revision-category-validation-form |
-| Spring Boot |  | 01:p021-b01 01:p022-b03 01:p023-b05 appendix-a:__native-page-288 |
-| Spring Boot DevTools |  | appendix-a:__native-page-287 appendix-b:__native-page-294 |
+| Spring Boot |  | 01:p021-b01 01:p022-b03 01:p023-b05 appendix-a:p288-f13 |
+| Spring Boot DevTools |  | appendix-a:p287-b08 appendix-b:p294-b05 |
 | Spring Data JPA |  | 03:p066-b01 03:p068-b09 03:p078-b05 |
 | spring.datasource.password |  | 03:p071-b03 03:p071-b05 |
 | spring.datasource.url |  | 03:p071-b03 03:p071-b05 |
 | spring.datasource.username |  | 03:p071-b03 03:p071-b05 |
 | Spring Framework |  | 01:p019-b01 01:p020-b10 |
-| Spring Initializr |  | appendix-a:__native-page-286 appendix-a:__native-page-287 |
+| Spring Initializr |  | appendix-a:p286-b02 appendix-a:p287-b01 |
 | spring.jpa.show-sql |  | 03:p071-b03 03:p071-b05 |
 | SQL |  | 03:p068-b01 03:p078-b06 06:p225-b04 |
 | src/main/java |  | 02:p039-b04 |
@@ -164,10 +164,10 @@
 | 依存性の注入 | いぞんせいのちゅうにゅう | 01:p020-b02 03:p079-b01 03:p080-b03 03:p130-b04 |
 | 一対多 | いったいた | 06:p198-b05 06:p199-b06 |
 | インターフェース | いんたーふぇーす | 03:p077-b03 03:p126-b01 03:p127-b01 |
-| インポート | いんぽーと | appendix-a:__native-page-283 appendix-a:__native-page-284 appendix-b:__native-page-294 |
+| インポート | いんぽーと | appendix-a:p283-b04 appendix-a:p284-b01 appendix-b:p294-b08 |
 | エラーメッセージ | えらーめっせーじ | 04:p153-b06 04:p159-b04 04:p161-b03 appendix-b:p291-b10 |
 | エンティティ | えんてぃてぃ | 03:p072-b02 03:p076-b02 06:p199-b01 |
-| 親プロジェクト | おやぷろじぇくと | appendix-a:__native-page-284 appendix-a:__native-page-285 |
+| 親プロジェクト | おやぷろじぇくと | appendix-a:p284-b03 appendix-a:p285-b01 |
 | 外部キー | がいぶきー | 06:p197-b02 06:p201-b01 06:p201-b06 |
 | 外部参照 | がいぶさんしょう | 06:p195-b01 06:p198-b01 06:p213-b01 |
 | カテゴリID | かてごりあいでぃー | 06:p197-table01 06:p200-b04 06:p215-b09 06:p220-b13 |
@@ -200,14 +200,14 @@
 | 入力チェック | にゅうりょくちぇっく | 04:p148-b01 04:p151-b05 06:revision-category-validation-title |
 | バリデーション | ばりでーしょん | 04:p148-b01 04:p149-b02 04:p151-b05 06:revision-category-validation-title |
 | ビジネスロジック | びじねすろじっく | 03:p125-b01 |
-| ビルド | びるど | 01:p024-b03 01:p027-b03 appendix-a:__native-page-285 |
+| ビルド | びるど | 01:p024-b03 01:p027-b03 appendix-a:p285-b04 |
 | フォームクラス | ふぉーむくらす | 02:p053-b01 02:p053-b04 03:p108-b02 06:p215-b10 |
 | ブレークポイント | ぶれーくぽいんと | 07:illustration-2026-responsive-switch-caption |
 | フレームワーク | ふれーむわーく | 01:p018-b01 01:p019-b03 |
 | Bootstrapのテーブル | ぶーとすとらっぷのてーぶる | 07:p262-b02 07:p263-b02 |
 | Bootstrapのフォーム | ぶーとすとらっぷのふぉーむ | 07:p272-b01 07:p274-b01 |
 | 変数式（${…}） | へんすうしき | 02:p060-b03 05:p168-b09 |
-| ポートの衝突 | ぽーとのしょうとつ | appendix-b:__native-page-292 appendix-b:__native-page-293 |
+| ポートの衝突 | ぽーとのしょうとつ | appendix-b:p292-b02 appendix-b:p293-b02 |
 | メソッド名からのクエリ生成 | めそっどめいからのくえりせいせい | 03:p096-b05 03:p099-b05 06:p224-b02 |
 | メッセージ式（#{…}） | めっせーじしき | 04:revision-messages-thymeleaf |
 | モデル属性 | もでるぞくせい | 02:p058-b04 appendix-b:p291-b14 |
@@ -222,4 +222,4 @@
 | レスポンシブデザイン | れすぽんしぶでざいん | 07:p244-b10 07:p265-b01 07:illustration-2026-responsive-switch-caption |
 | レスポンス | れすぽんす | 02:p034-b05 02:p037-b03 |
 | ログイン | ろぐいん | 04:p136-b01 04:p140-b01 04:p143-b02 |
-| ローカルリポジトリ | ろーかるりぽじとり | appendix-b:__native-page-294 appendix-b:__native-page-295 |
+| ローカルリポジトリ | ろーかるりぽじとり | appendix-b:p294-b10 appendix-b:p295-b01 |

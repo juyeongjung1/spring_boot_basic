@@ -2,7 +2,49 @@
 
 本文教材の第1〜7章・前付・付録A/Bと、演習ガイドの全章・前付・奥付をMarkdownへ移しました。元PDFは本文296ページ、演習77ページです。本文と演習のコード・実習手順をJava 21・Spring Boot 4.0.2・Eclipse 2024-12（Pleiades）向けに改訂しました。更新版プロジェクトはリポジトリ直下の `projects/` です。
 
-## 原稿と共通ルール
+## 現行版 v6.0.1
+
+[Word・PowerPointに合わせた見本と書式](templates/v6.0.1/README.md) を使い、Markdownから投影用のスライドと、A4縦の本文教材・演習ガイドを生成します。
+
+| 教材 | ブラウザー版 | 配布・印刷用 |
+| --- | --- | --- |
+| 16:9 スライド | [投影用HTML](../../output/html/v6.0.1/slides.html) | [スライドPDF](../../output/pdf/v6.0.1/slides.pdf) |
+| 本文教材 | [全章のHTML](../../output/html/v6.0.1/textbook.html) | [本文PDF](../../output/pdf/v6.0.1/textbook.pdf) |
+| 演習ガイド | [全演習のHTML](../../output/html/v6.0.1/exercise.html) | [演習PDF](../../output/pdf/v6.0.1/exercise.pdf) |
+
+HTMLはローカルに保存してMicrosoft Edgeで開きます。スライドは単独で開けます。左右キー・PageUp・PageDown・スペースで移動し、Homeで先頭、Endで末尾に移ります。冊子のHTMLでは図版をリポジトリ内の相対パスで参照します。単体で渡す場合はPDFを使います。
+
+### 編集と再生成
+
+- [slides.md](slides.md) が全スライドの本文です。レベル2の見出しで区切り、図版IDで各章の `chapter.md` と対応させます。65枚すべてを16:9で組み直し、前付に「テキストの構成」を追加しています。章の概要と章のまとめには、同じ節見出しを順番に使います。章扉の目標、表紙のタイトルとテキストコード、奥付の版・発行日は各冊の原稿から取得します。
+- [テキストの表記](chapters/front/notation.md) と [商標](templates/v6.0.1/trademarks.md) はv6.0.1の共通書式です。各章の `baseline.md` と旧版の図は比較のために保存します。新しい冊子のスライドは投影用と同じHTMLを使います。
+- 章扉と付録扉は奇数ページ、奥付は最終偶数ページです。本文の目次は見出し、[索引](index.md) は原稿内のIDから実際の参照先を計算します。改ページ後にしおりとリンクを付けます。
+
+Windows、Python 3.12、Pandoc 3.9、Node.js 20以上、Microsoft Edgeと[指定フォント](templates/v6.0.1/README.md) を使います。リポジトリ直下で初回のみ依存関係を用意します。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r tools/textbook/requirements.txt
+npm ci --prefix tools/textbook
+```
+
+```powershell
+# 本文・投影・演習をまとめて更新
+.\.venv\Scripts\python.exe tools/textbook/build_all.py
+
+# 本文と投影だけ、または演習だけを更新
+.\.venv\Scripts\python.exe tools/textbook/build_all.py --collection textbook
+.\.venv\Scripts\python.exe tools/textbook/build_all.py --collection exercise
+
+# 出力後のブラウザー操作、冊子と投影の対応、目次、索引を検証
+node --test tools/textbook/v6/test.cjs
+```
+
+組版時にEdgeで画像、文字のはみ出し、見出し、コードや表の行の欠落を検査し、PDFを開き直して寸法・しおり・各リンクの移動先を照合します。検査が通った成果物を `output/html/v6.0.1/` と `output/pdf/v6.0.1/` に保存します。
+
+## 旧版の比較・再現用の原稿と共通ルール
+
+以下は改訂前との比較記録と旧組版の手順です。再現には `--mode all`、旧組版の改訂版だけを更新する場合は `--mode flow` を指定します。
 
 | ファイル | 用途 |
 | --- | --- |
@@ -25,7 +67,7 @@
 
 本文・見出し・手順・コード・通常の表は文字として保持しています。スライド、操作画面、図解はSVGへ切り出し、矢印・吹き出しを含めて保持しています。スライド内の表は図版の一部です。Wordに埋め込まれていた `.sldx` 原本も保存しています。
 
-## 生成するPDF
+## 旧版の比較用PDF
 
 全体版は `output/pdf/textbook/textbook/` と `output/pdf/textbook/exercise/` にあります。
 
@@ -40,7 +82,7 @@
 
 元位置再現版は `baseline.md` と取り込み時の位置情報から生成し、改訂版は `chapter.md` から生成します。本文全体を画像にしたものではありません。baselineはSHA256で検証し、改訂した文章へ古い位置情報を流用しません。同じコマンドで比較用の版と現在の改訂版を生成できます。
 
-## 自動組版のルール
+## 旧版の自動組版のルール
 
 - 原本のsource-pageごとの開始位置を原則として保持します。前ページへ続ける箇所は確認した元頁を指定します。文章量が増えた場合はその教材単位の続きページを設け、次の単位は新しいページから開始します。
 - 見出しと次の要素、手順・説明・図は離れないように保持します。本文の行送りは18pt、段落境界は24pt（段落下の空き12.96pt）、小見出しの前後は18/12pt、リストの1行項目間は24pt・続き行は18pt、図・表・コードの後は12ptへ統一します。見出しを説明・図と一体にする場合も、上余白18ptを外側で確保します。
@@ -69,7 +111,7 @@
 
 改訂版では追加量によってページ数・コードの折り返しが変わります。原本のページ開始とスライド上段の位置は保持します。具体的な比較と制約は [検証報告](verification.md) に記録しています。各章の生成時に `output/html/textbook/章ID.html` へ部品のブラウザープレビューも出力します。これはコード・表・構文解説の確認用で、教材全ページのHTMLではありません。
 
-## 実行手順
+## 旧版の実行手順
 
 Windowsのフォント、Python、Pandoc、Node.js 20以上、Node版Playwright、Microsoft Edgeが必要です。確認済みPandocは3.9.0.2です。フォントはWindowsから作業用フォルダーへ読み込み、Gitには登録しません。
 
@@ -78,12 +120,12 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r tools/textbook/requirements.txt
 npm ci --prefix tools/textbook
 
-# 二冊の全章を生成・検証して合冊
-.\.venv\Scripts\python.exe tools/textbook/build_all.py
+# 旧版の二冊を生成・検証して合冊
+.\.venv\Scripts\python.exe tools/textbook/build_all.py --mode all
 
-# 本文だけ、または演習だけを処理
-.\.venv\Scripts\python.exe tools/textbook/build_all.py --collection textbook
-.\.venv\Scripts\python.exe tools/textbook/build_all.py --collection exercise
+# 旧版の本文だけ、または演習だけを処理
+.\.venv\Scripts\python.exe tools/textbook/build_all.py --mode all --collection textbook
+.\.venv\Scripts\python.exe tools/textbook/build_all.py --mode all --collection exercise
 
 # 原稿編集後は自動版だけ更新・検証・合冊
 .\.venv\Scripts\python.exe tools/textbook/build_all.py --mode flow

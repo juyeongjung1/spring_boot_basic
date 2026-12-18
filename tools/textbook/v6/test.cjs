@@ -1,0 +1,88 @@
+// 生成済みのHTMLをファイルから開き、配布時の操作と相互参照を確認する。
+const assert = require('node:assert/strict');
+const { before, after, test } = require('node:test');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const { chromium } = require('playwright');
+
+let browser;
+before(async () => { browser = await chromium.launch({ channel: 'msedge' }); });
+after(async () => { await browser?.close(); });
+
+async function open(name) {
+  const page = await browser.newPage({ offline: true });
+  const file = path.resolve(__dirname, '../../../output/html/v6.0.1', name + '.html');
+  await page.goto(pathToFileURL(file).href, { timeout: 120000 });
+  await page.evaluate(() => document.fonts.ready);
+  assert.deepEqual(await page.evaluate(() => [...document.images].filter(i => !i.naturalWidth).map(i => i.alt)), []);
+  return page;
+}
+
+test('画面サイズとキー操作を変えても16:9のスライドを1枚だけ表示する', async () => {
+  const page = await open('slides');
+  const slides = page.locator('.slide');
+  assert.equal(await slides.count(), 78);
+  for (const [width, height] of [[1920, 1080], [1024, 768], [390, 844]]) {
+    await page.setViewportSize({ width, height });
+    await page.waitForFunction(() => Math.abs(document.querySelector('.current').getBoundingClientRect().width -
+      Math.min(innerWidth, innerHeight * 16 / 9)) < .1);
+    const box = await page.locator('.current').boundingBox();
+    assert.ok(Math.abs(box.width / box.height - 16 / 9) < .001);
+    assert.ok(Math.abs(2 * box.x + box.width - width) < .1 && Math.abs(2 * box.y + box.height - height) < .1);
+  }
+  for (const [key, i] of [['ArrowLeft', 0], ['ArrowRight', 1], ['PageDown', 2], ['Space', 3],
+                          ['PageUp', 2], ['End', 77], ['ArrowRight', 77], ['Home', 0]]) {
+    await page.keyboard.press(key);
+    assert.equal(await page.locator('.slide:visible').count(), 1);
+    assert.ok(await slides.nth(i).isVisible(), key);
+    assert.equal(new URL(page.url()).hash, '#' + await slides.nth(i).getAttribute('id'));
+  }
+  await page.close();
+});
+
+test('原本65枚とテキストの構成を冊子と投影で共有し、各章の概要とまとめを一致させる', async () => {
+  const [deck, book] = await Promise.all([open('slides'), open('textbook')]);
+  const getSlides = page => page.locator('.slide').evaluateAll(items => items.map(s => ({
+    id: s.id, text: s.textContent.replace(/\s+/g, ''), title: s.querySelector('h2')?.textContent,
+    agenda: s.querySelector('ol')?.textContent, images: [...s.querySelectorAll('img')].map(i => i.alt)
+  })));
+  const [projected, embedded] = await Promise.all([getSlides(deck), getSlides(book)]);
+  assert.equal(embedded.length, 66);
+  assert.deepEqual(embedded, projected.filter(s => s.id.startsWith('slide-p') || s.id === 'slide-structure'));
+  const lists = title => projected.filter(s => s.title === title).map(s => s.agenda);
+  assert.equal(lists('章の概要').length, 7);
+  assert.ok(lists('章の概要').every(Boolean));
+  assert.deepEqual(lists('章の概要'), lists('章のまとめ'));
+  assert.equal(await book.locator('.index-line').count(), 219);
+  await Promise.all([deck.close(), book.close()]);
+});
+
+for (const name of ['textbook', 'exercise']) {
+  test(name + ' の扉・奥付・ノンブル・目次・索引からの移動を確認する', async () => {
+    const page = await open(name);
+    const errors = await page.evaluate(() => {
+      const errors = [];
+      const pages = [...document.querySelectorAll('.paper')];
+      pages.forEach((p, index) => {
+        const number = index + 1;
+        const footer = p.querySelector(':scope > footer');
+        if (p.id !== 'page-' + number || footer && Number(footer.textContent) !== number) errors.push(p.id);
+        if (p.matches('.divider') && number % 2 === 0) errors.push(p.id);
+        if (p.querySelector('main > [data-keep]:last-child')) errors.push(p.id);
+      });
+      if (!pages.at(-1).matches('.back') || pages.length % 2) errors.push('奥付');
+      for (const a of document.querySelectorAll('a[href^="#page-"]')) {
+        const n = Number(a.lastElementChild?.textContent || a.textContent);
+        if (pages[n - 1]?.id !== a.hash.slice(1)) errors.push(a.textContent);
+      }
+      return errors;
+    });
+    assert.deepEqual(errors, []);
+    const first = page.locator('.contents-line').first();
+    const hash = await first.getAttribute('href');
+    await first.click();
+    await page.waitForURL('**/' + name + '.html' + hash);
+    assert.ok(Math.abs((await page.locator(hash).boundingBox()).y) <= 1);
+    await page.close();
+  });
+}

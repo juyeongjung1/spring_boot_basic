@@ -26,19 +26,23 @@ def document(title, body, deck=False):
     if deck:
         script = '<script>' + (HERE / 'deck.js').read_text('utf-8') + '</script>'
     else:
-        css += (HERE / 'book.css').read_text('utf-8')
+        css += (HERE / 'book.css').read_text('utf-8') + (HERE / 'body.css').read_text('utf-8')
     return ('<!doctype html>\n<html lang="ja"><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{escape(title)}</title><style>{css}</style>\n'
             f'<body class="{"deck" if deck else "book"}">{body}{script}</body></html>\n')
 
 
-def read_slides(path):
-    """Markdownの見出しIDを図版IDとして使い、コード内の記号はPandocに任せる。"""
-    html = subprocess.run([
-        'pandoc', str(path), '-f', 'markdown-smart-implicit_figures-raw_html-tex_math_dollars',
+def markdown_html(path):
+    return subprocess.run([
+        'pandoc', str(path), '-f', 'markdown-smart-implicit_figures-raw_html-raw_tex-tex_math_dollars',
         '-t', 'html5', '--wrap=none', '--syntax-highlighting=none'
     ], check=True, stdout=subprocess.PIPE, encoding='utf-8').stdout
+
+
+def read_slides(path):
+    """Markdownの見出しIDを図版IDとして使い、コード内の記号はPandocに任せる。"""
+    html = markdown_html(path)
     slides = {}
     for section in re.split(r'(?=^<h2 )', html, flags=re.M):
         if not section.strip():
