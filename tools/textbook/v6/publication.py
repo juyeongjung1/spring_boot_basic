@@ -76,12 +76,41 @@ def book_credits(meta):
                 '<br>' + meta['copyright'] + '</div><span>' + escape(meta['code']) + '</span></div></div>', 'back')
 
 
-def verify_slide(ch, key, title, content):
-    """図形の配置順は変えても、旧スライドの各段落と全ての文字を残す。"""
+# 元図を保存し、現行版で確認済みの訂正だけを照合時に反映する。
+# スライドIDごとに、XMLの段落番号（0始まり・空段落を含む）、旧表記、新表記の順。
+SLIDE_CORRECTIONS = {
+    'p103-f38': [(38, 'CountBy[フィールド名] [条件]', 'countBy[フィールド名][条件]')],
+    'p142-f07': [
+        (16, '※@SessionAttributes(“[modelのスコープ名]”)で　　modelに格納したデータをSessionデータに昇格させる、より簡潔な書き方もある',
+         '※@SessionAttributes("userData")で、Modelの属性をセッションに保持する方法もある'),
+        (17, '/login3', '/login2'),
+        (18, 'HttpSession session)', 'HttpSession session) {'),
+        (19, '～～～～省略～～～～', 'User user = userRepo.findByEmpIdAndPassword(userForm.getEmpId(), userForm.getPassword());'),
+        (20, 'User userData = userRepo.findById(userForm.getEmpId()).get();', 'if (user == null) { return "redirect:/2"; }'),
+        (21, 'session.setAttribute("userData", userData);', 'session.setAttribute("userData", user); return "main_page_session"; }'),
+    ],
+    'p225-f16': [(1, 'フィール名', 'フィールド名')],
+    'p245-f05': [
+        (0, 'Bootstap', 'Bootstrap'),
+        (8, 'bootstrap@5.3.0', 'bootstrap@5.3.8'),
+        (13, '<!–', '<!--'),
+        (14, 'bootstrap@5.3.0', 'bootstrap@5.3.8'),
+        (17, '<!–', '<!--'),
+    ],
+    'p272-f27': [(22, 'form-control', 'form-select')],
+}
+
+
+def verify_slide(ch, key, title, content, corrections=()):
+    """図形の配置を変えても、訂正後の各段落と全ての文字を残す。"""
     path = DOCS / 'chapters' / ch / 'assets' / (key + '.sldx')
     with ZipFile(path) as package:
         root = ElementTree.fromstring(package.read('ppt/slides/slide1.xml'))
     paragraphs = [''.join(t.text or '' for t in p.findall('.//{*}t')) for p in root.findall('.//{*}p')]
+    for i, old, new in corrections:
+        if old not in paragraphs[i]:
+            raise ValueError(f'{key} の訂正元が旧版と異なります　{old}')
+        paragraphs[i] = paragraphs[i].replace(old, new, 1)
     original = ''.join(''.join(paragraphs).split())
     restored = ''.join(unescape(re.sub(r'<[^>]+>', '', title + content)).split())
     if Counter(original) != Counter(restored) or any(''.join(p.split()) not in restored for p in paragraphs):
@@ -110,7 +139,7 @@ def make_deck(chapters, meta):
             if key not in source:
                 continue
             title, body, kind = source.pop(key)
-            verify_slide(chapter, key, title, body)
+            verify_slide(chapter, key, title, body, SLIDE_CORRECTIONS.get(key, ()))
             if not body:
                 raise ValueError('スライド本文がありません ' + key)
             embedded[key] = add(key, title, body, kind)

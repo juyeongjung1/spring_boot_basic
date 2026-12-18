@@ -616,7 +616,7 @@ price = 50000
 | GreaterThan | `findBy[フィールド名]GreaterThan` | 演算子「>」 | `List<Product>` `findByPriceGreaterThan(int price);` |
 | LessThan | `findBy[フィールド名]LessThan` | 演算子「<」 | `List<Product>` `findByPriceLessThan(int price);` |
 | Between | `findBy[フィールド名]Between` | 演算子[「BETWEEN」]{.line} | `List<Product>` `findByPriceBetween(int start, int end);` |
-| **Count** | `CountBy[フィールド名] [条件]` | 集合関数COUNT | `int countByPriceLessThan(int price);` |
+| **Count** | `countBy[フィールド名][条件]` | 集合関数COUNT | `int countByPriceLessThan(int price);` |
 
 ## 登録処理 {#p105-f39}
 
@@ -780,11 +780,14 @@ Controller
 - [Sessionに格納すると、全ての画面から参照できる]{.red .bold}
 
 ::: snippet
-[@PostMapping]{.annotation}(["/login3"]{.string})\
-[public]{.keyword} String loginSession(UserForm [userForm]{.variable}, [HttpSession [session]{.variable}]{.focus})\
-[～～～～省略～～～～]{.green}\
-User [userData]{.variable} = [userRepo]{.field}.findById([userForm]{.variable}.getEmpId()).get();\
-[[session]{.variable}.setAttribute(["userData"]{.string}, [userData]{.variable});]{.focus}
+[@PostMapping]{.annotation}(["/login2"]{.string})\
+[public]{.keyword} String loginSession(UserForm [userForm]{.variable}, [HttpSession [session]{.variable}]{.focus}`) {`\
+[User [user]{.variable} = [userRepo]{.field}.findByEmpIdAndPassword(]{.indent}\
+[[userForm]{.variable}.getEmpId(), [userForm]{.variable}.getPassword());]{.nested}\
+[[if]{.keyword} ([user]{.variable} == [null]{.keyword}) `{` [return]{.keyword} ["redirect:/2"]{.string}; `}`]{.indent}\
+[[[session]{.variable}.setAttribute(["userData"]{.string}, [user]{.variable});]{.focus}]{.indent}\
+[[return]{.keyword} ["main_page_session"]{.string};]{.indent}\
+`}`
 :::
 
 ::: {.snippet .session}
@@ -800,8 +803,7 @@ User [userData]{.variable} = [userRepo]{.field}.findById([userForm]{.variable}.g
 [ログインユーザ名をずっと表示できる]{.red}
 :::
 
-[`※@SessionAttributes(“[modelのスコープ名]”)`]{.red .bold .u}[で]{.bold .u}\
-[modelに格納したデータをSessionデータに昇格させる、より簡潔な書き方もある]{.bold .u}
+[`※@SessionAttributes("userData")`]{.red .bold .u}[で、Modelの属性をセッションに保持する方法もある]{.bold .u}
 
 ## ログイン時の入力チェック {#p148-f12}
 
@@ -1146,7 +1148,7 @@ typeMismatch.java.util.Date=[正しい日付を入力してください]{.string
 
 ## JPQLの基本構文 {#p225-f16}
 
-- テーブル名や列名の代わりに[エンティティ名やフィール名]{.bold}を利用する
+- テーブル名や列名の代わりに[エンティティ名やフィールド名]{.bold}を利用する
 - リポジトリに定義する抽象メソッドの上に\
   [@Query]{.bold}アノテーションを付与することで記述できる
 - WHERE文で動的パラメータを記述する場合は、\
@@ -1193,7 +1195,7 @@ Product findProductById([int]{.keyword} [id]{.variable .parameter-id});
   [どんな端末でも問題なく表示できる]{.red}
 - [クラス名が機能を表している]{.red}ので、直感的
 
-## Bootstapの導入方法 {#p245-f05}
+## Bootstrapの導入方法 {#p245-f05}
 
 - CDN又はローカルから専用のCSS・JSファイルを読み込む
 - CDNの方が簡単に導入できるが、インターネット環境必須
@@ -1202,7 +1204,7 @@ Product findProductById([int]{.keyword} [id]{.variable .parameter-id});
 ::: snippet
 `<`[head]{.blue}`>`\
 [`<!--CDNからBootstrap CSS導入-->`]{.note}\
-`<`[link]{.blue} [href]{.blue}=["https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"]{.property}\
+`<`[link]{.blue} [href]{.blue}=["https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"]{.property}\
 [rel]{.blue}=["stylesheet"]{.property}`>`
 
 [`<!--ローカルからBootstrap CSS導入 -->`]{.note}\
@@ -1211,11 +1213,11 @@ Product findProductById([int]{.keyword} [id]{.variable .parameter-id});
 :::
 
 ::: snippet
-[`<!– CDNからBootstrapのJSを導入-->`]{.note}\
-`<`[script]{.blue} [src]{.blue}=["https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"]{.property}`>`\
+[`<!-- CDNからBootstrapのJSを導入-->`]{.note}\
+`<`[script]{.blue} [src]{.blue}=["https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"]{.property}`>`\
 `</`[script]{.blue}`>`
 
-[`<!– ローカルからBootstrapのJSを導入-->`]{.note}\
+[`<!-- ローカルからBootstrapのJSを導入-->`]{.note}\
 `<`[script]{.blue} [th]{.blue}:[src]{.blue}=[`"@{/js/bootstrap.bundle.min.js}"`]{.property}`></`[script]{.blue}`>`\
 `</`[body]{.blue}`>`
 :::
@@ -1272,7 +1274,7 @@ Product findProductById([int]{.keyword} [id]{.variable .parameter-id});
 | ラベル | form-label [form-check-label]{.line} [(radio/checkboxの項目ラベルに付与)]{.line} |
 | テキスト・パスワード | form-control |
 | ラジオボタン・チェックボックス | form-check (グループに付与) [form-check-inline (横並び用)]{.line} [form-check-input]{.line} |
-| セレクトメニュー | form-control |
+| セレクトメニュー | form-select |
 
 ## 章のまとめ {#p280-f34}
 

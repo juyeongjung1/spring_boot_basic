@@ -2403,7 +2403,7 @@ public interface ProductRepository extends JpaRepository<Product, Integer>{
 
 ::: {#p101-b12 .paragraph}
 
-[例：ｆindByNameOrPriceAndId]{.s011}
+[例：findByNameOrPriceAndId]{.s011}
 
 :::
 
@@ -2469,7 +2469,7 @@ public interface ProductRepository extends JpaRepository<Product, Integer>{
 
 ::: {#p103-b04 .paragraph}
 
-[関数を使うなど、普通の]{.s009}[SELECT]{.s007}[文のとは異なる場合は、必ずしも]{.s009}[findBy]{.s007}[で始まるわけでは]{.s009}\
+[関数を使うなど、普通の]{.s009}[SELECT]{.s007}[文とは異なる場合は、必ずしも]{.s009}[findBy]{.s007}[で始まるわけでは]{.s009}\
 [なく、他にも色んな種類の定義方法がありますので、調べましょう。]{.s009}
 
 :::

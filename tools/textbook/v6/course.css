@@ -530,16 +530,17 @@
 }
 
 #slide-p142-f07 .content { font-size: 23pt; }
-#slide-p142-f07 .snippet { font-size: 20pt; line-height: 1.14; }
-#slide-p142-f07 .green { margin-left: 13em; }
+#slide-p142-f07 .snippet { font-size: 20pt; line-height: 1.1; padding-block: 3px; }
+#slide-p142-f07 .indent .focus { display: inline-block; line-height: 1.03; margin-block: 5px; }
 #slide-p142-f07 .session {
   font-size: 21pt;
+  line-height: 1.14;
   position: relative;
-  margin: 28px 0 0 290px;
+  margin: 14px 0 0 266px;
   padding: 4px 10px;
   z-index: 1;
 }
-#slide-p142-f07 .main-page { position: relative; margin-top: -16px; width: 623px; }
+#slide-p142-f07 .main-page { position: relative; margin-top: -16px; width: 536px; }
 #slide-p142-f07 .main-page img { width: 100%; border: 1.5px solid #666; }
 #slide-p142-f07 .main-page::after,
 #slide-p148-f12 .login-errors::after, #slide-p159-f19 .type-error::after {
@@ -548,30 +549,33 @@
   inset: 18% 1% 70% 88%;
   border: 2px solid red;
 }
-#slide-p142-f07 .callout { position: absolute; right: 0; top: 366px; width: 555px; font-weight: normal; }
+#slide-p142-f07 .callout { position: absolute; right: 19px; top: 428px; width: 555px; font-weight: normal; }
 #slide-p142-f07 .callout::before, #slide-p142-f07 .callout::after {
   transform: rotate(180deg);
-  top: -50px;
-  height: 50px;
+  top: -39px;
+  height: 39px;
   left: 136px;
 }
-#slide-p142-f07 .callout::after { top: -46px; }
-#slide-p142-f07 .content > p { margin: 12px 0 0 12px; font-size: 22pt; }
+#slide-p142-f07 .callout::after { top: -36px; }
+#slide-p142-f07 .content > p { margin: 8px 0 0 12px; font-size: 22pt; }
 #slide-p142-f07 .session::before, #slide-p142-f07 .session::after {
   content: "";
   position: absolute;
-  left: -19px;
-  top: -37px;
-  width: 292px;
-  height: 38px;
   background: red;
-  clip-path: polygon(0 0,92% 80%,91% 65%,100% 100%,90% 100%,91% 93%,0 13%);
+}
+/* setAttribute の赤枠から右に出し、下の return 文を避けて画面の表示式へつなぐ。 */
+#slide-p142-f07 .session::before {
+  left: 353px;
+  top: -100px;
+  width: 84px;
+  height: 100px;
+  clip-path: polygon(0 0,92% 0,92% 82%,100% 82%,89% 100%,77% 82%,86% 82%,86% 5%,0 5%);
 }
 #slide-p142-f07 .session::after {
-  left: 280px;
+  left: 223px;
   top: 100%;
   width: 19px;
-  height: 24px;
+  height: 15px;
   clip-path: polygon(38% 0,62% 0,62% 48%,100% 48%,50% 100%,0 48%,38% 48%);
 }
 

@@ -72,6 +72,11 @@ test('原本65枚とテキストの構成を冊子と投影で共有し、各章
   await checkExamples(book);
   assert.match(await book.locator('[data-ids="p033-b03"]').innerText(), /Spring Framework/);
   assert.match(await book.locator('[data-ids="p194-b02"]').innerText(), /Spring Data JPA/);
+  assert.equal(await book.locator('[data-ids="p101-b12"]').textContent(), '例：findByNameOrPriceAndId');
+  assert.match(await book.locator('[data-ids="p103-b04"]').textContent(), /普通のSELECT文とは/);
+  const controls = book.locator('#slide-p272-f27 tbody tr');
+  assert.equal(await controls.filter({ hasText: 'テキスト・パスワード' }).locator('td:last-child').textContent(), 'form-control');
+  assert.equal(await controls.filter({ hasText: 'セレクトメニュー' }).locator('td:last-child').textContent(), 'form-select');
   // 投影時と同じ1280pxの幅で改行・字間を確定し、その後に冊子へ配置する。
   await Promise.all([deck, book].map(page => page.emulateMedia({ media: 'print' })));
   const geometry = page => page.locator('.slide[id^="slide-p"]').evaluateAll(slides =>

@@ -6,22 +6,28 @@
 - [投影版](../../output/pdf/v6.0.1/slides.pdf) は旧版の65枚と、表紙・章扉など13枚を合わせて78枚です。旧版の各スライドを1枚ずつ16:9に収めています。
 - [演習ガイド](../../output/pdf/v6.0.1/exercise.pdf) は全76ページで、演習1〜7を収録しています。
 
+## 本冊と投影版の修正箇所
+
+| 本冊 | 投影 | 修正内容 |
+| --- | --- | --- |
+| [本冊 117ページ](../../output/html/v6.0.1/textbook.html#page-117) | — | 検索メソッドの先頭を半角の `f` に直し、`findByNameOrPriceAndId` としました。 |
+| [本冊 118ページ](../../output/html/v6.0.1/textbook.html#page-118) | [36枚目](../../output/html/v6.0.1/slides.html#slide-p103-f38) | 表の書式を `countBy[フィールド名][条件]` に直し、[第3章の完成コード](../../projects/spring_answer/spring_answer_3/src/main/java/jp/co/trainocate/answer/repository/ProductRepository.java)の `countByPriceLessThan` とそろえました。本文の「普通のSELECT文のとは」から余分な「の」を取りました。 |
+| [本冊 170ページ](../../output/html/v6.0.1/textbook.html#page-170) | [45枚目](../../output/html/v6.0.1/slides.html#slide-p142-f07) | [本冊 172ページ](../../output/html/v6.0.1/textbook.html#page-172)と[第4章の完成コード](../../projects/spring_answer/spring_answer_4/src/main/java/jp/co/trainocate/answer/controller/LoginController.java)に合わせて、`loginSession` を `/login2` で受け付け、`findByEmpIdAndPassword` で検索する例に直しました。該当者がいなければログイン画面に戻り、見つかったときだけセッションに保存します。 |
+| [本冊 265ページ](../../output/html/v6.0.1/textbook.html#page-265) | [65枚目](../../output/html/v6.0.1/slides.html#slide-p225-f16) | 図の「フィール名」を「フィールド名」に直しました。 |
+| [本冊 288ページ](../../output/html/v6.0.1/textbook.html#page-288) | [70枚目](../../output/html/v6.0.1/slides.html#slide-p245-f05) | 見出しを「Bootstrapの導入方法」に直しました。CSSとJavaScriptのCDNのバージョンは[本冊 292ページ](../../output/html/v6.0.1/textbook.html#page-292)と[配布コード](../../projects/spring_answer/spring_answer_7/src/main/resources/templates/bootstrap_setup.html)に合わせて `5.3.8` に統一し、HTMLコメントの開始記号を `<!--` に直しました。 |
+| [本冊 322ページ](../../output/html/v6.0.1/textbook.html#page-322) | [74枚目](../../output/html/v6.0.1/slides.html#slide-p272-f27) | [本冊 328ページ](../../output/html/v6.0.1/textbook.html#page-328)と[配布サンプル](../../projects/spring_answer/spring_answer_7/src/main/resources/templates/form_sample2.html)に合わせ、セレクトメニューを `form-select` に直しました。テキストとパスワードには引き続き `form-control` を使います。 |
+
 ## 授業で使う前に確認したい箇所
 
-旧図の文言を本文や配布コードと照合し、違いがある箇所をまとめました。スライドは旧図の表記を残しています。実習で入力する際は `projects` 配下の完成コードに合わせてください。
+次の3か所は旧図の表記を残しているため、本文や配布コードと違いがあります。実習で入力する際は `projects` 配下の完成コードに合わせてください。
 
 | 本冊 | 投影 | 確認点 |
 | --- | --- | --- |
 | [本冊 38ページ](../../output/html/v6.0.1/textbook.html#page-38) | [19枚目](../../output/html/v6.0.1/slides.html#slide-p038-f05) | MVC図は `/index` から `showLoginView` に進みます。第2章の完成コードでは [IndexController](../../projects/spring_answer/spring_answer_2/src/main/java/jp/co/trainocate/answer/controller/IndexController.java) が `/index` を受け取り、ログインの最初の例は `/login` です。フォームと結果画面を使う[LoginController3](../../projects/spring_answer/spring_answer_2/src/main/java/jp/co/trainocate/answer/controller/LoginController3.java)の例は `/login3` です。 |
 | [本冊 56ページ](../../output/html/v6.0.1/textbook.html#page-56) | [22枚目](../../output/html/v6.0.1/slides.html#slide-p053-f25) | 旧図は `UserForm` を受け取る例を `/login` としています。第2章の[LoginController2](../../projects/spring_answer/spring_answer_2/src/main/java/jp/co/trainocate/answer/controller/LoginController2.java)と[本冊 60ページ](../../output/html/v6.0.1/textbook.html#page-60)では `/login2` を使います。 |
-| [本冊 118ページ](../../output/html/v6.0.1/textbook.html#page-118) | [36枚目](../../output/html/v6.0.1/slides.html#slide-p103-f38) | 表の最終行は `CountBy` で、同じ行のメソッド例と[第3章の完成コード](../../projects/spring_answer/spring_answer_3/src/main/java/jp/co/trainocate/answer/repository/ProductRepository.java)は小文字で始まる `countByPriceLessThan` です。表の下に「普通のSELECT文のとは」という原文も残っています。 |
-| [本冊 170ページ](../../output/html/v6.0.1/textbook.html#page-170) | [45枚目](../../output/html/v6.0.1/slides.html#slide-p142-f07) | 旧図は `loginSession` に `/login3` と `findById` を使っています。[第4章の完成コード](../../projects/spring_answer/spring_answer_4/src/main/java/jp/co/trainocate/answer/controller/LoginController.java)と[本冊 172ページ](../../output/html/v6.0.1/textbook.html#page-172)では `/login2` と `findByEmpIdAndPassword` を使います。`/login3` は `loginNormal` です。 |
 | [本冊 189ページ](../../output/html/v6.0.1/textbook.html#page-189) | [47枚目](../../output/html/v6.0.1/slides.html#slide-p157-f18) | `@NotNull` の型欄は「String以外の型」ですが、同じページの本文は `String` にも使えると説明しています。表の `int price` は `null` にならないため、[本冊 177ページ](../../output/html/v6.0.1/textbook.html#page-177)の `Integer empId` と比較してください。 |
-| [本冊 265ページ](../../output/html/v6.0.1/textbook.html#page-265) | [65枚目](../../output/html/v6.0.1/slides.html#slide-p225-f16) | 図中の「フィール名」は、同じページの本文では「フィールド名」です。 |
-| [本冊 288ページ](../../output/html/v6.0.1/textbook.html#page-288) | [70枚目](../../output/html/v6.0.1/slides.html#slide-p245-f05) | 見出しは旧図の「Bootstap」、本文は「Bootstrap」です。旧図で指定しているCDNは5.3.0、[本冊 292ページ](../../output/html/v6.0.1/textbook.html#page-292)と[配布コード](../../projects/spring_answer/spring_answer_7/src/main/resources/templates/bootstrap_setup.html)は5.3.8です。JSのコメント開始記号は旧図で `<!–`、実際のHTMLで `<!--` です。 |
-| [本冊 322ページ](../../output/html/v6.0.1/textbook.html#page-322) | [74枚目](../../output/html/v6.0.1/slides.html#slide-p272-f27) | 表の「セレクトメニュー」は `form-control` です。[配布サンプル](../../projects/spring_answer/spring_answer_7/src/main/resources/templates/form_sample2.html)と[本冊 328ページ](../../output/html/v6.0.1/textbook.html#page-328)の `<select>` には `form-select` を使う例があります。 |
 
-コードを転記するときは引用符にもご注意ください。旧図の左右の引用符（“ ”）は、JavaやHTMLに入力する際に半角の `"` に置き換えます。該当するのは[23枚目](../../output/html/v6.0.1/slides.html#slide-p057-f31)、[28枚目](../../output/html/v6.0.1/slides.html#slide-p072-f09)、[44枚目](../../output/html/v6.0.1/slides.html#slide-p136-f02)、[45枚目](../../output/html/v6.0.1/slides.html#slide-p142-f07)、[47枚目](../../output/html/v6.0.1/slides.html#slide-p157-f18)、[52枚目](../../output/html/v6.0.1/slides.html#slide-p167-f02)、[53枚目](../../output/html/v6.0.1/slides.html#slide-p170-f03)、[56枚目](../../output/html/v6.0.1/slides.html#slide-p181-f13)です。
+コードを転記するときは引用符にもご注意ください。旧図の左右の引用符（“ ”）は、JavaやHTMLに入力する際に半角の `"` に置き換えます。該当するのは[23枚目](../../output/html/v6.0.1/slides.html#slide-p057-f31)、[28枚目](../../output/html/v6.0.1/slides.html#slide-p072-f09)、[44枚目](../../output/html/v6.0.1/slides.html#slide-p136-f02)、[47枚目](../../output/html/v6.0.1/slides.html#slide-p157-f18)、[52枚目](../../output/html/v6.0.1/slides.html#slide-p167-f02)、[53枚目](../../output/html/v6.0.1/slides.html#slide-p170-f03)、[56枚目](../../output/html/v6.0.1/slides.html#slide-p181-f13)です。
 
 ## 演習で参照先を確認したい箇所
 
@@ -44,7 +50,6 @@
 | 項目 | ページと内容 |
 | --- | --- |
 | 受講条件 | [本冊 10ページ](../../output/html/v6.0.1/textbook.html#page-10)で「データベース入門」の文字間と、次の行のSQLの表記を確認できます。 |
-| 本文の表記 | [本冊 117ページ](../../output/html/v6.0.1/textbook.html#page-117)の検索メソッド例は先頭の「ｆ」が全角です。入力する場合は半角の `findByNameOrPriceAndId` を使います。 |
 | メソッド名の見分け方 | [本冊 111ページ](../../output/html/v6.0.1/textbook.html#page-111)の赤字のNG例と[本冊 117ページ](../../output/html/v6.0.1/textbook.html#page-117)の赤枠の画面例を確認できます。 |
 | 登録処理の解説 | [本冊 127ページ](../../output/html/v6.0.1/textbook.html#page-127)に6〜7行目、8〜9行目、10行目のコードと解説をまとめています。 |
 | Serviceの例え | [本冊 144ページ](../../output/html/v6.0.1/textbook.html#page-144)で構成を比較し、[本冊 145ページ](../../output/html/v6.0.1/textbook.html#page-145)でリモコンとテレビ本体の例えを続けて読めます。 |
@@ -66,7 +71,7 @@
 
 ## 旧版65枚と本冊の対応
 
-旧版の欄は、移行元の本文PDF（全296ページ）のページ番号です。
+旧版の欄は、移行元の本文PDF（全296ページ）のページ番号です。見出しには修正後の投影版の表記を使っています。
 
 | 旧版 | 見出し | 投影 | 本冊 |
 | ---: | --- | ---: | ---: |
@@ -128,7 +133,7 @@
 | 236 | 章のまとめ | [66枚目](../../output/html/v6.0.1/slides.html#slide-p236-f19) | [本冊 279ページ](../../output/html/v6.0.1/textbook.html#page-279) |
 | 240 | 章の概要 | [68枚目](../../output/html/v6.0.1/slides.html#slide-p240-f01) | [本冊 283ページ](../../output/html/v6.0.1/textbook.html#page-283) |
 | 241 | Bootstrapとは | [69枚目](../../output/html/v6.0.1/slides.html#slide-p241-f02) | [本冊 284ページ](../../output/html/v6.0.1/textbook.html#page-284) |
-| 245 | Bootstapの導入方法 | [70枚目](../../output/html/v6.0.1/slides.html#slide-p245-f05) | [本冊 288ページ](../../output/html/v6.0.1/textbook.html#page-288) |
+| 245 | Bootstrapの導入方法 | [70枚目](../../output/html/v6.0.1/slides.html#slide-p245-f05) | [本冊 288ページ](../../output/html/v6.0.1/textbook.html#page-288) |
 | 250 | Bootstrapを使ったスタイルの適用 | [71枚目](../../output/html/v6.0.1/slides.html#slide-p250-f08) | [本冊 294ページ](../../output/html/v6.0.1/textbook.html#page-294) |
 | 262 | テーブル | [72枚目](../../output/html/v6.0.1/slides.html#slide-p262-f20) | [本冊 309ページ](../../output/html/v6.0.1/textbook.html#page-309) |
 | 265 | グリッドシステムを使ったレスポンシブデザイン | [73枚目](../../output/html/v6.0.1/slides.html#slide-p265-f22) | [本冊 312ページ](../../output/html/v6.0.1/textbook.html#page-312) |
