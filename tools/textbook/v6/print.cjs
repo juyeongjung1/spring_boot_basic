@@ -74,11 +74,14 @@ async function print(source, target, output) {
           links.push([i + 1, to]);
         }
       });
-      return { count: pages.length, outline, links };
+      const title = pages[0].querySelector('.title-line, .cover > h2');
+      const titleSize = title ? parseFloat(getComputedStyle(title).fontSize) * .75 : null;
+      return { count: pages.length, outline, links, titleSize };
     });
     if (output) await fs.writeFile(output, await page.content());
     await page.pdf({path: target, preferCSSPageSize: true, printBackground: true, timeout: 180000});
     console.log(JSON.stringify(report));
+    await page.close();
   } finally {
     await browser.close();
   }

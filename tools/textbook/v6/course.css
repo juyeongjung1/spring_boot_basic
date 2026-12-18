@@ -1,0 +1,800 @@
+/* 本文は旧版と同じメイリオ系。大見出し・ロゴ・ノンブルはマスターのまま。 */
+.slide .bold { font-weight: bold; }
+.slide .u { text-decoration: underline; }
+.slide .blue { color: blue; }
+.slide .pink { color: #ff6699; }
+.slide .cyan { color: #1795cb; }
+.slide .green { color: #00b050; }
+.slide .keyword { color: #7f0055; }
+.slide .string { color: #2a00ff; }
+.slide .field { color: #0000c0; }
+.slide .variable { color: #6a3e3e; }
+.slide .annotation { color: #646464; }
+.slide .comment { color: #3f7f5f; }
+.slide .property { color: #800040; }
+.slide .tag { color: maroon; }
+.slide .note { color: green; }
+.slide .attr { color: #3b3b3b; }
+.slide .content .indent { margin-left: 1.75em; }
+.slide .content .nested { margin-left: 3.5em; }
+.slide .content .snippet {
+  padding: 6px 14px;
+  border: 2px solid #707070;
+  background: #e7e6e6;
+  font: bold 21pt/1.2 "Meiryo UI", sans-serif;
+  color: #111;
+  white-space: nowrap;
+}
+.slide .content .snippet p { white-space: nowrap; }
+.slide .focus {
+  position: relative;
+  padding-inline: 3px;
+  outline: 3px solid red;
+  outline-offset: -1px;
+}
+.slide .callout {
+  position: relative;
+  padding: 10px 15px;
+  border: 2px solid #e6571a;
+  background: white;
+  color: #262626;
+  font: bold 19pt/1.22 Meiryo, sans-serif;
+}
+.slide .callout::before, .slide .callout::after {
+  content: "";
+  position: absolute;
+  background: #e6571a;
+  left: 50%;
+  top: 100%;
+  width: 95px;
+  height: 28px;
+  clip-path: polygon(0 0,100% 0,50% 100%);
+}
+.slide .callout::after { background: white; top: calc(100% - 2px); }
+.slide .content .data-grid :is(th, td) {
+  padding: 3px 9px;
+  text-align: left;
+  border: 2px solid white;
+  background: #f4d3ce;
+  font: 20pt/1.13 "Meiryo UI", sans-serif;
+  color: #262626;
+}
+.slide .content .data-grid tr:nth-child(even) td:not(:first-child) { background: #f9eae8; }
+.slide .content .data-grid :is(th, td:first-child) { color: white; font-weight: bold; background: #e6571a; }
+
+/* コースの概要と章の概要・まとめ */
+#slide-p010-f02 .content, .slide[id^="slide-p"]:not(#slide-p021-f04) .content > ol,
+#slide-intro .content, #slide-structure .content { font: 32.5pt/1.2 "Meiryo UI", sans-serif; color: #474747; }
+#slide-p010-f02 li { padding: 0; }
+#slide-p010-f02 li + li, .slide[id^="slide-p"] .content > ol > li + li { margin-top: 15px; }
+.slide[id^="slide-p"]:not(#slide-p021-f04) .content > ol > li::before {
+  content: "";
+  top: .34em;
+  left: .08em;
+  width: .58em;
+  height: .58em;
+}
+#slide-intro li + li, #slide-structure li + li { margin-top: 19px; }
+
+/* 第1章 */
+#slide-p019-f03 img:not(.logo), #slide-p021-f04 img:not(.logo) { position: absolute; right: 0; width: 270px; }
+#slide-p019-f03 img:not(.logo) { top: -45px; }
+#slide-p019-f03 li ul { font-size: 23pt; margin: 37px 0 0 28px; line-height: 1.32; }
+#slide-p019-f03 li li + li { margin-top: 33px; }
+#slide-p021-f04 .content, #slide-p024-f07 .content { font-size: 32.5pt; }
+#slide-p021-f04 img:not(.logo) { top: 69px; }
+#slide-p021-f04 p:nth-of-type(3) { margin-top: 22px; }
+#slide-p021-f04 ol { font-size: 27.5pt; color: #262626; margin-left: 51px; }
+#slide-p021-f04 ol > li { padding-left: 1.6em; }
+#slide-p021-f04 ol > li::before { background: transparent; }
+#slide-p021-f04 ol > li + li { margin-top: 5px; }
+#slide-p021-f04 .content > ul { margin-top: 19px; }
+#slide-p021-f04 li ul { font-size: inherit; }
+#slide-p024-f07 p { padding-left: .7em; }
+#slide-p024-f07 .content > ul + p { margin-top: 9px; }
+#slide-p024-f07 .content > ul:nth-of-type(2), #slide-p024-f07 p:last-child { margin-top: 49px; }
+
+/* 第2章　ブラウザとサーバーの往復 */
+#slide-p034-f02 .content { color: black; }
+#slide-p034-f02 .content li::before { background: #525d7a; }
+.slide .network {
+  position: relative;
+  margin-top: 16px;
+  height: 392px;
+  font: 21pt/1.13 "HGPｺﾞｼｯｸE", "Meiryo UI", sans-serif;
+  text-align: center;
+}
+.network > div { position: absolute; }
+.network .client { left: 0; top: 28px; width: 425px; }
+.network .client p:first-child { font-size: 17pt; white-space: nowrap; }
+.network .client .pink { font-size: 21pt; }
+.network .client p:nth-child(2) {
+  margin: 8px auto 0;
+  width: 309px;
+  border: 1.5px solid #7a91ac;
+  border-radius: 32px;
+  padding: 8px 0 36px;
+  background: linear-gradient(#fff, #d2d2d2);
+  box-shadow: 3px 4px 4px #0003;
+}
+.slide .client p:nth-child(2) img { width: 225px; }
+.network .client p:nth-child(3) { margin-top: -34px; }
+.slide .client p:last-child img { height: 117px; transform: scaleX(-1); }
+.network .server { top: 0; right: 57px; width: 302px; }
+.slide .network .server img { margin-top: 7px; height: 143px; }
+.slide .network .server img + img { position: absolute; top: 143px; right: 85px; height: 65px; }
+.network .request, .network .response {
+  left: 312px;
+  top: 115px;
+  width: 628px;
+  transform: rotate(-20deg);
+  color: red;
+}
+.network .request p { padding: 0 0 21px 137px; }
+.network .response { top: 238px; left: 325px; color: #1795cb; padding: 24px 0 0 0; }
+.network .request::after, .network .response::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 27px;
+  background: currentColor;
+  clip-path: polygon(0 35%,96% 35%,96% 0,100% 50%,96% 100%,96% 65%,0 65%);
+}
+.network .response::after { transform: rotate(180deg); top: -2px; }
+.network .transport { left: 583px; top: 216px; }
+.network .webpage { right: 3px; top: 246px; }
+.network .webpage p:first-child {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 13px);
+  width: 105px;
+  height: 111px;
+  padding: 3px;
+  border: 2px solid #444;
+  box-shadow: 3px 5px 3px #0003;
+  border-radius: 5px;
+  background: repeating-linear-gradient(black 0 2px, transparent 2px 9px) 61px 22px / 30px 21px no-repeat,
+              repeating-linear-gradient(black 0 2px, transparent 2px 9px) 10px 73px / 30px 21px no-repeat, white;
+}
+.slide .webpage img:first-child { margin-left: 6px; height: 58px; }
+.slide .webpage img + img { margin-right: 5px; height: 36px; }
+#slide-p036-f03 li { line-height: 1.37; }
+#slide-p036-f03 li + li { margin-top: 40px; }
+#slide-p036-f03 li .bold { font-size: 32.5pt; }
+
+/* Controller と Form の説明・記述例 */
+:is(#slide-p039-f06, #slide-p047-f20, #slide-p053-f25, #slide-p057-f31) .snippet { background: #f1f1f1; }
+#slide-p039-f06 .snippet, #slide-p053-f25 .form {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 716px;
+}
+#slide-p039-f06 .content > ul { margin-top: 143px; }
+#slide-p039-f06 li + li { margin-top: 21px; }
+#slide-p047-f20 .snippet { width: 860px; font-size: 19pt; margin: 0 0 25px auto; }
+#slide-p047-f20 .content { font-size: 25.5pt; }
+#slide-p047-f20 li + li { margin-top: 26px; }
+#slide-p053-f25 .form { width: 622px; }
+#slide-p053-f25 .content > ul:first-of-type { margin-top: 104px; }
+#slide-p053-f25 li { line-height: 1.28; }
+#slide-p053-f25 li::first-line { font-size: 32.5pt; }
+#slide-p053-f25 .snippet:not(.form) { font-size: 23pt; margin: 17px 39px 11px; }
+#slide-p057-f31 .content { font-size: 22.5pt; }
+#slide-p057-f31 .snippet { margin-inline: 12px 130px; font-size: 19pt; }
+#slide-p057-f31 .content ul { margin-top: 18px; }
+#slide-p057-f31 li::first-line { font-size: 27pt; line-height: 1.44; }
+#slide-p057-f31 .output { margin-top: 27px; }
+#slide-p057-f31 .snippet:first-child::after {
+  content: "";
+  position: absolute;
+  top: 45px;
+  left: 888px;
+  width: 260px;
+  height: 320px;
+  border: 13px solid #e6571a;
+  border-left: 0;
+  border-radius: 0 100% 100% 0;
+}
+#slide-p057-f31 .output::after {
+  content: "";
+  position: absolute;
+  left: 862px;
+  top: 344px;
+  border: 33px solid transparent;
+  border-left: 0;
+  border-right: 42px solid #e6571a;
+}
+
+/* 第3章　エンティティとリポジトリ */
+#slide-p066-f02 .content > ul, #slide-p072-f09 .content > ul,
+#slide-p082-f17 .content > ul, #slide-p122-f59 .content > ul { font-size: 32.5pt; }
+#slide-p066-f02 li + li { margin-top: 52px; }
+#slide-p066-f02 .settings { margin-top: 50px; font-size: 26.5pt; font-weight: normal; background: #f1f1f1; }
+#slide-p072-f09 .data-grid { position: relative; margin: 8px 50px 14px; }
+#slide-p072-f09 .data-grid::after, .slide .result-arrow::before {
+  content: "";
+  position: absolute;
+  background: #e6571a;
+  width: 54px;
+  height: 82px;
+  bottom: -56px;
+  left: 76%;
+  clip-path: polygon(24% 0,76% 0,76% 65%,100% 65%,50% 100%,0 65%,24% 65%);
+}
+#slide-p072-f09 .snippet { font-size: 23pt; line-height: 1.07; background: #f1f1f1; }
+#slide-p077-f13 .content > ul { font-size: 27.5pt; }
+#slide-p077-f13 .repo-type { position: relative; margin-top: 46px; }
+#slide-p077-f13 h3 {
+  position: absolute;
+  width: 203px;
+  right: 0;
+  bottom: 100%;
+  font: bold 21pt/43px Meiryo, sans-serif;
+  color: #262626;
+  text-align: center;
+  background: #ffc000;
+}
+#slide-p077-f13 .snippet { background: #f1f1f1; }
+#slide-p077-f13 .entity-type {
+  position: absolute;
+  top: 383px;
+  right: 0;
+  width: 360px;
+  padding: 6px;
+  border: 2px solid #444;
+}
+#slide-p077-f13 .entity-type h3 { bottom: calc(100% + 25px); }
+#slide-p077-f13 .entity-type p { position: relative; }
+#slide-p077-f13 .entity-type p::after, #slide-p077-f13 .entity-type p:last-child::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -1px;
+  width: 125px;
+  z-index: 1;
+  height: 29px;
+  border: 3px solid red;
+}
+#slide-p077-f13 .entity-type p:last-child::before { top: 5px; left: 7px; width: 56px; }
+#slide-p077-f13 .entity-type p:last-child::after { top: 65px; left: 140px; width: 115px; }
+#slide-p077-f13 .content > p { font-size: 30pt; line-height: 1.43; margin-top: 57px; }
+#slide-p079-f15 .content li + li { margin-top: 15px; }
+#slide-p079-f15 li:last-child { padding-top: 33px; }
+#slide-p079-f15 li:last-child::before { top: calc(33px + .34em); }
+#slide-p079-f15 .wiring { margin: 48px 140px 0 58px; padding: 16px 20px; font-weight: normal; }
+#slide-p079-f15 .red, #slide-p082-f17 .red { font-weight: bold; }
+#slide-p079-f15 .wiring .indent:first-of-type { line-height: 1.65; }
+#slide-p082-f17 li ul { font-size: 23pt; }
+#slide-p082-f17 .snippet { margin: 10px 84px 10px 51px; font-weight: normal; padding-block: 4px; }
+#slide-p082-f17 .snippet.dao .indent:last-of-type { margin-left: 6em; }
+#slide-p082-f17 .callout {
+  margin: 33px 12px 0;
+  border-color: #555;
+  background: #ffe595;
+  font: 21pt/1.29 "Meiryo UI", sans-serif;
+}
+#slide-p082-f17 .callout::before, #slide-p082-f17 .callout::after {
+  top: -30px;
+  width: 184px;
+  left: 180px;
+  transform: rotate(180deg);
+  background: #555;
+}
+#slide-p082-f17 .callout::after { top: -28px; background: #ffe595; }
+#slide-p077-f13 .product { anchor-name: --product; }
+#slide-p077-f13 .primary { anchor-name: --primary; }
+#slide-p077-f13 .content::before, #slide-p077-f13 .content::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: calc(anchor(--product bottom) + 3px) 72px auto anchor(--product center);
+  background: red;
+  height: 62px;
+  clip-path: polygon(0 0, 17px 0, 16px 6px, 79% calc(100% - 14px), 100% calc(100% - 14px), 100% 100%,
+    calc(100% - 3px) 100%, calc(100% - 3px) calc(100% - 11px), 79% calc(100% - 11px), 16px 9px, 14px 15px);
+}
+#slide-p077-f13 .content::after {
+  left: anchor(--primary center);
+  right: 159px;
+  height: 204px;
+  clip-path: polygon(0 0, 19px 0, 16px 6px, 60% 48%, 60% 98%, 99% 98%, 99% 95%, 100% 95%,
+    100% 100%, calc(60% - 4px) 100%, calc(60% - 4px) 49%, 15px 10px, 13px 16px);
+}
+
+/* 商品テーブルと検索結果 */
+.slide .content .records { width: 558px; }
+.slide .content .records :is(th, td) {
+  border: 2px solid white;
+  padding: 4px 12px;
+  color: #262626;
+  background: #cedddd;
+  font: 19pt/1.14 "Meiryo UI", sans-serif;
+}
+.slide .content .records tr:nth-child(even) td:not(:first-child) { background: #e9eeee; }
+.slide .content .records :is(th, td:first-child) {
+  background: #009999;
+  color: white;
+  text-align: center;
+  font-weight: bold;
+}
+#slide-p085-f18 .content { font-size: 23pt; }
+#slide-p085-f18 .source-data { display: flex; justify-content: space-between; margin: 16px 145px 0 86px; }
+#slide-p085-f18 .db { border: 2px solid #555; border-radius: 50% / 17%; width: 229px; text-align: center; }
+#slide-p085-f18 .db p:first-child { border: 2px solid #555; border-radius: 50%; margin: -2px 0 0; line-height: 50px; }
+#slide-p085-f18 .db p + p { border: 2px solid #555; padding-block: 3px; font-size: 19pt; margin: 16px 30px; }
+#slide-p085-f18 .entities {
+  position: relative;
+  border: 4px solid red;
+  border-radius: 54px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  height: 283px;
+  margin-top: 16px;
+  padding: 25px 10px 0 110px;
+  text-align: center;
+  color: #262626;
+}
+#slide-p085-f18 .entity { height: 169px; border: 2px solid #333; font: 17pt/1.24 "Meiryo UI", sans-serif; }
+#slide-p085-f18 .entity p:first-child { line-height: 49px; }
+#slide-p085-f18 .entity p:nth-child(2) {
+  border: 2px solid #444;
+  padding: 6px 9px;
+  text-align: left;
+  margin: 0 8px;
+  border-radius: 6px;
+}
+#slide-p085-f18 .entity p:nth-child(3) { margin-top: 17px; font-size: 24pt; }
+#slide-p085-f18 .entities > p { position: absolute; inset: auto 0 0; font-size: 32pt; }
+#slide-p085-f18 .content > p { margin: 3px 0 0; text-align: center; font-size: 27.5pt; }
+#slide-p085-f18 :is(.entity p:nth-child(2) span, .records span) {
+  padding: 0 .2em;
+  border: 2px solid red;
+  border-radius: 19px;
+}
+#slide-p085-f18 .entity p:nth-child(4) {
+  position: absolute;
+  top: 83px;
+  left: 22px;
+  width: 97px;
+  font-size: 14pt;
+  line-height: 28px;
+  color: red;
+}
+#slide-p085-f18 .transfer { display: block; width: 87px; position: relative; text-align: left; padding-left: 10px; }
+#slide-p085-f18 .transfer::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: -3px;
+  width: 9px;
+  height: 3px;
+  background: red;
+}
+#slide-p085-f18 .transfer::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 52px;
+  width: 36px;
+  height: 14px;
+  background: red;
+  clip-path: polygon(0 40%,67% 40%,67% 0,100% 50%,67% 100%,67% 60%,0 60%);
+}
+#slide-p085-f18 .entity p:nth-child(4)::before {
+  content: "";
+  position: absolute;
+  top: -203px;
+  left: -3px;
+  width: 3px;
+  height: 275px;
+  background: red;
+}
+#slide-p085-f18 .entity p:nth-child(4)::after {
+  content: "";
+  position: absolute;
+  top: -203px;
+  left: 0;
+  width: 86px;
+  height: 3px;
+  background: red;
+}
+#slide-p090-f23 .content { font-size: 24pt; }
+#slide-p090-f23 li ul { font-size: 19pt; }
+#slide-p090-f23 .snippet { margin: 13px 53px 0; padding-block: 2px; }
+#slide-p090-f23 .records { margin: 12px auto 0; }
+#slide-p090-f23 .records tbody tr:first-child { outline: 4px solid red; outline-offset: -3px; }
+#slide-p090-f23 .callout { position: absolute; right: 0; width: 227px; text-align: center; }
+#slide-p090-f23 .parameter { top: 150px; }
+#slide-p090-f23 .match { top: 478px; }
+#slide-p090-f23 .match p { text-wrap: balance; word-break: auto-phrase; }
+#slide-p090-f23 .callout::before, #slide-p090-f23 .callout::after {
+  top: 27px;
+  left: -102px;
+  width: 102px;
+  height: 24px;
+  clip-path: polygon(0 50%,100% 0,100% 100%);
+}
+#slide-p090-f23 .callout::after { left: -91px; }
+#slide-p090-f23 .parameter::before, #slide-p090-f23 .parameter::after {
+  top: 55px;
+  width: 356px;
+  left: -356px;
+  transform-origin: right;
+  transform: rotate(-8deg);
+}
+#slide-p090-f23 .parameter::after { left: -324px; width: 325px; height: 19px; top: 57px; }
+#slide-p090-f23 .chosen { anchor-name: --id; }
+#slide-p090-f23 .content::after {
+  content: "";
+  position: absolute;
+  left: anchor(--id center);
+  top: anchor(--id bottom);
+  width: 181px;
+  height: 182px;
+  background: red;
+  clip-path: polygon(0 0,4px 0,4px 6px,100% 6px,100% calc(100% - 6px),157px calc(100% - 6px),
+   157px 100%,140px calc(100% - 8px),157px calc(100% - 16px),157px calc(100% - 10px),
+   calc(100% - 4px) calc(100% - 10px),calc(100% - 4px) 10px,0 10px);
+}
+
+/* 複数列でも宣言と呼び出しの位置を赤線で結ぶ。 */
+#slide-p099-f34 .content { font-size: 23pt; }
+#slide-p099-f34 .snippet { font-size: 18.5pt; line-height: 1.17; }
+#slide-p099-f34 .repository .focus { anchor-name: --columns; }
+#slide-p099-f34 .handler .focus { anchor-name: --query; }
+#slide-p099-f34 .content::after, #slide-p099-f34 .handler::after {
+  content: "";
+  position: absolute;
+  top: anchor(--columns center);
+  left: anchor(--columns right);
+  right: 41px;
+  bottom: anchor(--query center);
+  border-top: 4px solid red;
+  border-right: 4px solid red;
+}
+#slide-p099-f34 .handler::after { top: auto; border-right: 0; left: anchor(--query right); }
+#slide-p099-f34 .handler p::after {
+  content: "";
+  position: absolute;
+  left: anchor(--query right);
+  top: calc(anchor(--query center) - 12px);
+  border: 10px solid transparent;
+  border-left: 0;
+  border-right: 19px solid red;
+}
+#slide-p099-f34 .price-search { gap: 105px; justify-content: center; }
+#slide-p099-f34 .price-search img { width: auto; height: 96px; }
+#slide-p099-f34 .price-search p + p img { height: 86px; }
+#slide-p099-f34 .price-search p + p::before { top: 25px; }
+
+/* 登録・更新・削除 */
+:is(#slide-p105-f39, #slide-p114-f51) li ul, #slide-p105-f39 .steps { font-size: 23pt; }
+#slide-p105-f39 .insert img { height: 116px; }
+#slide-p105-f39 .steps { margin: 11px 0 0 47px; }
+#slide-p105-f39 .steps li::before { border-radius: 50%; }
+#slide-p105-f39 .snippet { font: bold 21pt/1.1 "MS Gothic", monospace; background: #f1f1f1; }
+#slide-p105-f39 .focus { display: inline-block; margin-left: 1.7em; padding-right: 18px; }
+#slide-p105-f39 .focus .indent { margin-left: 0; }
+#slide-p114-f51 .snippet { font: bold 23pt/1.22 "MS Gothic", monospace; margin-top: 38px; }
+#slide-p114-f51 .callout { position: absolute; top: 267px; right: 9px; width: 363px; }
+#slide-p114-f51 .callout::before, #slide-p114-f51 .callout::after {
+  left: -130px;
+  top: 49px;
+  width: 130px;
+  height: 45px;
+  clip-path: polygon(0 18%,100% 0,100% 100%);
+}
+#slide-p114-f51 .callout::after { left: -119px; height: 42px; top: 50px; }
+#slide-p122-f59 .content li + li { margin-top: 19px; }
+#slide-p122-f59 .snippet { margin-top: 31px; font-size: 26.5pt; line-height: 1.32; }
+
+/* 第4章　ログインの流れとセッション */
+#slide-p136-f02 .data-grid table { width: 97%; margin: auto; }
+#slide-p136-f02 .data-grid :is(th,td) { font-weight: bold; font-size: 18.5pt; padding: 1px 10px; }
+#slide-p136-f02 .data-grid :is(th,td:first-child,td:last-child) { text-align: center; }
+#slide-p136-f02 .snippet { font-size: 18.5pt; line-height: 1.11; padding-block: 3px; }
+#slide-p136-f02 .login-view { margin-top: 12px; width: 557px; }
+#slide-p136-f02 .login { margin-top: 10px; }
+#slide-p136-f02 .callout { position: absolute; top: 182px; width: 600px; right: 7px; z-index: 1; word-break: auto-phrase; }
+#slide-p136-f02 .lookup { display: inline-block; vertical-align: top; }
+#slide-p136-f02 .redirect { anchor-name: --redirect; }
+#slide-p136-f02 .login-path { anchor-name: --mapping; }
+#slide-p136-f02 .content::after {
+  content: "";
+  position: absolute;
+  top: calc(anchor(--mapping top) - 9px);
+  left: -12px;
+  right: anchor(--mapping center);
+  bottom: anchor(--redirect center);
+  border-left: 3px solid red;
+  border-top: 3px solid red;
+}
+#slide-p136-f02 .redirect::before {
+  content: "";
+  position: absolute;
+  width: 113px;
+  height: 3px;
+  right: 100%;
+  top: 45%;
+  background: red;
+}
+#slide-p136-f02 .login-path::after {
+  content: "";
+  position: absolute;
+  top: calc(anchor(--mapping top) - 11px);
+  left: calc(anchor(--mapping center) - 6px);
+  border: 7px solid transparent;
+  border-top: 14px solid red;
+}
+
+#slide-p142-f07 .content { font-size: 23pt; }
+#slide-p142-f07 .snippet { font-size: 20pt; line-height: 1.14; }
+#slide-p142-f07 .green { margin-left: 13em; }
+#slide-p142-f07 .session {
+  font-size: 21pt;
+  position: relative;
+  margin: 28px 0 0 290px;
+  padding: 4px 10px;
+  z-index: 1;
+}
+#slide-p142-f07 .main-page { position: relative; margin-top: -16px; width: 623px; }
+#slide-p142-f07 .main-page img { width: 100%; border: 1.5px solid #666; }
+#slide-p142-f07 .main-page::after,
+#slide-p148-f12 .login-errors::after, #slide-p159-f19 .type-error::after {
+  content: "";
+  position: absolute;
+  inset: 18% 1% 70% 88%;
+  border: 2px solid red;
+}
+#slide-p142-f07 .callout { position: absolute; right: 0; top: 366px; width: 555px; font-weight: normal; }
+#slide-p142-f07 .callout::before, #slide-p142-f07 .callout::after {
+  transform: rotate(180deg);
+  top: -50px;
+  height: 50px;
+  left: 136px;
+}
+#slide-p142-f07 .callout::after { top: -46px; }
+#slide-p142-f07 .content > p { margin: 12px 0 0 12px; font-size: 22pt; }
+#slide-p142-f07 .session::before, #slide-p142-f07 .session::after {
+  content: "";
+  position: absolute;
+  left: -19px;
+  top: -37px;
+  width: 292px;
+  height: 38px;
+  background: red;
+  clip-path: polygon(0 0,92% 80%,91% 65%,100% 100%,90% 100%,91% 93%,0 13%);
+}
+#slide-p142-f07 .session::after {
+  left: 280px;
+  top: 100%;
+  width: 19px;
+  height: 24px;
+  clip-path: polygon(38% 0,62% 0,62% 48%,100% 48%,50% 100%,0 48%,38% 48%);
+}
+
+/* ログイン時の入力チェック、Validation、メッセージ */
+#slide-p148-f12 .login-errors, #slide-p159-f19 .type-error { position: relative; width: 618px; margin-left: 45px; }
+#slide-p148-f12 .login-errors img, #slide-p159-f19 .type-error img { width: 100%; border: 2px solid #666; }
+#slide-p148-f12 .login-errors::after { inset: 37% .25% 25% 54%; }
+#slide-p148-f12 .content > ul { margin-top: 14px; }
+#slide-p148-f12 .snippet { margin-top: 18px; font-size: 18.5pt; line-height: 1.15; }
+#slide-p148-f12 .validation { display: inline-block; margin-left: 1.75em; }
+#slide-p148-f12 .validation .indent { margin-left: 0; }
+#slide-p157-f18 table { font: 16.5pt/1.12 "Meiryo UI", sans-serif; table-layout: fixed; height: 599px; color: #262626; }
+#slide-p157-f18 :is(th,td) { border: 1.7px solid #2499d7; padding: 3px 5px; background: white; }
+#slide-p157-f18 th { text-align: center; background: #ffc000; padding-block: 11px; }
+#slide-p157-f18 td:nth-child(2), #slide-p157-f18 td:nth-child(3) { word-break: auto-phrase; text-wrap: balance; }
+#slide-p157-f18 th:first-child { width: 18%; }
+#slide-p157-f18 th:nth-child(2) { width: 30%; }
+#slide-p157-f18 th:nth-child(3) { width: 20.5%; }
+#slide-p157-f18 td:last-child { text-wrap: pretty; }
+#slide-p159-f19 .content > ul { font-size: 32.5pt; }
+#slide-p159-f19 li ul { font-size: 27.5pt; }
+#slide-p159-f19 .type-error { width: 580px; padding-inline: 14px; margin: 10px 0 10px 66px; }
+#slide-p159-f19 .type-error::after { inset: 42% 0 36%; }
+#slide-p159-f19 .snippet { font-size: 23pt; margin: 11px 31px 0; background: #f1f1f1; }
+
+/* 第5章　Thymeleaf */
+.slide .content .highlight { background: yellow; }
+.slide .lime { color: #6eb547; }
+:is(#slide-p167-f02, #slide-p170-f03, #slide-p175-f09, #slide-p178-f10, #slide-p181-f13,
+    #slide-p195-f02, #slide-p203-f04, #slide-p208-f06, #slide-p213-f10, #slide-p225-f16,
+    #slide-p245-f05, #slide-p262-f20, #slide-p265-f22) .snippet { background: #f1f1f1; }
+#slide-p167-f02 .content > ul, #slide-p170-f03 .content > ul,
+#slide-p175-f09 .content > ul, #slide-p181-f13 .content > ul { font-size: 32.5pt; }
+#slide-p167-f02 .content > ul:first-child { line-height: 1.32; }
+#slide-p167-f02 .snippet { margin: 22px 47px 63px; }
+#slide-p167-f02 .content > ul + .snippet + ul { font-size: 37pt; }
+#slide-p167-f02 li ul { font-size: 27.5pt; line-height: 1.3; }
+#slide-p170-f03 li ul { font-size: 23pt; }
+#slide-p170-f03 .snippet { line-height: 1.12; }
+#slide-p170-f03 .focus { display: inline-block; width: 100%; vertical-align: top; }
+#slide-p170-f03 .result-arrow { width: 816px; margin: 30px auto 0; position: relative; }
+#slide-p170-f03 .result-arrow::before { left: 52%; top: -50px; height: 65px; }
+#slide-p170-f03 .result-arrow img { width: 100%; border: 2px solid #888; }
+#slide-p170-f03 .result-arrow p::before, #slide-p170-f03 .result-arrow p::after {
+  content: "";
+  position: absolute;
+  inset: 17% 36% 61% 5%;
+  border: 2px solid red;
+}
+#slide-p170-f03 .result-arrow p::after { inset: 68% 0 12% 0; }
+#slide-p175-f09 .snippet { margin: 13px 12px 16px; line-height: 1.18; }
+#slide-p175-f09 .snippet p + p { margin-top: 12px; }
+#slide-p175-f09 .prices img { margin: 0 0 0 87px; width: 350px; border: 2px solid #666; }
+#slide-p175-f09 .callout { position: absolute; right: 128px; width: 502px; text-align: center; }
+#slide-p175-f09 .normal { top: 312px; }
+#slide-p175-f09 .special { top: 444px; }
+#slide-p175-f09 .callout::before, #slide-p175-f09 .callout::after {
+  left: -236px;
+  width: 369px;
+  height: 35px;
+  clip-path: polygon(73% 0,100% 0,0 100%);
+}
+#slide-p175-f09 .callout::after { height: 31px; left: -184px; width: 301px; }
+#slide-p178-f10 img:not(.logo) { position: absolute; right: 12px; top: 0; width: 258px; border: 2px solid #666; }
+#slide-p178-f10 .folder { height: 260px; }
+#slide-p178-f10 .snippet { margin: 14px 27px 38px; }
+#slide-p178-f10 .snippet:last-child { margin-bottom: 0; }
+#slide-p181-f13 .steps, #slide-p181-f13 li ul { font-size: 27.5pt; margin-left: 11px; }
+#slide-p181-f13 .steps { margin-left: 54px; }
+#slide-p181-f13 .steps li::before { border-radius: 50%; }
+#slide-p181-f13 .snippet { margin: 6px 0 6px 57px; padding-block: 2px; line-height: 1.13; }
+#slide-p181-f13 .snippet + ul { margin-top: 15px; }
+
+/* 第6章　外部参照とJPQL */
+.slide .link { color: #268bd2; }
+.slide .teal { color: #2aa198; }
+#slide-p195-f02 .content > ul > li, #slide-p213-f10 .content > ul > li { word-break: auto-phrase; text-wrap: balance; }
+#slide-p195-f02 .relations { margin-top: 15px; font-size: 23pt; }
+#slide-p195-f02 li ul { font-size: inherit; margin-left: 0; }
+#slide-p195-f02 li li::before { width: .24em; height: .24em; top: .55em; }
+#slide-p195-f02 .relation { position: relative; margin: 13px 0 0 27px; }
+#slide-p195-f02 .relation h3 {
+  width: 377px;
+  text-align: center;
+  color: white;
+  font-size: 21pt;
+  line-height: 43px;
+  background: #e6571a;
+  border: 2px solid #853b15;
+}
+#slide-p195-f02 .snippet { font-size: 19pt; width: 609px; }
+#slide-p195-f02 .callout { position: absolute; top: 0; left: 657px; width: 495px; word-break: auto-phrase; }
+#slide-p195-f02 .callout::before, #slide-p195-f02 .callout::after {
+  top: 42px;
+  left: -124px;
+  width: 124px;
+  height: 38px;
+  clip-path: polygon(0 90%, 100% 0, 100% 100%);
+}
+#slide-p195-f02 .callout::after { top: 44px; left: -107px; width: 110px; height: 34px; }
+#slide-p195-f02 .relation:last-child .callout { top: 36px; }
+#slide-p203-f04 .snippet { width: 824px; margin: 16px auto; font: bold 20pt/1.19 "MS Gothic", monospace; }
+#slide-p203-f04 .joined {
+  display: grid;
+  position: relative;
+  grid-template-columns: 602px 447px;
+  align-items: center;
+  justify-content: space-between;
+  border: 4px dashed #00b6f0;
+  padding: 12px 20px;
+  margin: 33px auto 21px;
+}
+#slide-p203-f04 .joined::before {
+  content: "";
+  position: absolute;
+  background: #149aca;
+  width: 48px;
+  height: 50px;
+  top: -50px;
+  left: 39%;
+  clip-path: polygon(50% 0,100% 50%,75% 50%,75% 100%,25% 100%,25% 50%,0 50%);
+}
+#slide-p203-f04 .joined::after {
+  content: "";
+  position: absolute;
+  background: #009999;
+  width: 60px;
+  height: 60px;
+  left: 632px;
+  top: 115px;
+  clip-path: polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%);
+}
+#slide-p203-f04 .data-grid :is(th,td) { text-align: center; font-size: 19pt; border-color: #444; padding: 8px; }
+#slide-p203-f04 .data-grid td { color: #262626; background: white; font-weight: bold; }
+#slide-p203-f04 .line { display: block; }
+#slide-p203-f04 .category { border-radius: 48px; padding: 12px 21px 28px; background: #009999; }
+#slide-p203-f04 .category h3 { margin-bottom: 10px; color: white; font: 20pt "Meiryo UI", sans-serif; }
+#slide-p203-f04 .category :is(td,th) {
+  text-align: center;
+  border: 2px solid #009999;
+  padding: 5px;
+  background: #e9eeee;
+  font: 16.5pt/1.12 "Meiryo UI", sans-serif;
+}
+#slide-p203-f04 .category th { font-weight: bold; }
+#slide-p203-f04 .category table { position: relative; table-layout: fixed; }
+#slide-p203-f04 .category table::after {
+  content: "";
+  position: absolute;
+  inset: -3px -3px -3px 50%;
+  border: 4px solid red;
+}
+#slide-p203-f04 .snippet:last-child { position: relative; }
+#slide-p203-f04 .snippet:last-child::before {
+  content: "";
+  position: absolute;
+  background: red;
+  width: 300px;
+  height: 18px;
+  left: 58%;
+  top: -10px;
+  transform-origin: 0 50%;
+  transform: rotate(-27deg);
+  clip-path: polygon(0 50%,19px 0,19px 35%,100% 35%,100% 65%,19px 65%,19px 100%);
+}
+#slide-p208-f06 .snippet { width: fit-content; min-width: 820px; padding: 12px 20px; margin: 21px 0 0 50px; }
+#slide-p208-f06 .snippet, #slide-p213-f10 .snippet { font: bold 23pt/1.2 "MS Gothic", monospace; }
+#slide-p213-f10 .snippet { line-height: 1.09; padding: 1px 5px; }
+#slide-p213-f10 li { line-height: 1.13; }
+#slide-p213-f10 .snippet:last-child { position: relative; margin-top: 24px; }
+#slide-p213-f10 .snippet:last-child::after {
+  position: absolute;
+  content: "";
+  top: -33px;
+  left: 270px;
+  width: 36px;
+  height: 40px;
+  background: #e6571a;
+  clip-path: polygon(50% 0,100% 40%,75% 40%,75% 100%,25% 100%,25% 40%,0 40%);
+}
+#slide-p222-f15 .content { font-size: 32.5pt; }
+#slide-p222-f15 .content img { border: 1.5px solid #777; width: 100%; }
+#slide-p222-f15 .content p + ul { margin-top: 24px; }
+#slide-p222-f15 .jpql { width: 828px; position: relative; margin: 11px auto 0; }
+#slide-p222-f15 .jpql::after { content: ""; position: absolute; inset: 79% 15% 4% 21%; border: 2px solid red; }
+#slide-p225-f16 .snippet { margin: 13px 0 21px; padding-inline: 9px; font: bold 21pt/1.2 "MS Gothic", monospace; }
+#slide-p225-f16 .snippet + ul li + li { margin-top: 16px; }
+#slide-p225-f16 .snippet:first-of-type { font-size: 23pt; }
+#slide-p225-f16 .query-id { anchor-name: --query-id; }
+#slide-p225-f16 .parameter-id { anchor-name: --parameter-id; }
+#slide-p225-f16 .content::after {
+  content: "";
+  position: absolute;
+  top: calc(anchor(--query-id bottom) - 4px);
+  left: calc(anchor(--parameter-id right) + 8px);
+  right: anchor(--query-id center);
+  height: 18px;
+  background: red;
+  transform: rotate(-4deg);
+  clip-path: polygon(0 37%,93% 37%,93% 0,100% 50%,93% 100%,93% 63%,0 63%);
+}
+
+/* 第7章と付録 */
+.slide .alert { color: #e50000; }
+#slide-p241-f02 .content { font-size: 37pt; }
+#slide-p241-f02 .content img { position: absolute; right: 0; width: 177px; }
+#slide-p241-f02 .content > ul { margin-top: 53px; }
+#slide-p241-f02 li + li { margin-top: 57px; }
+#slide-p245-f05 .snippet { font: bold 18.5pt/1.2 "MS Gothic", monospace; margin: 14px 0 0; padding: 4px 7px; }
+#slide-p245-f05 .snippet p + p { margin-top: 9px; }
+#slide-p250-f08 li + li { margin-top: 18px; }
+#slide-p250-f08 li + li + li { margin-top: 58px; }
+#slide-p250-f08 .content img { width: 798px; margin-top: 17px; }
+#slide-p262-f20 .content, #slide-p265-f22 .content, #slide-p286-f08 .content { font-size: 32.5pt; }
+#slide-p262-f20 .content img { height: 237px; border: 1.5px solid #666; margin-block: 15px 18px; }
+#slide-p262-f20 .snippet { font: bold 27.5pt/1.17 "MS Gothic", monospace; margin-inline: 42px; }
+#slide-p262-f20 .snippet .nested { margin-left: 7em; }
+#slide-p265-f22 .content img { width: 920px; margin: 28px auto 18px; }
+#slide-p265-f22 .snippet { font: 23pt/1.18 "MS Gothic", monospace; margin-inline: 57px; }
+#slide-p272-f27 table { table-layout: fixed; margin-top: 19px; color: #262626; font: bold 23pt/1.2 "Meiryo UI", sans-serif; }
+#slide-p272-f27 :is(th,td) { background: white; padding: 5px 11px; border: 1.6px solid #444; }
+#slide-p272-f27 th { background: #e6571a; text-align: center; color: white; }
+#slide-p272-f27 th:first-child { width: 44%; }
+#slide-p272-f27 .line { display: block; }
+#slide-p286-f08 li + li { margin-top: 63px; }
+#slide-p286-f08 li::before { background: #525d7a; }

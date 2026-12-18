@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 
 import pymupdf as fitz
 
+import html_components
 from build import read_markdown
 from .book import book
 from .publication import make_deck, metadata
@@ -27,6 +28,12 @@ def finish_pdf(raw, output, report):
     with fitz.open(output) as doc:
         if len(doc) != report['count'] or doc.get_toc() != report['outline']:
             raise ValueError(f'{output.name} の枚数またはしおりがHTMLと異なります')
+        if report.get('titleSize'):
+            # A4自体は正しくても、印刷時に内容が一律縮小されることがある。
+            size = max(span['size'] for block in doc[0].get_text('dict', flags=0)['blocks']
+                       for line in block['lines'] for span in line['spans'])
+            if abs(size - report['titleSize']) > .1:
+                raise ValueError(f'{output.name} の印刷倍率が異なります　表紙 {size:.2f}pt')
         links = Counter()
         for i, page in enumerate(doc, 1):
             if abs(page.rect.width - width) > .5 or abs(page.rect.height - height) > .5:
@@ -49,6 +56,12 @@ def render(folder, name, source):
     if name != 'slides':
         cmd.append(html)
     run = subprocess.run(cmd, check=True, stdout=subprocess.PIPE, encoding='utf-8')
+    if name != 'slides':
+        # 用紙全体で文字の字送りを維持し、強調はPDFの描画モードで加える。
+        with fitz.open(raw) as doc:
+            html_components.finish_prose_emphasis(doc, source)
+            doc.save(folder / 'emphasis.pdf')
+        raw = folder / 'emphasis.pdf'
     finish_pdf(raw, folder / f'{name}.pdf', json.loads(run.stdout))
 
 

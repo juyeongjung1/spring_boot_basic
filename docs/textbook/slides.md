@@ -1,39 +1,40 @@
 ## コースの目標 {#p009-f01}
 
 - Spring Bootの基本概念を説明できる
-- MVCパターンに基づいてWebアプリケーションを作成できる
-- Spring Data JPAを使ってデータベースを操作できる
-- Validationライブラリを使って入力チェックを実装できる
-- Thymeleafのタグを使って動的なページテンプレートを作成できる
+- MVCパターンに基づいたWebアプリケーションの作成ができる
+- Spring Data JPAを用いて、SQLを使わずに[データベースの操作ができる]{.term}
+- Validationライブラリを用いて、入力チェック機能が実装できる
+- Thymeleafのタグを用いて、動的なページテンプレートが作成できる
 
 ## コースの概要 {#p010-f02}
 
 ::: plain
-- 第1章 Spring Bootと開発環境の概要
-- 第2章 Spring Webアプリケーション
-- 第3章 Spring Data JPA
-- 第4章 セッションと入力チェック
-- 第5章 ThymeleafとWebページデザイン
+- 第1章　Spring Bootと開発環境の概要
+- 第2章　Spring Web アプリケーション
+- 第3章　Spring Data JPA
+- 第4章　セッションと入力チェック
+- 第5章　ThymeleafとWebページデザイン
 - 第6章 【参考】外部参照と複雑なSQL操作
 - 第7章 【参考】Bootstrap
-- 付録 A 環境構築手順
-- 付録 B よく起きるエラーまとめ
+- 付録A：環境構築手順
+- 付録B：よく起きるエラーまとめ
 :::
 
 ## コースの位置付け {#p011-f03}
 
-::: diagram
+::: course-path
 Javaによるデータ構造とアルゴリズム
 
 Javaによるオブジェクト指向プログラミング
 
-Javaシステムプログラミング ～ストリーム、コレクションなど～
+Javaシステムプログラミング ～ストリーム,コレクションなど～
 
 Javaデータベースプログラミング
 
 サーブレット&JSPプログラミング
 
-**Spring Boot 入門 ～サーブレット&JSPからのステップアップ～**
+Spring Boot 入門\
+～サーブレット&JSPからステップアップ～
 :::
 
 ## テキストの構成 {#structure}
@@ -45,1104 +46,1247 @@ Javaデータベースプログラミング
 
 ## 章の概要 {#p017-f01}
 
+1. フレームワークとは
+2. Spring Framework
+3. Spring Bootとは
+4. Mavenでライブラリ管理
+
 ## フレームワークとは {#p018-f02}
 
-- フレームワークは、アプリケーションに共通する処理をまとめて提供する
-- 開発者はルールに沿って、業務に必要な処理を実装する
+- システム開発を[効率化]{.red}するツール
+- フレームワークの利点：複雑な作業を簡単に実装
+- 注意点：[フレームワークのルール]{.red}に慣れることが重要
 
-:::: columns
-::: column
-![サーブレットとJSP](slide-assets/p018-f02-image6.png){height=145}
+:::: framework
+::: features
+### Webアプリケーションの共通機能
 
-### サーブレットとJSPを使う場合
-
-- リクエストの受け取りや画面遷移を自分で実装する
-- JDBC APIでデータベースを操作する
+- 画面遷移
+- JDBC API
+- ユーザリクエストの受け取り
+- JDBC API
+- データの一時的保持
 :::
 
-::: column
-![Spring Framework](slide-assets/p018-f02-image7.png){height=145}
+::: approaches
+### 既存の実装方法
 
-### フレームワークを使う場合
+![Servlets & Jsp](slide-assets/p018-f02-image6.png) 手動
 
-- 画面遷移やデータの一時保持に共通の仕組みを利用する
-- データベースへのアクセスに必要なコードを減らせる
+### フレームワーク
+
+![Spring Framework](slide-assets/p018-f02-image7.png) 自動
 :::
 ::::
 
 ## Spring Framework {#p019-f03}
 
-- JavaでWebアプリケーションを開発するためのフレームワーク
+![Spring](slide-assets/p019-f03-image6.png)
 
-:::: columns
-::: {.column .wide}
-### DI（依存性注入）
-
-必要な部品を外から受け取る。倉庫からリモコンを渡してもらうように、使う側は部品を作らずに利用できる。
-
-### MVCのサポート
-
-データ処理、画面表示、リクエストの制御を分け、変更箇所を絞りやすくする。
-
-### ライブラリの統合
-
-データベースへのアクセスや画面テンプレートに使うライブラリを組み合わせられる。
-:::
-
-::: column
-![Spring](slide-assets/p019-f03-image6.png){width=390}
-:::
-::::
+- 現在、特に採用されている\
+  Java Webアプリケーション開発用フレームワーク
+    - [DI（依存性注入）]{.red}\
+      必要な部品を直接呼ばず、倉庫にある「リモコン」を渡す仕組み\
+      よく使う機能を簡単に呼び出せ、プログラムの柔軟性と再利用性が向上
+    - MVCモデルのサポート\
+      画面表示(View)・データ処理(Model)・制御(Controller)の\
+      役割を分離し、保守性の高い設計が可能
+    - ライブラリの統合\
+      データベースアクセスや画面テンプレートなど、\
+      様々な外部ツールを簡単に組み合わせて利用可能
 
 ## Spring Bootとは {#p021-f04}
 
-- Spring Frameworkを使うための初期設定を自動化する
-- 本コースではSpring Bootを使って開発環境を整える
+![Spring Boot](slide-assets/p021-f04-image6.png)
 
-:::: columns
-::: column
-### 手作業で環境を構築する場合
+■ Spring Frameworkの弱点を解決してくれるツール
 
-- 必要なライブラリとバージョンの組み合わせを調べる
-- アプリケーションで使うBeanを個別に設定する
-:::
+■ Spring Frameworkの弱点
 
-::: column
-### Spring Bootを使う場合
+1. 初期環境構築が難しい
+2. Beanの設定は手動
 
-- スターターで関連するライブラリをまとめて導入する
-- 依存関係に応じて多くのBeanを自動で設定できる
-
-![Spring Boot](slide-assets/p021-f04-image6.png){width=250}
-:::
-::::
+- [Spring Bootのメリット]{.red}
+    - 初期設定が自動化され、[迅速に環境構築]{.red}ができる
+    - 環境構築時に必要な[最適なライブラリをバージョンまで合わせて自動選択してくれる]{.red}
+    - 殆どの[Beanの設定を自動化]{.red}
+    - → 本コースでは、 Spring Boot を使用
 
 ## Mavenでライブラリ管理 {#p024-f07}
 
-:::: columns
-::: column
-### 手動で管理する場合
+- 従来のライブラリ管理
 
-- 必要なJARファイルを探してダウンロードする
-- ファイルをコピーし、プロジェクトに登録する
-- ライブラリ間の依存関係やバージョンを自分で管理する
-:::
+・手動で.jarファイルをダウンロード、コピー、登録
 
-::: column
-### Mavenで管理する場合
+・ライブラリ間の参照関係やバージョン管理が複雑
 
-- `pom.xml` に依存関係を記述する
-- Mavenが依存関係を解決し、必要なファイルを取得する
-- 設定ファイルを共有して、ほかの開発者も同じ構成でビルドできる
-:::
-::::
+- Mavenの利点
 
-ビルドツールには、MavenのほかにGradleもある。
+・プロジェクト[設定ファイル(pom.xml)にライブラリを記述するだけ]{.red}
+
+・自動的にライブラリのダウンロード、参照関係を管理
+
+・開発効率の向上とプロジェクト共有の簡素化
+
+※Mavenの他に、「Gradle」というツールもある
 
 ## 章のまとめ {#p029-f15}
 
+1. フレームワークとは
+2. Spring Framework
+3. Spring Bootとは
+4. Mavenでライブラリ管理
+
 ## 章の概要 {#p033-f01}
 
-## Webアプリケーションの概要 {#p034-f02}
+1. Webアプリケーションの概要
+2. Controllerの基本
+3. リクエストパラメータの取得
+4. Formクラスでリクエストパラメータの取得
+5. ControllerからViewへのデータ処理
 
-- ブラウザーとWebアプリケーションサーバーは、HTTPで通信する
-- 例として、ブラウザーで `http://www.example.com/index.html` を開く
+## Webアプリケーション概要 {#p034-f02}
 
-### リクエスト　ブラウザーからサーバーへ
+- インターネットやイントラネットなどのネットワークを介して使用する\
+  アプリケーションソフトウェア
+- ブラウザが[リクエスト]{.red}を送ると、Webアプリケーションサーバが処理して、\
+  Webページを返す([レスポンス]{.cyan})を繰り返している
 
-::: flow
-- [ブラウザー]{.client} URLを入力する
-- [HTTPリクエスト]{.message} `GET /index.html`
-- [サーバー]{.server} Springが要求を受け取る
+:::: network
+::: client
+[URL]{.pink} http://www.example.com/index.html
+
+![ブラウザの表示例](slide-assets/p034-f02-image11.png)
+
+[ユーザ(ブラウザ)]{.pink}
+
+![パソコンを操作する人](slide-assets/p034-f02-image8.png)
 :::
 
-### レスポンス　サーバーからブラウザーへ
-
-::: flow
-- [サーバー]{.server} ページを生成する
-- [HTTPレスポンス]{.message} HTMLを返す
-- [ブラウザー]{.client} ページを表示する
+::: request
+[`<リクエスト>`]{.red .bold}\
+[リンクやボタンのクリック&URL入力]{.red}
 :::
 
-リンクをクリックして別のページに移ると、次のリクエストが送られる。
+::: transport
+[HTTP]{.pink}
+:::
+
+::: response
+[`<レスポンス>`]{.cyan .bold}
+:::
+
+::: server
+[Webアプリケーション]{.pink}\
+[サーバー(Spring)]{.pink}
+
+![Webサーバー](slide-assets/p034-f02-image9.png) ![ネットワーク](slide-assets/p034-f02-image10.png)
+:::
+
+::: webpage
+![服](slide-assets/p034-f02-image7.png) ![靴](slide-assets/p034-f02-image6.png)
+
+[ページを生成して、\
+ブラウザへ返す]{.cyan}
+:::
+::::
 
 ## 【参考】サーブレットについて {#p036-f03}
 
-### サーブレットの役割
-
-- JavaのWebアプリケーションでリクエストを受け取り、レスポンスを返す
-- 例えば、`HttpServlet` を継承してリクエストに対応するメソッドを実装する
-
-### サーブレットで個別に実装する場合の課題
-
-- パラメータの取り出しや画面遷移のために、同じような処理を何度も書く
-
-### Spring MVCを使う場合
-
-- 共通のサーブレットがリクエストを受け付ける
-- 開発者はControllerに、URLごとに実行する処理を定義する
+- [サーブレット]{.bold}\
+  JavaのWeb開発でリクエスト受け取りとレスポンス送信を担当
+- [形]{.bold}\
+  普通のJavaクラスに、Web関連のクラスを多数継承した形
+- [課題]{.bold}\
+  Web関連機能を実装するためのコードの量が多く、冗長
+- [Springでは？]{.bold}\
+  [サーブレットに代わりControllerクラスを採用]{.red}。効率的な実装が可能
 
 ## MVCパターンとSpringアプリケーションの流れ {#p038-f05}
 
-- Modelは業務処理、Viewは表示、Controllerは入力と画面遷移を担う
-- 2.5節の `LoginController3` を例に、リクエストと表示の流れを追う
+- アプリケーションを3つの役割に分割する実装方法
+    - [モデル（Model）]{.role}： データベース処理などのビジネスロジック
+    - [ビュー（View）]{.role}： 表示処理(HTML)
+    - [コントローラー（Controller）]{.role}： 入力の受信と制御
 
-### 入力画面を開く
+::: mvc
+[①ブラウザから\
+“/index”を呼ぶ]{.request} ![ブラウザ](slide-assets/p038-f05-browser.svg)
 
-::: flow
-- [① ブラウザー]{.client} `GET /login3`
-- [② Controller]{.server} `showLoginView`
-- [③ View]{.view} `login_input3.html`
-:::
+[②コントローラー\
+showLoginViewメソッド]{.controller}
 
-### 入力した値を送信し、結果を表示する
+[GET]{.http} [③初期画面（View）\
+login_input.html]{.view}
 
-::: flow
-- [④ ブラウザー]{.client} `POST /login3`
-- [⑤ Controller]{.server} `doLogin` で `UserForm` を受け取る
-- [⑥・⑦ Model]{.model} `user` という名前でフォームを格納する
-- [⑧・⑨ View]{.view} `login_success.html` で値を表示する
+[④データ送信\
+（リクエスト）]{.send} [POST]{.http}
+
+[⑤コントローラー\
+doLoginメソッド]{.controller}
+
+[⑥データ渡し]{.pass} [モデル\
+UserForm]{.model} [⑦結果取得]{.receive}
+
+[⑧送信データ格納後\
+画面遷移]{.move}
+
+[⑨結果画面（View）\
+login_success.html]{.view}
 :::
 
 ## Controllerの基本 {#p039-f06}
 
-- Controllerはリクエストを受け取り、処理結果に応じてビューを選ぶ
-
-:::: columns
-::: column
-### URLとメソッドの対応
-
-- クラスに `@Controller` を付ける
-- `@GetMapping` でGETリクエストのURLとメソッドを結び付ける
-- 戻り値でビュー名を指定する
+::: snippet
+[@Controller]{.red}\
+`public class IndexController {`\
+[@[GetMapping("/index")]{.red}]{.indent}\
+[`public String index() {`]{.indent}\
+[[return "index";]{.red}]{.nested}
 :::
 
-::: column
-```java
-@Controller
-public class IndexController {
-    @GetMapping("/index")
-    public String index() {
-        return "index";
-    }
-}
-```
-:::
-::::
-
-### ビューの作成
-
-Thymeleafが `index.html` を使ってブラウザーに返す画面を生成する。
+- Controllerクラス\
+  ・サーブレットのように、ユーザーからのリクエストを\
+  受け取り、適切なレスポンスを生成するクラス
+- Controllerクラスの基本構文\
+  [・クラス名に@Controller アノテーションをつける]{.red}\
+  [・メソッド名に@GetMappingをつけて、URLとクラスのメソッドを関連付ける。]{.red}\
+  [・returnには、表示したいhtmlファイル名を記載]{.red}
+- ビューの作成\
+  ・Thymeleafというテンプレートエンジンを利用する
 
 ## データ送信とパラメータの取得 {#p047-f20}
 
-- 同じURLでも、HTTPメソッドに応じて処理を分けられる
-- 画面の表示にはGET、入力データを送る処理にはPOSTを使う
+::: snippet
+@[GetMapping]{.red}("[/login]{.red}")\
+[`public String showLoginView() {`]{.indent}\
+@[PostMapping]{.red}("[/login]{.red}")\
+[public String doLogin([int id, String password]{.red}`) {`]{.indent}
+:::
 
-```java
-@GetMapping("/login")
-public String showLoginView() {
-    return "login_input";
-}
-
-@PostMapping("/login")
-public String doLogin(int id, String password) {
-    // 受け取った値でログイン処理を行う
-    return "index";
-}
-```
-
-入力欄の `name` 属性と引数名を一致させると、Springが値を引数に渡す。
+- Spring環境でのWebページ表示\
+  ・直接HTMLファイルを開かず、[Controllerのメソッドを経由するが一般的]{.red}
+- メソッドの使い分け\
+  ・GETリクエスト: ページ表示用\
+  ・POSTリクエスト: ユーザー入力データの送信処理用\
+  ・[@GetMapping と @PostMapping で同一URLに対して別々の処理ができる]{.red}
+- パラメータの受け取り\
+  ・[メソッドの仮引数にname属性を一致させる]{.red}ことで、\
+  送信されたパラメータの自動取得が可能
 
 ## Formクラスでパラメータ取得 {#p053-f25}
 
-- 複数の入力値を一つのオブジェクトで受け取る
-- 入力欄の `name` 属性とFormクラスのフィールド名を一致させる
-
-:::: columns
-::: column
-### フォームの値を保持するクラス
-
-```java
-public class UserForm {
-    private int id;
-    private String password;
-
-    // GetterとSetterを定義
-}
-```
+::: {.snippet .form}
+public class [UserForm]{.red} `{`\
+[private int id;]{.indent}\
+[private String password;]{.indent}\
+[[//～～Getter&Setterメソッド～～]{.green}]{.indent}
 :::
 
-::: column
-### Controllerで受け取る処理
+- Formクラスの定義\
+  ・[複数のデータを扱う際]{.red .u}は、Formクラスを定義する\
+  ・Viewのname属性値と、フィールド名を一致させる\
+  ・Getter&Setterメソッドを生成する
 
-```java
-@PostMapping("/login2")
-public String doLogin(
-        UserForm userForm) {
-    int id = userForm.getId();
-    // 入力値を使う処理
-    return "index";
-}
-```
+::: snippet
+@PostMapping("/login")\
+[public String doLogin([UserForm userForm)]{.red} `{`]{.indent}\
+[System.out.println([userForm.getId()]{.red});]{.nested}\
+[System.out.println([userForm.getPassword()]{.red});]{.nested}
 :::
-::::
 
-Springが `UserForm` の各フィールドにリクエストパラメータを設定する。
+- リクエストパラメータを、Formオブジェクトで受け取れる\
+  [各フィールドに自動的にデータがセット]{.red .u}される
 
 ## ControllerからViewへのデータ処理 {#p057-f31}
 
-### ControllerでModelに格納する
+::: snippet
+public String doLogin(UserForm userForm, [Model model]{.red}`) {`\
+[[model.addAttribute(]{.red}["user"]{.blue}[, userForm);]{.red}]{.indent}\
+[`return "login_success";`]{.indent}
+:::
 
-- メソッドの引数で `Model` を受け取り、名前を付けて値を格納する
+- Modelオブジェクト\
+  ・Controllerメソッドの仮引数にオブジェクトを指定\
+  [→ オブジェクトを生成しなくても使える]{.indent}\
+  [・model.addAttribute(]{.red .bold}[“「キー名」”]{.blue .bold} [, 「格納したい変数」)]{.red .bold}\
+  [→　Viewへ送信するデータを一時的に格納]{.indent}
 
-```java
-@PostMapping("/login3")
-public String doLogin(UserForm userForm, Model model) {
-    model.addAttribute("user", userForm);
-    return "login_success";
-}
-```
+::: {.snippet .output}
+`社員番号　：<span` [`th:text = "${`]{.red}[user]{.blue}[`.id}"`]{.red}`></span><br>`\
+`パスワード：<span` [`th:text = "${`]{.red}[user]{.blue}[`.password}"`]{.red}`></span>`
+:::
 
-### Thymeleafで値を表示する
-
-- 式の `user` は格納時の名前、`id` は参照するプロパティを表す
-
-```html
-社員番号　：<span th:text="${user.id}"></span><br>
-パスワード：<span th:text="${user.password}"></span>
-```
+- Thymeleafの変数式\
+  ・Thymeleaf固有の属性を使い、HTMLの動的出力ができる\
+  [・]{.red .bold}[th:text=“${ 「]{.red .bold .u}[キー名]{.blue .bold .u}[.フィールド名」 }”]{.red .bold .u}\
+  [→　Controllerで追加したmodelのデータを取得して表示できる]{.indent}
 
 ## 章のまとめ {#p062-f33}
 
+1. Webアプリケーションの概要
+2. Controllerの基本
+3. リクエストパラメータの取得
+4. Formクラスでリクエストパラメータの取得
+5. ControllerからViewへのデータ処理
+
 ## 章の概要 {#p065-f01}
+
+1. Spring Data JPAの利用
+2. エンティティの定義
+3. リポジトリの定義
+4. 全件検索
+5. 条件検索
+6. 登録処理
+7. 更新処理
+8. 削除処理
+9. 【参考】Serviceクラスでビジネスロジックを分離
 
 ## Spring Data JPAの利用 {#p066-f02}
 
-- データベースのテーブルとJavaのクラスを対応付ける
-- 基本的な検索や登録では、SQLを直接書かずにデータを操作できる
-- Spring Data JPAとデータベースのドライバーをプロジェクトに追加する
+- データベースのテーブルをJavaのオブジェクトに変換
+- SQLを直接記述しなくても、データベースを操作可能
+- 「Spring Data JPA」のライブラリが必要
+- `接続設定は、[application.properties]ファイルに記載`
 
-### application.propertiesの設定例
-
-```properties
-# MySQLの接続先
-spring.datasource.url=jdbc:mysql://localhost/spring_sample
-spring.datasource.username=ユーザー名
-spring.datasource.password=パスワード
-```
-
-接続先のデータベース名と認証情報は、実習環境に合わせて指定する。
+::: {.snippet .settings}
+`# MySQLのデータベース接続設定`\
+spring.datasource.url=jdbc:mysql://「ホスト名」/「DB名」\
+spring.datasource.username=「DBユーザ名」\
+spring.datasource.password=「DBパスワード」
+:::
 
 ## エンティティの定義 {#p072-f09}
 
-- エンティティは、テーブルの1行をJavaのオブジェクトとして表す
+- テーブルの定義を、Javaで再現したクラス
 
-:::: columns
-::: column
-### productテーブル
-
-| 列 | 型 | 制約 |
-|---|---|---|
-| `id` | INT | 主キー、自動採番 |
-| `name` | VARCHAR(30) | NOT NULL |
-| `price` | INT | NOT NULL |
-
-`@Id` は主キー、`@GeneratedValue` は値の生成方法を指定する。
+::: data-grid
+| 物理名称 | データ型 | 桁数 | 制約 |
+|---|---|---|---|
+| id | INT | - | PRIMARY KEY `AUTO_INCREMENT` |
+| name | VARCHAR | 30 | NOT NULL |
+| price | INT | - | NOT NULL |
 :::
 
-::: {.column .wide .dense}
-### Productクラス
-
-```java
-@Data
-@Entity
-@Table(name = "product")
-public class Product {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
-    @Column(length = 30, nullable = false)
-    private String name;
-    @Column(nullable = false)
-    private Integer price;
-}
-```
+::: snippet
+[@Data]{.annotation}\
+[@Entity]{.annotation}\
+[@Table]{.annotation} (name = [“product”]{.string} )\
+[public]{.keyword} [class]{.keyword} `Product {`\
+[[@Id]{.annotation}]{.indent}\
+[[@GeneratedValue]{.annotation} (strategy = GenerationType.[IDENTITY]{.field} )]{.indent}\
+[[private]{.keyword} [Integer]{.keyword .focus} [id]{.field};]{.indent}\
+[[@Column]{.annotation} ( length = 30, nullable = [false]{.keyword} )]{.indent}\
+[[private]{.keyword} String [name]{.field};]{.indent}\
+[[@Column]{.annotation} ( nullable = [false]{.keyword} )]{.indent}\
+[[private]{.keyword} [Integer]{.keyword .focus} [price]{.field};]{.indent}
 :::
-::::
 
 ## リポジトリの定義 {#p077-f13}
 
-- リポジトリはデータベース操作を呼び出す窓口になる
-- `JpaRepository` を継承すると、Springが実装を用意する
+- データベースとのやり取りを抽象化できるインタフェース(リモコン)
+- JpaRepositoryを継承し、[裏で自動実装されるメソッドを呼び出す]{.red}ことで簡単にデータベースの操作ができる
 
-```java
-import org.springframework.data.jpa.repository.JpaRepository;
-import jp.co.trainocate.answer.entity.Product;
+:::: repo-type
+### [リポジトリ]{.bold}
 
-public interface ProductRepository
-        extends JpaRepository<Product, Integer> {
-}
-```
+::: snippet
+[import]{.keyword} org.springframework.data.jpa.repository.JpaRepository;\
+[import]{.keyword} jp.co.trainocate.answer.entity.Product;\
+[public]{.keyword} [interface]{.keyword} ProductRepository [extends]{.red}\
+[[`JpaRepository<`[Product]{.product}, [Integer]{.primary}`>{`]{.red}]{.indent}\
+`}`
+:::
+::::
 
-| 型引数 | 例 | 対応するもの |
-|---|---|---|
-| 第1引数 | `Product` | 操作するエンティティ |
-| 第2引数 | `Integer` | 主キーのフィールドの型 |
+::: entity-type
+### [エンティティ]{.bold}
 
-## 依存性の注入（DI） {#p079-f15}
+![エンティティのクラス名](slide-assets/p077-f13-image7.png)
 
-- DIコンテナに登録した部品を、必要とするクラスに渡す
-- リモコンを渡してもらうように、利用する側は部品の作り方を知らずに機能を呼び出せる
+![主キーの型](slide-assets/p077-f13-image6.png)
+:::
 
-### フィールドに注入する例
+`JpaRepository<>内の`\
+第1引数:作成済みの[エンティティ名]{.red}\
+第2引数:エンティティの[主キー列に対応するフィールドの型]{.red}
 
-```java
-@Controller
-public class ProductController {
-    @Autowired
-    private ProductRepository prodRepo;
-}
-```
+## 依存性の注入 {#p079-f15}
 
-Controllerでリポジトリを `new` する必要はない。利用する側と実装を分けると、部品を差し替えやすくなる。
+- DIコンテナの中に登録されている部品(クラス・インタフェースのインスタンス)を、繋げること\
+  [→ 外部の倉庫にあったリモコンを、クラスに持たせる感覚]{.red}
+- Newでインスタンスの生成が不要となり、より簡単にメソッドを利用可能
+- [部品との直接的な繋がりがなくなるため、仕様変更に強くなる]{.red}(リモコンを経由するため)
+- フィールド宣言後、@Autowiredアノテーションを付ける
 
-## 【参考】DAOを使った全件検索 {#p082-f17}
+::: {.snippet .wiring}
+@Controller\
+`public class ProductController {`\
+[[@Autowired]{.red}]{.indent}\
+[[ProductRepository prodRepo;]{.red}]{.indent}
+:::
 
-- JDBCを使う場合は、DAOに接続、SQLの実行、検索結果の読み取りを実装する
-- `ProductDAO` の `findByProductList` で商品を全件取得する例を考える
+## 【参考】既存の全件検索方法 {#p082-f17}
 
-### サーブレットから呼び出す手順
+- DAOクラスを作成し、DB処理ごとのメソッドを作成
+    - 全件検索をするだけでも、冗長なコードが強制
 
-1. DAOのインスタンスを生成する
-2. 検索メソッドを呼び出し、結果をリストで受け取る
-3. 取得したリストをリクエストスコープに格納する
+::: {.snippet .dao}
+`public class ProductDAO {`\
+[`public List<ProductBean>` [findByProductList()]{.red}`{`]{.indent}\
+[[～～～とても長いソースコード～～～～]{.cyan}]{.indent}\
+`}`
+:::
 
-```java
-ProductDAO dao = new ProductDAO();
-List<ProductBean> list = dao.findByProductList();
-request.setAttribute("list", list);
-```
+- サーブレットからは、以下の手順が必要
+
+::: snippet
+①　ProductDAO dao = new ProductDAO();\
+`②　List<ProductBean> list =` [dao.findByProductList();]{.red .u}\
+③　request.setAttribute("list", list);
+:::
+
+::: callout
+①　DAOクラスのオブジェクトを生成\
+②　DAOクラスの[データベース操作用のメソッド]{.bold}を実行し、データを取得\
+③　取得したデータを、スコープに格納
+:::
 
 ## findAllメソッドで全件検索 {#p085-f18}
 
-- `findAll()` は `JpaRepository` から継承するため、定義を追加する必要がない
-- テーブルの各行に対応するエンティティをリストで受け取る
+- リポジトリが継承したJpaRepositoryに定義済みなので、作成不要。
+- [1行のデータをエンティティに代入し、リストにまとめた「データリスト」を戻す]{.red .bold .u}
 
-```java
-List<Product> list = prodRepo.findAll();
-```
+:::: source-data
+::: records
+| id | name | price |
+|---|---|---|
+| [1]{.key} | [スマートテレビ]{.name} | [30000]{.price} |
+| 2 | ゲーミングモニター | 20000 |
+| 3 | ノートパソコン | 50000 |
+:::
 
-### 商品を3件取得した場合の例
+::: db
+データベース
 
-| id | name | price | リスト内のProduct |
-|---|---|---|---|
-| 1 | スマートテレビ | 30000 | `list.get(0)` |
-| 2 | ゲーミングモニター | 20000 | `list.get(1)` |
-| 3 | ノートパソコン | 50000 | `list.get(2)` |
+Product\
+テーブル
+:::
+::::
 
-先頭の商品名は `list.get(0).getName()` で参照できる。
+:::: entities
+::: entity
+[エンティティのオブジェクト]{.bold}
 
-## 主キーによる条件検索（findById） {#p090-f23}
+id = [1]{.key}\
+name = [スマートテレビ]{.name}\
+price = [30000]{.price}
 
-- `findById(id)` は、主キーに一致する1件を `Optional<Product>` で返す
-- この例では `orElse(null)` を使い、該当する商品がなければ `null` を受け取る
+0
 
-```java
-@GetMapping("/findById")
-public String showProductById(int id, Model model) {
-    Product product = prodRepo.findById(id).orElse(null);
-    model.addAttribute("product", product);
-    return "product/detail";
-}
-```
+[代入]{.transfer} [代入]{.transfer} [代入]{.transfer}
+:::
 
-| 指定したid | 取得する商品名 | 価格 |
+::: entity
+[エンティティのオブジェクト]{.bold}
+
+id = 2\
+name = ゲーミングモニター\
+price = 20000
+
+1
+:::
+
+::: entity
+[エンティティのオブジェクト]{.bold}
+
+id = 3\
+name = ノートパソコン\
+price = 50000
+
+2
+:::
+
+[List]{.bold}
+::::
+
+[findAll()メソッドの戻り値]{.red .bold}
+
+## 主キーによる条件検索(findById) {#p090-f23}
+
+- リポジトリが継承したJpaRepositoryに定義済みなので、作成不要
+- `「SELECT * FROM product WHERE id = ?」 のSQL文の結果を取得`
+- [findById(「主キーの入力値」).orElse(null);]{.red .bold .u}
+    - findByIdの戻り値は、Optionalという特殊な型なので、.orElse(null)を必ず付ける。
+- [主キー検索結果を、エンティティの形で取得可能]{.red .bold .u}
+
+::: snippet
+[@GetMapping]{.annotation}(["/findById"]{.string})\
+[public]{.keyword} String showProductById([int]{.keyword} [id]{.variable .focus .argument}, Model [model]{.variable}`) {`\
+[Product [product]{.variable} = [prodRepo]{.field}.findById([id]{.variable .focus .chosen}).orElse (null);]{.indent}\
+[[model]{.variable}.addAttribute(["product"]{.string}, [product]{.variable});]{.indent}\
+[[return]{.keyword .u} ["product/detail"]{.string};]{.indent}\
+`}`
+:::
+
+::: {.callout .parameter}
+[入力値が「1」なら?]{.bold}
+:::
+
+::: records
+| id | name | price |
 |---|---|---|
 | 1 | スマートテレビ | 30000 |
 | 2 | ゲーミングモニター | 20000 |
 | 3 | ノートパソコン | 50000 |
+:::
 
-## 主キー以外の列による条件検索 {#p095-f30}
+::: {.callout .match}
+[このデータを取得できる]{.bold}
+:::
 
-- リポジトリに `findBy` とフィールド名を組み合わせたメソッドを定義する
-- `findByPrice` は指定した価格に一致する商品を検索する
+## その他の列による条件検索 {#p095-f30}
 
-```java
-List<Product> findByPrice(Integer price);
-```
+- 主キー以外の列検索は、リポジトリに別途定義する
+- [`findBy[検索したい列名] (検索する値)`]{.red}のルール通り命名すれば、\
+  [裏で「SELECT * FROM テーブル名 WHERE [列名 = ?]{.red}」処理が自動生成]{.sql}
 
-```java
-@GetMapping("/findByPrice")
-public String showProductListByPrice(int price, Model model) {
-    List<Product> list = prodRepo.findByPrice(price);
-    model.addAttribute("products", list);
-    return "product/list";
+::: repository
+[public interface]{.keyword} ProductRepository [extends]{.keyword} `JpaRepository<Product, Integer>{`\
+[`List<Product> findByPrice(Integer` [price]{.variable});]{.definition}\
 }
-```
+:::
 
-:::: {.columns .result}
-::: column
-![商品価格に20000を入力](slide-assets/p095-f30-image6.png){width=435}
+- ただ実行するだけで、列検索の結果を簡単に取得できる
+
+::: handler
+`@GetMapping(`["/findByPrice"]{.string})\
+[public]{.keyword} String showProductListByPrice([int]{.keyword} [price]{.variable}, Model [model]{.variable}) {\
+[`List<Product>` [list]{.variable} = [[prodRepo]{.field}.findByPrice([price]{.variable});]{.invocation}]{.indent}\
+[[model]{.variable}.addAttribute(["products"]{.string}, [list]{.variable});]{.indent}\
+[[return]{.keyword} ["product/list"]{.string};]{.indent}\
+}
 :::
-::: column
-![価格20000のゲーミングモニターが見つかる](slide-assets/p095-f30-image7.png){width=410}
+
+::: price-search
+![商品価格検索](slide-assets/p095-f30-image6.png)
+
+![検索結果](slide-assets/p095-f30-image7.png)
 :::
-::::
 
 ## 複数の列による条件検索 {#p099-f34}
 
-- `And` でフィールド名を結ぶと、両方の条件に一致する商品を検索できる
-- `Or` や `Not` を使った条件もメソッド名で表現できる
+- AND、OR、NOTなどの演算子を使ったSQL処理もメソッドで定義できる
+- [`findBy[列名1]And[列名2](検索する値)`]{.red .bold}のルール通り命名すれば、\
+  [`裏で「SELECT * FROM テーブル名 WHERE`]{.u} [列名 = ?　And 列名 = ?]{.red .bold .u}[」]{.u}\
+  [処理をするメソッドが自動生成]{.u}
 
-```java
-List<Product> findByNameAndPrice(String name, Integer price);
-```
-
-```java
-@GetMapping("/findByNameAndPrice")
-public String showProductListByNameAndPrice(
-        String name, int price, Model model) {
-    List<Product> list = prodRepo.findByNameAndPrice(name, price);
-    model.addAttribute("products", list);
-    return "product/list";
-}
-```
-
-:::: {.columns .result}
-::: {.column .wide}
-![商品名にノートパソコン、価格に50000を入力](slide-assets/p099-f34-image7.png){width=625}
+::: {.snippet .repository}
+[public]{.keyword} [interface]{.keyword} ProductRepository [extends]{.keyword} `JpaRepository<Product, Integer>{`\
+[[`List<Product> findByNameAndPrice(String name, Integer` [price]{.variable});]{.focus}]{.indent}\
+`}`
 :::
-::: column
-![両方の条件に一致した商品](slide-assets/p099-f34-image6.png){width=365}
+
+- ただ実行するだけで、And検索の結果を簡単に取得できる
+
+::: {.snippet .handler}
+[@GetMapping]{.annotation}(["/findByNameAndPrice"]{.string})\
+[public]{.keyword} String showProductListByNameAndPrice(\
+[String [name]{.variable}, [int]{.keyword} [price]{.variable}, Model [model]{.variable}`) {`]{.indent}\
+[`List<Product>` [list]{.variable} = [[prodRepo]{.field}.findByNameAndPrice([name]{.variable}, [price]{.variable});]{.focus}]{.indent}\
+[[model]{.variable}.addAttribute(["products"]{.string}, [list]{.variable});]{.indent}\
+[[return]{.keyword .u} ["product/list"]{.string};]{.indent}
 :::
-::::
+
+::: price-search
+![商品名と価格を指定する検索画面](slide-assets/p099-f34-image7.png)
+
+![検索結果](slide-assets/p099-f34-image6.png)
+:::
 
 ## その他の条件検索 {#p103-f38}
 
-::: {.dense .methods}
-| キーワード | 記述形式（A・Bは項目名） | SQLでの機能 | リポジトリに定義するメソッドの例 |
+| キーワード | 記述形式 | SQLでの機能 | メソッド定義の例 |
 |---|---|---|---|
-| `Or` | `findByAOrB` | `OR` | `List<Product> findByIdOrPrice(int id, int price);` |
-| `Like` / `Containing` | `findByALike` / `findByAContaining` | `LIKE`（部分一致など） | `List<Product> findByNameContaining(String name);` |
-| `IsNull` | `findByAIsNull` | `IS NULL` | `List<Product> findByPriceIsNull();` |
-| `IsNotNull` | `findByAIsNotNull` | `IS NOT NULL` | `List<Product> findByPriceIsNotNull();` |
-| `OrderBy` | `findByAOrderByBDesc` | `ORDER BY` 降順 | `List<Product> findByNameOrderByPriceDesc(String name);` |
-| `GreaterThan` | `findByAGreaterThan` | `>` | `List<Product> findByPriceGreaterThan(int price);` |
-| `LessThan` | `findByALessThan` | `<` | `List<Product> findByPriceLessThan(int price);` |
-| `Between` | `findByABetween` | `BETWEEN` | `List<Product> findByPriceBetween(int start, int end);` |
-| `Count` | `countByALessThan` | `COUNT` | `int countByPriceLessThan(int price);` |
-:::
+| Or | `findBy[フィールド名1]Or` `[フィールド名2]` | 論理演算子「OR」 | `List<Product>` `findByIdOrPrice(int id, int price);` |
+| Like | `findBy[フィールド名]Like　又は` `findBy[フィールド名]Containing` | 述語「LIKE」 | `List<Product>` `findByNameContaining(String name);` |
+| IsNull | `findBy[フィールド名]IsNull` | 演算子[「IS NULL」]{.line} | `List<Product>` `findByPriceIsNull();` |
+| IsNotNull | `findBy[フィールド名]IsNotNull` | 演算子[「IS NOT NULL」]{.line} | `List<Product>` `findByPriceIsNotNull();` |
+| OrderBy | `findBy[検索対象のフィールド名]` `OrderBy[整列の基準となるフィールド名]` `ASC or DESC` | ORDER BY 句 | `List<Product>` `findByNameOrderByPriceDesc` `(String name);` |
+| GreaterThan | `findBy[フィールド名]GreaterThan` | 演算子「>」 | `List<Product>` `findByPriceGreaterThan(int price);` |
+| LessThan | `findBy[フィールド名]LessThan` | 演算子「<」 | `List<Product>` `findByPriceLessThan(int price);` |
+| Between | `findBy[フィールド名]Between` | 演算子[「BETWEEN」]{.line} | `List<Product>` `findByPriceBetween(int start, int end);` |
+| **Count** | `CountBy[フィールド名] [条件]` | 集合関数COUNT | `int countByPriceLessThan(int price);` |
 
 ## 登録処理 {#p105-f39}
 
-- 新しいエンティティに入力値を格納し、`save` を呼び出す
-- 自動採番の主キーは設定せず、保存後に戻り値から取得する
+- saveメソッドを実行すると、Insertできる
+    - 新規データ1行分は、エンティティのインスタンスを生成して再現する
 
-```java
-@PostMapping("/insert")
-public String insertProduct(ProductForm productForm, Model model) {
-    Product product = new Product();
-    product.setName(productForm.getName());
-    product.setPrice(productForm.getPrice());
-    product = prodRepo.save(product);
-    model.addAttribute("product", product);
-    return "product/result";
-}
-```
+::: insert
+![商品データをエンティティに代入](slide-assets/p105-f39-image6.png)
+:::
 
-::: flow
-- [登録前のProduct]{.client} 洗濯乾燥機　60,000円
-- [データベース]{.data} 商品番号9を自動採番
-- [saveの戻り値]{.server} `product.getId()` は9
+::: steps
+- saveメソッドを実行する前に、[エンティティへ入力データの格納が必須]{.red}
+- [登録処理後の新規データを、saveメソッドの戻り値として取得可能]{.red}
+:::
+
+::: snippet
+[@PostMapping]{.annotation}(["/insert"]{.string})\
+[public]{.keyword} String insertProduct(ProductForm [productForm]{.variable}, Model [model]{.variable}`) {`\
+[[Product [product]{.variable} = [new]{.keyword} Product();]{.indent}\
+[[product]{.variable}.setName([productForm]{.variable}.getName());]{.indent}\
+[[product]{.variable}.setPrice([productForm]{.variable}.getPrice());]{.indent}\
+[[product]{.variable} = [prodRepo]{.field}.save([product]{.variable});]{.indent}]{.focus}\
+[[model]{.variable}.addAttribute(["product"]{.string}, [product]{.variable});]{.indent}\
+[[return]{.keyword} ["product/result"]{.string};]{.indent}\
+`}`
 :::
 
 ## 更新処理 {#p114-f51}
 
-- 登録と同じ `save` を使う。更新時は、対象となる商品のIDを引き継ぐ
-- 画面から受け取ったID、商品名、価格をエンティティに設定する
+- 登録と同じく[saveメソッド]{.red}を利用すると、更新処理が実行できる
+    - [エンティティの主キーの値の有無によって処理が自動的に区別される]{.red}
+    - 入力値の主キーの有無で分岐を作り、同じメソッド内で両方の処理ができる
 
-```java
-@PostMapping("/update")
-public String updateProduct(ProductForm productForm, Model model) {
-    Product product = new Product();
-    product.setId(productForm.getId());
-    product.setName(productForm.getName());
-    product.setPrice(productForm.getPrice());
-    product = prodRepo.save(product);
-    model.addAttribute("product", product);
-    return "product/result";
-}
-```
+::: snippet
+[@PostMapping]{.annotation}(["/update"]{.string})\
+[public]{.keyword} String updateProduct(ProductForm [productForm]{.variable}, \
+[Model [model]{.variable}]{.indent}`) {`\
+[Product [product]{.variable} = [new]{.keyword} Product();]{.indent}\
+[[[product]{.variable}.setId([productForm]{.variable}.getId());]{.focus}]{.indent}\
+[[product]{.variable}.setName([productForm]{.variable}.getName());]{.indent}\
+[[product]{.variable}.setPrice([productForm]{.variable}.getPrice());]{.indent}\
+[[product]{.variable} = [prodRepo]{.field}.save([product]{.variable});]{.indent}\
+[[model]{.variable}.addAttribute(["product"]{.string}, [product]{.variable});]{.indent}\
+[[return]{.keyword} ["product/result"]{.string};]{.indent}\
+`}`
+:::
 
-登録と更新を一つのメソッドで扱う場合は、IDの有無で処理を分ける。
+::: callout
+[Productエンティティに]{.bold}[id]{.red .bold}[をセットしてないとInsert]{.bold}\
+[セットしているとUpdate]{.red .bold}
+:::
 
 ## 削除処理 {#p122-f59}
 
-- `deleteById` に主キーを渡し、対象のデータを削除する
-- 継承したメソッドをそのまま使える。戻り値はない
+- [deleteById(主キー) メソッド]{.red}を実行すると、削除できる
+- JpaRepositoryの親インタフェースに既に定義済み
+- 戻り値はないので、実行するだけ
+- 「[redirect:/ ControllerのメソッドのURL]{.red}」でHTMLではなく、メソッドからメソッドへ遷移も可能
 
-```java
-@GetMapping("/delete/{id}")
-public String deleteProduct(@PathVariable int id) {
-    prodRepo.deleteById(id);
-    return "redirect:/product/findAll";
-}
-```
-
-### 削除後の画面遷移
-
-戻り値に `redirect:` とURLを指定すると、ブラウザーがそのURLを改めて要求する。ここでは削除後の商品一覧を表示する。
-
-## 【参考】Serviceクラスでビジネスロジックを分離 {#p125-f64}
-
-- Controllerは入力の受け取りと画面遷移を担当する
-- 複数の画面で使う業務処理をServiceにまとめると、変更箇所を絞れる
-
-### Controllerが業務処理も行う構成
-
-::: flow
-- [View]{.view} フォームに入力
-- [Controller]{.server} 入力受付と業務処理
-- [Repository]{.client} データを操作
-- [データベース]{.data} データを保存
+::: snippet
+[@GetMapping]{.annotation}([`"/delete/{id}"`]{.string})\
+[public]{.keyword} String deleteProduct([@PathVariable]{.annotation} [int]{.keyword} [id]{.variable}`) {`\
+[[[prodRepo]{.field}.deleteById([id]{.variable});]{.focus}]{.indent}\
+[[return]{.keyword .u} ["redirect:/product/findAll"]{.string};]{.indent}\
+`}`
 :::
 
-### Serviceに業務処理を分ける構成
+## 【参考】 Serviceクラスでビジネスロジックを分離 {#p125-f64}
 
-::: flow
-- [View]{.view} フォームに入力
-- [Controller]{.server} 入力を受け取る
-- [Service]{.model} 業務処理を行う
-- [Repository]{.client} データを操作
-- [データベース]{.data} データを保存
+- 本来、[Controllerは値の受け渡しと画面遷移のみ担当]{.red}する
+- DB処理等の[ビジネスロジックはService側に定義]{.red}した方が望ましい
+- Serviceインタフェースと、サービス実装クラスの2つの部品が必要
+- メソッドの具体的な処理が裏で生成されないので、自作が必要
+
+::: architecture
+### 今までの構造
+
+[Web フォーム\
+UI]{.web}
+
+Controller
+
+[Entity]{.entity} [Repository]{.repo}
+
+[DB]{.database}
 :::
 
-この教材では、Serviceのインタフェースと実装クラスを用意する。エンティティを扱う具体的な処理は実装クラスに記述する。
+::: {.architecture .service}
+### 保守性が高くなる[実践的な構造]{.line}
+
+[Web フォーム\
+UI]{.web}
+
+Controller
+
+[Service]{.business}
+
+[Entity]{.entity} [Repository]{.repo}
+
+[DB]{.database}
+:::
 
 ## 章のまとめ {#p132-f69}
 
+1. Spring Data JPAの利用
+2. エンティティの定義
+3. リポジトリの定義
+4. 全件検索
+5. 条件検索
+6. 登録処理
+7. 更新処理
+8. 削除処理
+9. 【参考】Serviceクラスでビジネスロジックを分離
+
 ## 章の概要 {#p135-f01}
 
-## 基礎的なログイン機能の実装 {#p136-f02}
+1. 基本的なログイン機能の実装
+2. セッションによるユーザ情報の保持
+3. ログイン時の入力チェック
 
-- 社員番号とパスワードの両方が一致するユーザーを検索する
+## 基本的なログイン機能の実装 {#p136-f02}
 
-::: dense
-| 項目 | 列名 | データ型 | 制約 |
-|---|---|---|---|
-| 社員番号 | `emp_id` | INT | PRIMARY KEY |
-| パスワード | `password` | VARCHAR(15) | NOT NULL |
-| 社員名 | `emp_name` | VARCHAR(30) | NOT NULL |
+- ログイン機能は、DB内のユーザテーブルを検索する必要がある
+
+::: data-grid
+| No | 論理名称 | 物理名称 | データ型 | 制約 | 備考 |
+|---|---|---|---|---|---|
+| 1 | 社員番号 | `emp_id` | INT | PRIMARY　KEY | - |
+| 2 | パスワード | password | VARCHAR(15) | NOT　NULL | - |
+| 3 | 社員名 | `emp_name` | VARCHAR(30) | NOT　NULL | - |
 :::
 
-```java
-@PostMapping("/login")
-public String login(UserForm userForm) {
-    User user = userRepo.findByEmpIdAndPassword(
-        userForm.getEmpId(), userForm.getPassword());
-    if (user == null) {
-        return "redirect:/";
-    }
-    return "main_page";
-}
-```
+::: {.snippet .login-view}
+[@GetMapping]{.annotation}(["/"]{.string .login-path})\
+[public]{.keyword} `String showLoginView() {`\
+[[return]{.keyword .u} [`"login_input"`]{.string};]{.indent}\
+`}`
+:::
 
-一致するユーザーがいなければ、ログイン画面に戻る。
+::: callout
+[empIdとpasswordの]{.bold}[AND検索]{.red .bold}[を行う。]{.bold}\
+[1文字でも誤りがあると、nullを取得するので、認証として利用することができる]{.bold}
+:::
+
+::: {.snippet .login}
+[@PostMapping]{.annotation}(["/login"]{.string})\
+[public]{.keyword} String login(UserForm [userForm]{.variable}`) {`\
+[User [user]{.variable} = [[userRepo]{.field}.findByEmpIdAndPassword([userForm]{.variable}.getEmpId(),\
+[userForm]{.variable}.getPassword());]{.focus .lookup}]{.indent}\
+[System.[out]{.field}.println([user]{.variable});]{.indent}\
+[[if]{.keyword} ([user]{.variable} == [null]{.keyword}`) {`]{.indent}\
+[[[return]{.keyword .u} ["redirect:/"]{.string};]{.focus .redirect} [//検索結果がnullなら、再度ログイン画面へ]{.comment}]{.nested}\
+[`}`]{.indent}\
+[[return]{.keyword .u} [`“main_page”`]{.string}; [//検索結果がnull以外なら、メイン画面へ]{.comment}]{.indent}\
+`}`
+:::
 
 ## セッションによるユーザ情報の保持 {#p142-f07}
 
-- Modelの値は主にそのリクエストで使う
-- 画面が変わっても同じ利用者の情報を使うには、セッションに格納する
+- ログインユーザの情報をModelに格納すると、システム全域で利用できない
+- [Sessionに格納すると、全ての画面から参照できる]{.red .bold}
 
-```java
-// ログイン成功後、HttpSessionにユーザーを格納
-session.setAttribute("userData", user);
-```
-
-```html
-<p th:text="${session.userData.empName}"></p>
-```
-
-:::: columns
-::: column
-![商品一覧の右上にログイン中の社員名を表示](slide-assets/p142-f07-image6.png){width=590}
+::: snippet
+[@PostMapping]{.annotation}(["/login3"]{.string})\
+[public]{.keyword} String loginSession(UserForm [userForm]{.variable}, [HttpSession [session]{.variable}]{.focus})\
+[～～～～省略～～～～]{.green}\
+User [userData]{.variable} = [userRepo]{.field}.findById([userForm]{.variable}.getEmpId()).get();\
+[[session]{.variable}.setAttribute(["userData"]{.string}, [userData]{.variable});]{.focus}
 :::
-::: column
-`@SessionAttributes("userData")` を使い、Modelの特定の属性をセッションに保持する方法もある。
+
+::: {.snippet .session}
+[`<p`]{.tag} [th:text]{.red}[=]{.tag}[`"${session.userData.empName}"`]{.blue}[`></p>`]{.tag}
 :::
-::::
+
+::: main-page
+![ログインユーザ名を右上に表示](slide-assets/p142-f07-image6.png)
+:::
+
+::: callout
+[全画面の右上に、このコードを挿入すると、画面を切り替えても]{.red}\
+[ログインユーザ名をずっと表示できる]{.red}
+:::
+
+[`※@SessionAttributes(“[modelのスコープ名]”)`]{.red .bold .u}[で]{.bold .u}\
+[modelに格納したデータをSessionデータに昇格させる、より簡潔な書き方もある]{.bold .u}
 
 ## ログイン時の入力チェック {#p148-f12}
 
-- FormクラスのフィールドにValidationのアノテーションを付ける
-
-```java
-@Data
-public class UserForm {
-    @NotNull(message = "社員番号を入力してください")
-    private Integer empId;
-    @NotBlank(message = "パスワードを入力してください")
-    @Size(max = 15, message = "15文字以内で入力してください")
-    private String password;
-    private String empName;
-}
-```
-
-:::: columns
-::: column
-社員番号を空欄にして、パスワードに16文字以上を入力した場合の表示例
+::: login-errors
+![ログイン画面の入力エラー](slide-assets/p148-f12-image6.png)
 :::
-::: column
-![社員番号とパスワードの入力エラー](slide-assets/p148-f12-image6.png){width=480}
+
+- ValidationアノテーションをFormのフィールドに付与することで、\
+  入力チェックを簡略化できる
+
+::: snippet
+[public]{.keyword} [class]{.keyword} `UserForm {`\
+[[[@NotNull]{.annotation}(message = ["社員番号を入力してください"]{.string})]{.focus}]{.indent}\
+[[private]{.keyword} Integer [empId]{.field};]{.indent}\
+[[[@NotBlank]{.annotation}(message = ["パスワードを入力してください"]{.string})]{.indent}\
+[[@Size]{.annotation}(max = 15, message = ["15文字以内で入力してください"]{.string})]{.indent}]{.focus .validation}\
+[[private]{.keyword} String [password]{.field};]{.indent}\
+[[@Size]{.annotation}(max = 30)]{.indent}\
+[[private]{.keyword} String [empName]{.field};]{.indent}\
+`}`
 :::
-::::
 
 ## 【参考】その他のValidationアノテーション {#p157-f18}
 
-::: dense
-| アノテーション | 条件 | 対象の例 | 使用例 |
+| アノテーション | 使用するタイミング | 使用できる型 | 使用例 |
 |---|---|---|---|
-| `@NotNull` | null以外 | 参照型 | `@NotNull Integer price;` |
-| `@NotEmpty` | nullでも空でもない | 文字列、リスト、配列 | `@NotEmpty List<String> items;` |
-| `@NotBlank` | 空白以外の文字を含む | 文字列 | `@NotBlank String description;` |
-| `@Size` | 長さ・要素数が範囲内 | 文字列、リスト、配列 | `@Size(min=2, max=30) String name;` |
-| `@Min` | 最小値以上 | 整数 | `@Min(1000) int price;` |
-| `@Max` | 最大値以下 | 整数 | `@Max(10000) int price;` |
-| `@Email` | メールアドレスの形式 | 文字列 | `@Email String email;` |
-| `@Pattern` | 正規表現に一致 | 文字列 | `@Pattern(regexp="[0-9]+") String zip;` |
-| `@Positive` | 正の数 | 数値 | `@Positive int quantity;` |
-| `@PositiveOrZero` | 0以上 | 数値 | `@PositiveOrZero int stock;` |
-:::
+| @NotNull | フィールドが null でないことを保証する時に使用。 | String以外の型 | @NotNull int price; |
+| @NotEmpty | 文字列、コレクション、マップ、配列が空でないことを保証。 | 文字列、コレクション、マップ、配列 | `@NotEmpty List<String> items;` |
+| @NotBlank | 文字列が null、空、空白でないことを保証。 | 文字列 | @NotBlank String description; |
+| @Size | 文字列、コレクション、マップ、配列のサイズ/長さの制限設定。 | 文字列、コレクション、マップ、配列 | @Size(min = 2, max = 30) String username; |
+| @Min | 数値が特定の最小値 以上であることを保証。 | 数値型 | @Min(1000, message=“1000以上の値を入力してください”) int age; |
+| @Max | 数値が特定の最大値 以下であることを保証。 | 数値型 | @Max(10000) int price; |
+| @Email | 文字列が電子メールアドレス の 形式であることを保証。 | 文字列 | @Email String email; |
+| @Pattern | 文字列が指定された正規表現と一致することを保証。 | 文字列 | `@Pattern(regexp = "[0-9]+") String zipcode;` |
+| @Positive | 数値が正（0より大きい）であることを保証。 | 数値型 | @Positive int quantity; |
+| @PositiveOrZero | 数値が0以上であることを保証。 | 数値型 | @PositiveOrZero int stock; |
 
 ## 【参考】メッセージのカスタマイズ {#p159-f19}
 
-- 入力した文字列を数値や日付に変換できないと、型の不一致が起きる
-- `messages.properties` に、利用者に伝わるメッセージを設定する
+- [型の不一致や、日付の入力エラー]{.red}は、[自動チェック]{.red}が入る
+    - しかし、メッセージのカスタマイズが必要
 
-```properties
-typeMismatch.java.lang.Integer=整数を入力してください
-typeMismatch.java.lang.Double=小数を入力してください
-typeMismatch.java.util.Date=正しい日付を入力してください
-```
-
-:::: columns
-::: column
-![社員番号に文字を入力したときの既定の表示](slide-assets/p159-f19-image6.png){width=540}
+::: type-error
+![数値型の不一致によるエラー](slide-assets/p159-f19-image6.png)
 :::
-::: column
-### 社員番号に文字を入力した場合
 
-設定後は、変換エラーの詳細に代わって「整数を入力してください」と表示される。
+- [messages.properties]{.red .bold}ファイルを記述し、\
+  メッセージをカスタマイズできる
+
+::: snippet
+typeMismatch.java.lang.Integer=[整数を入力してください]{.string}\
+typeMismatch.java.lang.Double=[小数点を入力してください]{.string}\
+typeMismatch.java.util.Date=[正しい日付を入力してください]{.string}
 :::
-::::
 
 ## 章のまとめ {#p162-f25}
 
+1. 基本的なログイン機能の実装
+2. セッションによるユーザ情報の保持
+3. ログイン時の入力チェック
+
 ## 章の概要 {#p166-f01}
+
+1. Thymeleafの基本構文
+2. CSSとJavaScriptの適用
+3. レイアウト機能
 
 ## Thymeleafの基本構文 {#p167-f02}
 
-- HTMLタグに `th:text` や `th:value` などの属性を追加する
-- テンプレートにThymeleafの名前空間を宣言する
+- HTMLタグに「th:text」や「th:value」といった独自の属性を追加し、テンプレートに組み込むことができる。
+- 以下のコードで、thymeleaf独自の属性・式を利用可能
 
-```html
-<html xmlns:th="http://www.thymeleaf.org">
-```
-
-### 商品番号を表のセルに表示する
-
-```html
-<td th:text="${product.id}"></td>
-```
-
-- `th:text` は式の値を文字列として出力する
-- 値に `<script>` のようなタグが含まれていても、その文字をエスケープするため、ブラウザーはタグとして実行しない
-
-## イメージとリンクの動的な生成（th:attr） {#p170-f03}
-
-- `th:each` で商品を順に取り出し、商品ごとのリンク先と画像を指定する
-- `th:attr` で複数の属性を指定するときは、カンマで区切る
-
-```html
-<tr th:each="product : ${products}">
-    <td>
-        <a th:attr="href=@{/product/findById/} + ${product.id}"
-           th:text="${product.name}"></a>
-    </td>
-    <td>
-        <img th:attr="src=@{/images/product} + ${product.id} + '.png',
-                      alt=${product.name}, width=60, height=60">
-    </td>
-</tr>
-```
-
-商品番号1の例では、`/product/findById/1` と `/images/product1.png` になる。
-
-## 条件式による表示制御（th:if） {#p175-f09}
-
-- `th:if` は条件が真のとき、`th:unless` は偽のときに要素を表示する
-
-:::: columns
-::: {.column .wide}
-### 価格が30000円を超える場合
-
-```html
-<td th:if="${product.price > 30000}"
-    th:text="${product.price}"
-    style="color: red;"></td>
-```
-
-### 価格が30000円以下の場合
-
-```html
-<td th:unless="${product.price > 30000}"
-    th:text="${product.price}"></td>
-```
+::: snippet
+[`<html`]{.tag} [xmlns:th]{.red}[=]{.tag}["http://www.thymeleaf.org"]{.blue}[`>`]{.tag}
 :::
-::: column
-![50000円の商品の価格だけを赤で表示](slide-assets/p175-f09-image6.png){width=455}
+
+- th:text
+    - [`例）<td`]{.tag .bold} [th:text]{.red .bold}[=]{.tag .bold}[“${product.id}”]{.blue .bold}[`></td>`]{.tag .bold}
+    - 自動エスケープ機能が内蔵され、\
+      [`<script>悪質なコード</script>`]{.red}\
+      上記のようなデータを無効化できる
+
+## 動的にイメージとリンク生成(th:attr) {#p170-f03}
+
+- [属性を変更できる。 th:attr=“属性名=属性値”]{.red .bold}
+    - th:each文内で、[aタグのhref属性やimgタグのsrc属性]{.red}を動的に変えられる
+    - 複数の属性は、コンマ(,)区切りで記述可能
+- リンクとイメージの動的挿入
+
+::: snippet
+[`<tr`]{.tag} [th:each]{.red}[=]{.tag}[`"product: ${products}"`]{.blue}[`>`]{.tag}\
+[[`<td><a`]{.tag} [th:attr]{.red}[=]{.tag}["[href]{.highlight}`=@{/product/findById/} + ${product.id}"`]{.blue}\
+[th:text]{.red}[=]{.tag}[`"${product.name}"`]{.blue}[`></a></td>`]{.tag}]{.focus}\
+[`<td><img`]{.tag}\
+[[th:attr]{.red}[=]{.tag}["[src]{.highlight}`=@{/images/product} + ${product.id} + @{.png},`]{.blue}\
+[`alt=${product.name}, width=60, height=60"`]{.blue} [`/></td>`]{.tag}]{.focus}\
+[`</tr>`]{.tag}
 :::
-::::
+
+::: result-arrow
+![ブラウザが受け取るHTML](slide-assets/p170-f03-image6.png)
+:::
+
+## 条件式による表示制御(th:if) {#p175-f09}
+
+- [th:ifと、th:unless]{.red}で条件による表示制御ができる
+
+::: snippet
+[`<!-- 価格が30000より大きい場合、赤色で価格を表示 -->`]{.note}\
+[`<td`]{.tag} [[th:if]{.red}[=]{.tag}[`"${product.price > 30000}"`]{.blue}]{.highlight} [th:text]{.red}[=]{.tag}[`"${product.price}"`]{.blue}\
+[[style]{.red}[=]{.tag}["color: red;"]{.blue}]{.focus}[`></td>`]{.tag}
+
+[`<!-- 価格が30000以下の場合、通常のスタイルで価格を表示 -->`]{.note}\
+[`<td`]{.tag} [[th:unless]{.red}[=]{.tag}[`"${product.price > 30000}"`]{.blue}]{.highlight}\
+[th:text]{.red}[=]{.tag}[`"${product.price}"`]{.blue}[`></td>`]{.tag}
+:::
+
+::: prices
+![3万円を超える価格だけ赤く表示](slide-assets/p175-f09-image6.png)
+:::
+
+::: {.callout .normal}
+[unlessは条件式の逆の条件のHTMLを表示する]{.red .bold}
+:::
+
+::: {.callout .special}
+[th:ifの条件式により]{.red .bold}\
+[赤文字で表示される]{.red .bold}
+:::
 
 ## CSSとJavaScriptの適用 {#p178-f10}
 
-- 静的ファイルは `src/main/resources/static` に配置する
+![staticフォルダの構成](slide-assets/p178-f10-image6.png)
 
-:::: columns
-::: {.column .wide}
-### CSSの読み込み
-
-`head` 要素の中でスタイルシートを読み込む。
-
-```html
-<link rel="stylesheet"
-      th:href="@{/css/style.css}">
-```
-
-### JavaScriptの読み込み
-
-`</body>` の直前でスクリプトを読み込む。
-
-```html
-<script th:src="@{/js/script.js}"></script>
-```
+::: folder
+- src/main/resources/[static]{.red}フォルダに格納
 :::
-::: column
-![staticの下にcss、images、jsを配置](slide-assets/p178-f10-image6.png){width=345}
+
+- `CSSファイルは、<head>内に読み込みコードを挿入`
+
+::: snippet
+[`<head>`]{.tag}\
+[`<link`]{.tag} [rel]{.red}[=]{.tag}["stylesheet"]{.blue} [th:href]{.red}[=]{.tag}[`"@{/css/style.css}"`]{.blue} [`/>`]{.tag}
 :::
-::::
+
+- `JavaScriptファイルは、</body>の直前に読み込みコードを挿入`
+
+::: snippet
+[`<script`]{.tag} [th:src]{.red}[=]{.tag}[`"@{/js/script.js}"`]{.blue}[`></script>`]{.tag}\
+[`</body>`]{.tag}
+:::
 
 ## レイアウト機能 {#p181-f13}
 
-- 共通のテンプレートと各画面で、同じフラグメント名を使う
+- 共通のデザイン(レイアウト)ファイル
+    - `以下の属性をレイアウト用の<html>に追記`
 
-### 共通レイアウト（layout.html）
+::: snippet
+[xmlns:layout]{.red}[=]{.tag}["http://www.ultraq.net.nz/thymeleaf/layout"]{.blue}
+:::
 
-```html
-<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
-<body>
-    <main layout:fragment="main_content"></main>
-</body>
-</html>
-```
+::: steps
+- 共通デザイン定義後、[コンテンツが配置される場所を用意]{.red}
+:::
 
-### 各画面のテンプレート
+::: snippet
+[`<main`]{.tag} [layout:fragment]{.red}[=]{.tag}[`"main_content"`]{.blue}[`>`]{.tag}\
+[`<!-- 各ページ固有のコンテンツがここに入ります -->`]{.note}\
+[`</main>`]{.tag}
+:::
 
-```html
-<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{layout}">
-<body>
-    <main layout:fragment="main_content">画面固有の内容</main>
-</body>
-</html>
-```
+- コンテンツ用のHTMLファイル
+    - `以下の属性をコンテンツ用の<html>に追記`
+
+::: snippet
+[xmlns:layout]{.red}[=]{.tag}["http://www.ultraq.net.nz/thymeleaf/layout"]{.blue}\
+[layout:decorate]{.red}[=]{.tag}[`“~{`]{.blue} [layout.htmlのURL]{.red .u} [`}"`]{.blue}[`>`]{.tag}
+:::
+
+::: steps
+- コンテンツをlayout:fragmentのコードで囲むだけ
+:::
+
+::: snippet
+[`<main`]{.tag} [layout:fragment]{.red}[=]{.tag}[`“main_content”`]{.blue}[`>`]{.tag} [`~コンテンツ~`]{.lime} [`</main>`]{.tag}
+:::
 
 ## 章のまとめ {#p190-f19}
 
+1. Thymeleafの基本構文
+2. CSSとJavaScriptの適用
+3. レイアウト機能
+
 ## 章の概要 {#p194-f01}
+
+1. 外部参照を持つエンティティの定義
+2. 外部参照を用いた検索
+3. 外部参照付きのデータ登録
+4. 複雑なSQL文の操作方法
 
 ## 外部参照を持つエンティティの定義 {#p195-f02}
 
-- 商品とカテゴリの関連をエンティティに定義する
-- 一つのカテゴリには複数の商品があり、それぞれの商品は一つのカテゴリに属する
+- 外部参照関係をエンティティで再現することで、複数のテーブルのデータを結合して検索できる。
 
-:::: columns
-::: column
-### 参照先のCategory（1対多）
-
-```java
-@OneToMany(mappedBy = "category")
-private List<Product> productList;
-```
-
-`mappedBy` には、Productクラスでカテゴリを参照するフィールド名を指定する。
+::: relations
+- [リレーションの種類]{.bold}
+    - [1対多（One-to-Many）]{.bold}:\
+      1つのカテゴリに複数の商品が紐付く。
+    - [多対1（Many-to-One）]{.bold}:\
+      複数の商品が1つのカテゴリに属する。
 :::
-::: column
-### 参照元のProduct（多対1）
 
-```java
-@ManyToOne
-@JoinColumn(name = "category_id")
-private Category category;
-```
+:::: relation
+### [参照先(Category)]{.bold}
 
-`@JoinColumn` には、商品テーブルの外部キーの列名を指定する。
+::: snippet
+[@OneToMany]{.annotation}(mappedBy = ["category"]{.string})\
+[private]{.keyword} `List<Product>` [productList]{.field};
+:::
+
+::: callout
+[mappedBy:]{.bold}\
+[対応するProductエンティティのフィールド名]{.bold}
+:::
+::::
+
+:::: relation
+### [参照元(Product)]{.bold}
+
+::: snippet
+[@ManyToOne]{.annotation}\
+[@JoinColumn]{.annotation}(name = [`"category_id"`]{.string})\
+[private]{.keyword} Category [category]{.field};
+:::
+
+::: callout
+[@JoinColumn:]{.bold}\
+[外部キーの列名を指定]{.bold}
 :::
 ::::
 
 ## 外部参照を用いた検索 {#p203-f04}
 
-- 商品のリストを取得すると、各商品の `category` からカテゴリを参照できる
+- エンティティ間の外部参照の定義後は、結合後のリストを取得できる
 
-```java
-List<Product> list = prodRepo.findAll();
-```
+::: snippet
+`List<Product>` [list]{.variable} = [prodRepo]{.field}.findAll();
+:::
 
-| 商品番号 | 商品名 | 価格 | カテゴリ番号 | カテゴリ名 |
-|---|---|---|---|---|
-| 2 | ゲーミングモニター | 20000 | 1 | テレビ・モニター |
-| 3 | ノートパソコン | 50000 | 2 | コンピュータ |
-| 4 | 2ドア冷蔵庫 | 50000 | 3 | 冷蔵庫 |
-| 5 | コンパクト冷蔵庫 | 15000 | 3 | 冷蔵庫 |
+:::: joined
+::: data-grid
+| id [(商品番号)]{.line} | name [(商品名)]{.line} | price [(商品価格)]{.line} |
+|---|---|---|
+| 2 | ゲーミングモニター | 20000 |
+| 3 | ノートパソコン | 50000 |
+| 4 | 2ドア冷蔵庫 | 50000 |
+| 5 | コンパクト冷蔵庫 | 15000 |
+:::
 
-### 商品一覧にカテゴリ名を出力する
+::: category
+### categoryフィールド
 
-```html
-<td th:text="${product.category.name}"></td>
-```
+| id [(カテゴリ番号)]{.line} | name [(カテゴリ名)]{.line} |
+|---|---|
+| 1 | テレビ・モニター |
+| 2 | コンピュータ |
+| 3 | 冷蔵庫 |
+| 3 | 冷蔵庫 |
+:::
+::::
 
-## 【参考】検索結果のエラーハンドリング {#p208-f06}
+- 出力時は、以下のように出力する
 
-- Controllerで商品が見つからなかった場合は、Modelに `null` を格納する
+::: snippet
+`<`[td]{.link} th:text="[`${product.category.name}`]{.teal}`"></`[td]{.link}`>`
+:::
 
-```java
-@GetMapping("/findById")
-public String showProductById(int id, Model model) {
-    Product product = prodRepo.findById(id).orElse(null);
-    model.addAttribute("product", product);
-    return "product/detail";
-}
-```
+## 【参考】 検索結果のエラーハンドリング {#p208-f06}
 
-- Viewで検索結果の有無を確認し、商品がない場合は戻り先を案内する
+- th:if / th:unlessを活用する
+- Thymeleaf上で出力時に[null有無による分岐]{.bold}を作る必要がある
 
-```html
-<div th:if="${product == null}">
-    <p>商品情報がありません。</p>
-    <a th:href="@{/product/}">メニューに戻る</a>
-</div>
-<div th:unless="${product == null}" th:text="${product.name}"></div>
-```
+::: snippet
+[@GetMapping]{.annotation}(["/findById"]{.string})\
+[public]{.keyword} String showProductById([int]{.keyword} [id]{.variable}, Model [model]{.variable}`) {`\
+[Product [product]{.variable} = [prodRepo]{.field}.findById([id]{.variable}).[orElse(null);]{.red}]{.indent}\
+[[model]{.variable}.addAttribute(["product"]{.string}, [product]{.variable});]{.indent}\
+[[return]{.keyword .u} ["product/detail"]{.string};]{.indent}\
+`}`
+:::
+
+::: snippet
+[`<!-- 商品が見つからない場合 -->`]{.note}\
+`<`[div]{.blue} [th]{.blue}:if=[`"${product == null}"`]{.property}`>`\
+[`<`[p]{.blue}`>商品情報がありません。</`[p]{.blue}`>`]{.indent}\
+[`<`[a]{.blue} [href]{.blue}=["/product/"]{.property}`>メニューに戻る</`[a]{.blue}`>`]{.indent}\
+`</`[div]{.blue}`>`
+:::
 
 ## 外部参照付きのデータ登録 {#p213-f10}
 
-- データベースから取得したカテゴリの一覧を選択肢にする
-- 表示にはカテゴリ名を使い、フォームではカテゴリIDを送信する
+- 一般的に、外部参照状態のフィールド登録時は選択式にし、\
+  データベースからのリストと同期させる
 
-```html
-<select name="categoryId" required>
-    <option value="">選択してください</option>
-    <option th:each="category : ${categories}"
-            th:text="${category.name}" th:value="${category.id}"></option>
-</select>
-```
+::: snippet
+`カテゴリ：<`[select]{.blue} [name]{.blue}=["categoryId"]{.property} `required>`\
+`<`[option]{.blue} [value]{.blue}=[""]{.property}`>選択してください</`[option]{.blue}`>`\
+`<`[option]{.blue} [th]{.blue}:each= [`" category : ${categories} "`]{.property} [th]{.blue}:[text]{.blue}= [`" ${category.name}"`]{.property}\
+[th]{.blue}:[value]{.blue}=[`"${category.id}"`]{.property} `> </`[option]{.blue}`>`\
+`</`[select]{.blue}`>`
+:::
 
-```java
-@ManyToOne
-@JoinColumn(name = "category_id", insertable = false, updatable = false)
-private Category category;
-@Column(name = "category_id")
-private Integer categoryId;
-```
+- 登録・更新時は、Formで取得したデータをエンティティへコピーするため、外部参照状態のフィールドを明示的に追記する
 
-保存前に `product.setCategoryId(productForm.getCategoryId());` でIDを移す。
+::: snippet
+[@ManyToOne]{.annotation}\
+[@JoinColumn]{.annotation}(name = [`"category_id"`]{.string}, [insertable = false, updatable = false]{.red})\
+[private]{.keyword} Category [category]{.field}; [// カテゴリオブジェクト]{.comment}\
+[`@Column(name = "category_id")`]{.red}\
+[private Integer categoryId;]{.red} [// カテゴリID]{.comment}
+:::
+
+::: snippet
+[product.setCategoryId(productForm.getCategoryId());]{.red}
+:::
 
 ## 複雑なSQL文の操作方法 {#p222-f15}
 
-- 商品名、カテゴリ名、説明、ブランド、SKUのいずれかに「冷蔵」を含む商品を探す
-- メソッド名だけで条件を表すと、同じ検索語を何度も渡す必要がある
+- 複雑な検索仕様は、JPAのメソッド命名ルールだけでは\
+  メソッド名が非常に長くなるので、厳しい場合がある
 
-::: dense
-```java
-prodRepo.findByNameLikeOrCategoryNameLikeOrDescriptionLikeOrBrandLikeOrSkuLike(
-    "%冷蔵%", "%冷蔵%", "%冷蔵%", "%冷蔵%", "%冷蔵%");
-```
+![複数列で検索するリポジトリメソッドの宣言](slide-assets/p222-f15-image6.png)
+
+![検索メソッドの呼び出し](slide-assets/p222-f15-image8.png)
+
+- SQLと似ている[JPQL]{.red .bold}を使用すると、簡略なメソッド名で\
+  複雑な検索仕様も対応できる
+
+::: jpql
+![JPQLによるキーワード検索](slide-assets/p222-f15-image7.png)
 :::
-
-### JPQLで検索条件を記述する場合
-
-```java
-@Query("SELECT p FROM Product p WHERE p.name LIKE %:keyword% " +
-       "OR p.category.name LIKE %:keyword% " +
-       "OR p.description LIKE %:keyword% " +
-       "OR p.brand LIKE %:keyword% OR p.sku LIKE %:keyword%")
-List<Product> searchProductsByKeyword(String keyword);
-```
-
-呼び出し側は `prodRepo.searchProductsByKeyword("冷蔵")` と書ける。
 
 ## JPQLの基本構文 {#p225-f16}
 
-- `@Query` にエンティティ名とフィールド名を使った検索条件を書く
-- 名前付きパラメータとメソッドの引数の名前をそろえる
+- テーブル名や列名の代わりに[エンティティ名やフィール名]{.bold}を利用する
+- リポジトリに定義する抽象メソッドの上に\
+  [@Query]{.bold}アノテーションを付与することで記述できる
+- WHERE文で動的パラメータを記述する場合は、\
+  パラメータ名とメソッドの引数名を[必ず一致]{.red .bold}させる
 
-```java
-@Query("SELECT p FROM Product p WHERE p.id = :id")
-Product findProductById(int id);
-```
+::: snippet
+[@Query]{.annotation}(["SELECT p FROM Product p WHERE p.id = [:id]{.query-id}"]{.string})\
+Product findProductById([int]{.keyword} [id]{.variable .parameter-id});
+:::
 
-### 商品名の部分一致と価格の完全一致を組み合わせる例
+- エンティティ間の外部参照状態なら、\
+  JOIN文を明示的に記述しなくても、結合後のデータを取得できる
+- LIKE文の場合は、JPQL内にワイルドカードを記述する
 
-```java
-@Query("SELECT p FROM Product p " +
-       "WHERE p.name LIKE %:name% AND p.price = :price")
-List<Product> findByNameContainingAndPrice(String name, int price);
-```
-
-- `%` は任意の長さの文字列に一致する
-- 関連を定義しておけば、`p.category.name` のように参照先を指定できる
+::: snippet
+[@Query]{.annotation}(["SELECT p FROM Product p WHERE p.name LIKE %:name% AND p.price = :price"]{.string})\
+`List<Product> findByNameContainingAndPrice(String` [name]{.variable}, [int]{.keyword} [price]{.variable});
+:::
 
 ## 章のまとめ {#p236-f19}
 
+1. 外部参照を持つエンティティの定義
+2. 外部参照を用いた検索
+3. 外部参照付きのデータ登録
+4. 複雑なSQL文の操作方法
+
 ## 章の概要 {#p240-f01}
+
+1. Bootstrapとは
+2. Bootstrapの導入方法
+3. Bootstrapを使ったスタイルの適用
+4. テーブル
+5. グリッドシステムを使ったレスポンシブデザイン
+6. フォーム
 
 ## Bootstrapとは {#p241-f02}
 
-- フロントエンドの開発に使うCSSフレームワーク
+![Bootstrap](slide-assets/p241-f02-image6.png)
 
-:::: columns
-::: {.column .wide}
-### デザインの統一
+- フロントエンド開発のためのCSSフレームワーク
+- Bootstrapが用意しているデザインを利用すれば\
+  良いので、[一貫性があって、開発効率がいい]{.red}
+- 画面サイズに応じて、要素のサイズも変わるので、\
+  [どんな端末でも問題なく表示できる]{.red}
+- [クラス名が機能を表している]{.red}ので、直感的
 
-ボタンや表に共通のクラスを指定すると、画面ごとにスタイルを書かずに見た目をそろえられる。
+## Bootstapの導入方法 {#p245-f05}
 
-### 画面サイズに応じた表示
+- CDN又はローカルから専用のCSS・JSファイルを読み込む
+- CDNの方が簡単に導入できるが、インターネット環境必須
+- ローカルの方は、仕様のカスタマイズが可能
 
-グリッドを使って、画面の幅に合わせて要素の大きさや並びを調整できる。
+::: snippet
+`<`[head]{.blue}`>`\
+[`<!--CDNからBootstrap CSS導入-->`]{.note}\
+`<`[link]{.blue} [href]{.blue}=["https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"]{.property}\
+[rel]{.blue}=["stylesheet"]{.property}`>`
 
-### クラス名と役割
-
-例えば、`btn` でボタンの基本スタイルを適用し、`btn-primary` で色を指定する。
-:::
-::: column
-![Bootstrap](slide-assets/p241-f02-image6.png){width=350}
-:::
-::::
-
-## Bootstrapの導入方法 {#p245-f05}
-
-- CDNにはネット接続が必要になる。ローカル配置なら手元で管理できる
-- CSSは `head` 内、JavaScriptは `</body>` の直前で読み込む
-
-### CDNから読み込む場合
-
-::: dense
-```html
-<link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
-</script>
-```
+[`<!--ローカルからBootstrap CSS導入 -->`]{.note}\
+`<`[link]{.blue} [rel]{.blue}=["stylesheet"]{.property} [th]{.blue}:[href]{.blue}=[`"@{/css/bootstrap.min.css}"`]{.property} `/>`\
+`</`[head]{.blue}`>`
 :::
 
-### ローカルに配置する場合
+::: snippet
+[`<!– CDNからBootstrapのJSを導入-->`]{.note}\
+`<`[script]{.blue} [src]{.blue}=["https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"]{.property}`>`\
+`</`[script]{.blue}`>`
 
-```html
-<link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
-<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
-```
+[`<!– ローカルからBootstrapのJSを導入-->`]{.note}\
+`<`[script]{.blue} [th]{.blue}:[src]{.blue}=[`"@{/js/bootstrap.bundle.min.js}"`]{.property}`></`[script]{.blue}`>`\
+`</`[body]{.blue}`>`
+:::
 
 ## Bootstrapを使ったスタイルの適用 {#p250-f08}
 
-- 用意されたクラスを組み合わせて、文字や背景、ボタンの色を指定する
-- 公式サイトでクラス名と表示例を確認できる
+- 殆どのレイアウト・デザインは、Bootstrapに用意されている
+- [公式サイトや、まとめサイトなどを参照]{.red}しながら、適切に適用する
+- テキスト・背景・ボタンの色名は、以下の単語を使う
 
-:::: columns
-::: column
-### 同じ色を使う例
-
-| 対象 | クラス名 |
-|---|---|
-| 文字 | `text-primary` |
-| 背景 | `bg-primary` |
-| ボタン | `btn btn-primary` |
-:::
-::: {.column .wide}
-![ボタンのスタイルとクラス名の対応](slide-assets/p250-f08-image6.png){width=695}
-:::
-::::
-
-```html
-<button class="btn btn-primary">登録</button>
-```
+![Bootstrapのボタンと配色](slide-assets/p250-f08-image6.png)
 
 ## テーブル {#p262-f20}
 
-- `table` や `thead` にクラスを指定して、行の背景や罫線を変更する
-- 幅が足りないときは `table-responsive` で横にスクロールできるようにする
+- `<table> <thead> <tbody>にクラスを付与することで、簡単にテーブルのスタイルをカスタマイズ可能`
 
-```html
-<div class="table-responsive">
-    <table class="table table-striped table-bordered
-                  table-hover table-sm text-nowrap">
-        <thead class="text-center table-dark">...</thead>
-        <tbody>...</tbody>
-    </table>
-</div>
-```
+![横スクロールに対応した表](slide-assets/p262-f20-image6.png)
 
-![交互に背景色を変えた表と横スクロールバー](slide-assets/p262-f20-image6.png){width=510}
+::: snippet
+[`<div`]{.tag} [class]{.alert}[=]{.attr}["table-responsive"]{.blue}[`>`]{.tag}\
+[[`<table`]{.tag} [class]{.alert}[=]{.attr}["table table-striped table-bordered]{.blue}]{.indent}\
+[[table-hover table-sm text-nowrap"]{.blue}[`>`]{.tag}]{.nested}\
+[[`<thead`]{.tag} [class]{.alert}[=]{.attr}["text-center table-dark"]{.blue}[`>`]{.tag}]{.indent}\
+[[～データ～]{.attr}]{.nested}
+:::
 
 ## グリッドシステムを使ったレスポンシブデザイン {#p265-f22}
 
-- コンテナの中に行を作り、その中に列を配置する
-- 1行の幅を12等分し、各列に割り当てる幅を `col-` に続けて指定する
+- 画面サイズに応じて、レイアウトが自動調整
+- `コンテナ>行>列の構造で、`[列は12分割]{.red}
+- [col-〇で、どのように列を分割するか決める]{.red}
+- `</div>の横に、コメントを付けると分かりやすい`
 
-```html
-<div class="container">
-    <div class="row">
-        <div class="col-6">Column 1</div>
-        <div class="col-3">Column 2</div>
-        <div class="col-3">Column 3</div>
-    </div><!-- END row -->
-</div><!-- END container -->
-```
+![12列を6列、3列、3列に分割](slide-assets/p265-f22-image6.png)
 
-![幅を6、3、3に分けた3列の表示例](slide-assets/p265-f22-image6.png){width=1040}
-
-列の幅の割合は、左から2分の1、4分の1、4分の1になる。
+::: snippet
+[`<div`]{.tag} [class]{.alert}[=]{.attr}["container"]{.blue}[`>`]{.tag}\
+[[`<div`]{.tag} [class]{.alert}[=]{.attr}["row"]{.blue}[`>`]{.tag}]{.indent}\
+[[`<div`]{.tag} [class]{.alert}[=]{.attr}["col-6"]{.blue}[`>`]{.tag}[Column 1]{.attr}[`</div>`]{.tag}]{.nested}\
+[[`<div`]{.tag} [class]{.alert}[=]{.attr}["col-3"]{.blue}[`>`]{.tag}[Column 2]{.attr}[`</div>`]{.tag}]{.nested}\
+[[`<div`]{.tag} [class]{.alert}[=]{.attr}["col-3"]{.blue}[`>`]{.tag}[Column 3]{.attr}[`</div>`]{.tag}]{.nested}\
+[[`</div>`]{.tag} [`<!-- END row1-->`]{.note}]{.indent}\
+[`</div>`]{.tag}[`<!-- END container-->`]{.note}
+:::
 
 ## フォーム {#p272-f27}
 
-- 検索フォームでは、グリッドを使って入力欄とボタンを横に並べられる
-- 登録フォームでは、各入力欄に対応するラベルを付ける
+- 検索フォームと、登録フォームの実装方法が異なる
+- 検索フォームの場合、グリッドシステムを利用して[フォームとボタンを横並び]{.red}にできる
+- [label要素]{.red}は、入力フォームの説明を表示するための要素で、フォームと並べることが推奨される
 
-| 種類 | クラス名 |
+| 種類 | 付与するclass名 |
 |---|---|
-| ラベル | `form-label` |
-| テキスト・パスワード | `form-control` |
-| ラジオボタン・チェックボックスのまとまり | `form-check`、横並びは `form-check-inline` |
-| 選択用の入力欄とラベル | `form-check-input`、`form-check-label` |
-| セレクトメニュー | `form-select` |
-
-```html
-<label for="department" class="form-label">部署</label>
-<select id="department" class="form-select">...</select>
-```
+| ラベル | form-label [form-check-label]{.line} [(radio/checkboxの項目ラベルに付与)]{.line} |
+| テキスト・パスワード | form-control |
+| ラジオボタン・チェックボックス | form-check (グループに付与) [form-check-inline (横並び用)]{.line} [form-check-input]{.line} |
+| セレクトメニュー | form-control |
 
 ## 章のまとめ {#p280-f34}
 
-## 【参考】Spring Initializrで新規プロジェクト作成 {#p286-f08}
+1. Bootstrapとは
+2. Bootstrapの導入方法
+3. Bootstrapを使ったスタイルの適用
+4. テーブル
+5. グリッドシステムを使ったレスポンシブデザイン
+6. フォーム
 
-- Spring Initializrは、Spring Bootプロジェクトのひな形を生成する
-- 作成時に必要なライブラリを選ぶと、依存関係が設定ファイルに追加される
+## 【参考】 Spring Initializrで新規プロジェクト作成 {#p286-f08}
 
-### プロジェクトを作る手順
-
-1. ビルドツールにMavenを選び、Javaのバージョンを設定する
-2. プロジェクト名、グループ、パッケージ名を入力する
-3. Spring Web、Thymeleaf、Lombokなどの依存関係を追加する
-4. 生成したプロジェクトをEclipseに取り込む
-
-選択できるSpring Bootのバージョンは時期によって変わる。実習では配布プロジェクトのバージョンを確認する。
+- 「Spring Initializr」を利用すれば、元々複雑な構成の\
+  [Springプロジェクトを簡単に作成できる]{.red}
+- プロジェクト作成時から、必要な外部ライブラリを導入可能
+- Spring Bootのバージョンは、選択できる期限があるため、\
+  バージョンアップする度に、[旧バージョンは選択できなくなることもある]{.red}

@@ -1,38 +1,45 @@
-/* 本文、操作手順、図と構文解説。単位は冊子上の実寸。 */
-.paper:is(.body-page, .contents, .index) > main { display: flex; flex-direction: column; }
+/* 冊子では原稿・図・コードの実寸で改ページ位置を測る。 */
+.paper:is(.contents, .index) > main { display: flex; flex-direction: column; }
 .paper > main > * { flex: none; }
 .paper.index > main > .index-area { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
-.paper .body-block { display: flow-root; }
-.paper .body-block + .body-block { padding-top: 6pt; }
-.paper .body-block:has(.para) + .body-block:has(.para) { padding-top: 0; }
-.paper .body-block + .section { margin-top: 12pt; }
-.paper .body-block.list + .body-block.list { padding-top: 0; }
-.paper kbd { font: bold 1em Arial, var(--gothic); }
-.paper .body-block code, .paper .body-block samp { font-family: var(--code); }
-.paper .body-block em { font-style: italic; }
-.paper .body-block a, .card a { text-decoration: underline; }
-.paper .note, .paper .path { text-indent: 0; }
-.paper .path { font-family: var(--code); }
-.paper .body-block .bullet.level4 { margin-left: 85pt; }
-.paper .body-block .bullet.level4::before { top: .72em; width: .25em; height: .25em; border-radius: 50%; }
-.paper .body-block.warning { border-left: 2pt solid var(--brand); padding: 4pt 8pt; }
-.paper .body-block.console { margin: 5pt 0; padding: 4pt 8pt; border: .75pt solid; font: 10pt/15pt var(--code); white-space: pre-wrap; }
-.paper .body-block.console + .body-block.console { margin-top: 0; }
-.paper .body-block .bullet::before { top: .53em; }
-.paper .body-block .bullet.level3::before { top: .8em; }
-.paper .illustration {
-  width: fit-content;
-  max-width: 100%;
-  margin: 8pt auto;
-  border: .75pt solid var(--gray);
-  padding: 5pt;
+/* 投影と同じ幅で文字組みを確定してから冊子の実寸に合わせる。
+   zoomで縮小するとMSゴシックの字幅が丸まり、長いコードがはみ出す。 */
+.paper.body-page .slide-viewport { position: absolute; inset: 0; overflow: hidden; contain: strict; }
+.paper.body-page .slide-frame .slide {
+  zoom: 1;
+  left: 2.4pt;
+  top: .72pt;
+  transform: scale(.4369);
+  transform-origin: top left;
+  font-kerning: auto;
 }
-.paper .illustration img { display: block; object-fit: contain; max-width: 100%; max-height: 610pt; margin: 0 auto; }
-.paper .illustration.compact { width: 292pt; }
-.paper .illustration.compact img { max-height: 140pt; }
-.paper figcaption, .code-figure-label { font: 9.5pt/14pt var(--mincho); }
-.paper .figure-no, .code-figure-label { font: bold 9pt/14pt var(--gothic); margin-bottom: 4pt; }
-.paper .illustration figcaption { margin-top: 5pt; }
+.paper.body-page .intro-head + .slide-frame .slide { top: 1.03pt; }
+/* 異なる書式を含むURLも、PDFでは一つのクリック領域にする。 */
+.paper.body-page main a { display: inline-block; white-space: nowrap; }
+.paper.body-page .slide strong { font-family: inherit; }
+.paper .body-block.console { margin: 5pt 0; padding: 4pt 8pt; border: .75pt solid; font: 10pt/15pt var(--code); white-space: pre-wrap; }
+.paper .console .source-style { font: inherit !important; }
+.paper .body-block.console + .body-block.console { margin-top: 0; }
+.paper > main > .minor { margin-top: calc(18pt + var(--extra, 0pt)); }
+.paper > main > .section:not(:first-child) { margin-top: 32pt; }
+.paper > main > .subsection { font: bold 14pt/19pt "Meiryo UI", sans-serif; }
+.paper > main > .subsection:has(+ .slide-frame) { font-size: 15pt; line-height: 21pt; margin-bottom: 8pt; }
+.paper .intro-head { padding-top: 0; }
+/* CSS・JSの読み込みと外部参照の説明では、最終行とノンブルの間に余白を残す。 */
+.paper > main > .minor[data-ids="p179-b05"] { margin-top: 24pt; }
+.paper > main > figure[data-ids="p198-f03"] img { max-width: 408pt; }
+.paper > main > .path { font-family: var(--code); }
+.paper .items .item { margin-bottom: 6pt; }
+.paper.exercise .check { margin-top: 12pt; }
+.paper.exercise .check > p:first-child { font: bold 11pt/18pt "Meiryo UI", sans-serif; }
+.paper.body-page main > :first-child, .paper .slide-frame + .minor { margin-top: 0; }
+.paper.body-page main > :last-child { margin-bottom: 0; }
+.paper > main > figure img { object-fit: contain; max-height: 602pt; }
+.paper > main > figure:has(figcaption) img { max-height: 140pt; }
+.paper .card-footer .code-figure { margin: 5pt 0 0; padding: 0; }
+.paper .card-footer .code-figure-label { margin: 0; }
+.paper .card .continuation { margin-left: 0; }
+.paper .notation { font: 11pt/18pt "Times New Roman", var(--mincho); }
 .paper .notation h2 { font: bold 16pt/21pt var(--gothic); padding: 7.4pt 0 8pt; }
 .paper .notation h3 { font: bold 11pt/18pt var(--gothic); position: relative; margin: 18.4pt 0 0 42pt; }
 .paper .notation h2 + h3 { margin-top: 0; }
@@ -45,38 +52,3 @@
 .paper .notation .example p, .paper .notation pre code { position: relative; top: -.8pt; }
 .paper .notation pre { word-spacing: -.16pt; }
 .paper .notation .example + .example { margin-top: 21pt; }
-
-.card { margin: 8pt 0; }
-.card-header, .line-label { display: flex; align-items: baseline; gap: 8pt; font: bold 10pt/16pt var(--gothic); }
-.card-header .filename { flex: 1; text-align: right; text-decoration: underline; }
-.card-header .file-item + .file-item { margin-left: 6pt; }
-.card-header .continuation { margin-left: auto; }
-.code-card .card-content, .explanation-code {
-  border: .75pt solid black;
-  box-shadow: .8pt .8pt black;
-  padding: 4pt 0;
-  margin-top: 3pt;
-}
-.code-row { display: grid; grid-template-columns: 29pt minmax(0, 1fr); }
-.source-code, .line-number { font: 10.5pt/15pt var(--code); tab-size: 4; font-variant-ligatures: none; }
-.source-code { padding: 0 8pt; white-space: pre-wrap; overflow-wrap: anywhere; }
-.source-code :is(.keyword, .annotation, .element, .thymeleaf) { font-weight: bold; }
-.source-code .comment { color: var(--dark); font-style: italic; }
-.line-number { color: var(--dark); text-align: right; padding-right: 5pt; border-right: .75pt solid var(--gray); }
-.line-label { padding: 0 8pt 2pt; }
-.card-footer:not(:empty) { margin-top: 5pt; }
-.card-footer img { display: block; max-width: 100%; }
-.explanation-item + .explanation-item { margin-top: 9pt; }
-.explanation-meaning { margin-top: 6pt; }
-.explanation-paragraph { text-indent: 1em; }
-.explanation-note-paragraph { text-indent: 0; }
-.explanation-argument-paragraph { padding-left: 6em; text-indent: -5em; }
-.explanation-meaning .source-style { font: inherit !important; color: black !important; }
-.explanation-meaning .prose-emphasis { font: bold 11pt/18pt Arial, var(--gothic) !important; }
-.table-card table { border-collapse: collapse; table-layout: fixed; width: 100%; font: 9.5pt/14pt Arial, var(--gothic); }
-.table-card td, .table-card th { border: .75pt solid var(--gray); padding: 4pt; vertical-align: top; }
-.table-card th { color: var(--ink); background: var(--gray); }
-.table-card tr:nth-child(odd) td { background: #eceded; }
-.table-card .source-style { color: inherit !important; }
-.table-card :is(th, td)[style*="background-color"] { background-color: #cce3f0 !important; font-weight: bold; }
-.table-card p + p { padding-top: 4pt; }

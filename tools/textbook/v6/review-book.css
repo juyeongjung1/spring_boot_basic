@@ -1,4 +1,4 @@
-/* 見本の本文には従来の段落・リスト・構文解説の間隔を使う。 */
+/* 本文と確認用の抜粋で段落・リスト・構文解説の間隔をそろえる。 */
 .paper.body-page { font: 11.04pt/18pt "MS PMincho", serif; }
 .paper > main > .section { font: bold 15pt/21pt "Meiryo UI", sans-serif; margin-bottom: 8pt; }
 .paper > main > .minor { margin: 18pt 0 6pt; font: 12pt/18pt "MS PGothic", sans-serif; }
@@ -23,17 +23,17 @@
 .paper .item { position: relative; padding-left: 29.04pt; }
 .paper .item .mark { position: absolute; left: 11.04pt; font: 11pt/18pt "MS Gothic", sans-serif; }
 .paper main > :last-child { margin-bottom: 0; }
-.paper figure {
+.paper > main > figure {
   width: fit-content;
   padding: 6pt;
   margin: 8pt 0 9pt;
   border: .65pt solid #9aaebf;
   border-radius: 3pt;
 }
-.paper figure div { font: bold 9pt/10pt "MS Gothic", sans-serif; color: #35536c; margin-bottom: 4pt; }
-.paper figure img { display: block; }
-.paper figure:has(figcaption) { width: calc(100% + 12pt); }
-.paper figure:has(figcaption) img { max-height: 140pt; }
+.paper > main > figure div { font: bold 9pt/10pt "MS Gothic", sans-serif; color: #35536c; margin-bottom: 4pt; }
+.paper > main > figure img { display: block; }
+.paper > main > figure:has(figcaption) { width: calc(100% + 12pt); }
+.paper > main > figure:has(figcaption) img { max-height: 140pt; }
 .paper figcaption { margin-top: 5pt; font: 9.5pt/14pt "MS PMincho", serif; }
 
 /* 演習の手順・ヒント・注意書き */

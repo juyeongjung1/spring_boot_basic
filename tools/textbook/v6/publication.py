@@ -1,6 +1,9 @@
-"""冊子と投影で共用する原稿。章名・節名・目標・版情報は本文から取得する。"""
-from html import escape
+"""冊子と投影で共用する原稿。章名・目標・版情報は本文から取得する。"""
+from collections import Counter
+from html import escape, unescape
 import re
+from xml.etree import ElementTree
+from zipfile import ZipFile
 
 from .template import ASSETS, DOCS, document, markdown_html, page, read_slides, slide
 
@@ -73,16 +76,16 @@ def book_credits(meta):
                 '<br>' + meta['copyright'] + '</div><span>' + escape(meta['code']) + '</span></div></div>', 'back')
 
 
-def agenda(nodes):
-    sections = []
-    for node in nodes.values():
-        if node['kind'] == 'heading':
-            match = re.match(r'^\d+\.(\d+)\.\s+(.+)', node['text'].strip())
-            if match:
-                if int(match[1]) != len(sections) + 1:
-                    raise ValueError('章内の節番号が連続していません ' + match[0])
-                sections.append('<li>' + escape(heading(match[2])) + '</li>')
-    return '<ol>' + ''.join(sections) + '</ol>'
+def verify_slide(ch, key, title, content):
+    """図形の配置順は変えても、旧スライドの各段落と全ての文字を残す。"""
+    path = DOCS / 'chapters' / ch / 'assets' / (key + '.sldx')
+    with ZipFile(path) as package:
+        root = ElementTree.fromstring(package.read('ppt/slides/slide1.xml'))
+    paragraphs = [''.join(t.text or '' for t in p.findall('.//{*}t')) for p in root.findall('.//{*}p')]
+    original = ''.join(''.join(paragraphs).split())
+    restored = ''.join(unescape(re.sub(r'<[^>]+>', '', title + content)).split())
+    if Counter(original) != Counter(restored) or any(''.join(p.split()) not in restored for p in paragraphs):
+        raise ValueError(f'{key} の文言が旧版と異なります')
 
 
 def make_deck(chapters, meta):
@@ -107,8 +110,7 @@ def make_deck(chapters, meta):
             if key not in source:
                 continue
             title, body, kind = source.pop(key)
-            if title in ('章の概要', '章のまとめ'):
-                body = agenda(nodes)
+            verify_slide(chapter, key, title, body)
             if not body:
                 raise ValueError('スライド本文がありません ' + key)
             embedded[key] = add(key, title, body, kind)

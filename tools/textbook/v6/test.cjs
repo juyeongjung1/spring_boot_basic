@@ -69,6 +69,28 @@ test('原本65枚とテキストの構成を冊子と投影で共有し、各章
   assert.ok(lists('章の概要').every(Boolean));
   assert.deepEqual(lists('章の概要'), lists('章のまとめ'));
   assert.equal(await book.locator('.index-line').count(), 219);
+  await checkExamples(book);
+  assert.match(await book.locator('[data-ids="p033-b03"]').innerText(), /Spring Framework/);
+  assert.match(await book.locator('[data-ids="p194-b02"]').innerText(), /Spring Data JPA/);
+  // 投影時と同じ1280pxの幅で改行・字間を確定し、その後に冊子へ配置する。
+  await Promise.all([deck, book].map(page => page.emulateMedia({ media: 'print' })));
+  const geometry = page => page.locator('.slide[id^="slide-p"]').evaluateAll(slides =>
+    slides.map(s => {
+      const frame = s.getBoundingClientRect();
+      const zoom = frame.width / 1280;
+      return [...s.querySelectorAll('h2, .content *')].flatMap(el => {
+        const box = el.getBoundingClientRect();
+        return [(box.x - frame.x) / zoom, (box.y - frame.y) / zoom, box.width / zoom, box.height / zoom];
+      });
+    }));
+  const [screen, paper] = await Promise.all([geometry(deck), geometry(book)]);
+  assert.equal(screen.length, 65);
+  assert.equal(paper.length, 65);
+  const originals = embedded.filter(s => s.id.startsWith('slide-p'));
+  paper.forEach((boxes, i) => {
+    assert.equal(boxes.length, screen[i].length, originals[i].id);
+    assert.ok(boxes.every((v, j) => Math.abs(v - screen[i][j]) < 1), originals[i].id);
+  });
   await Promise.all([deck.close(), book.close()]);
 });
 
@@ -83,12 +105,25 @@ for (const name of ['textbook', 'exercise']) {
         const footer = p.querySelector(':scope > footer');
         if (p.id !== 'page-' + number || footer && Number(footer.textContent) !== number) errors.push(p.id);
         if (p.matches('.divider') && number % 2 === 0) errors.push(p.id);
-        if (p.querySelector('main > [data-keep]:last-child')) errors.push(p.id);
+        if (p.querySelector('main > [data-keep]:last-child, main > aside:first-child')) errors.push(p.id);
+        if (p.querySelector('.code-card:not([data-ids]) .code-row:only-child')) errors.push(p.id + ' コードの続きが1行');
       });
       if (!pages.at(-1).matches('.back') || pages.length % 2) errors.push('奥付');
       for (const a of document.querySelectorAll('a[href^="#page-"]')) {
         const n = Number(a.lastElementChild?.textContent || a.textContent);
         if (pages[n - 1]?.id !== a.hash.slice(1)) errors.push(a.textContent);
+      }
+      if (document.querySelector('.body-page.exercise')) {
+        const hint = document.querySelector('.body-page[data-part="ex06"] aside');
+        if (!hint?.querySelector('h4') || !hint.querySelector('.item')) errors.push('演習のヒント');
+        for (const id of ['p026-b05', 'p033-b03', 'p033-b13', 'p034-b05']) {
+          const mark = document.querySelector('[data-ids="' + id + '"] .mark');
+          const color = id === 'p034-b05' ? 'rgb(0, 0, 0)' : 'rgb(255, 0, 0)';
+          if (!mark || getComputedStyle(mark).color !== color) errors.push(id + ' の記号色');
+        }
+        const warning = document.querySelector('.warning');
+        if (!warning || getComputedStyle(warning).color !== 'rgb(255, 0, 0)' ||
+            !warning.closest('main').querySelector('[data-ids="p031-b01"]')) errors.push('演習4.1の注意');
       }
       return errors;
     });
@@ -121,8 +156,7 @@ test('代表ページは旧図1枚につき投影1枚で、紙面にも同じ内
   await Promise.all([deck.close(), book.close()]);
 });
 
-test('受講条件、Serviceの段落間隔、赤い強調、行番号と構文色を復元する', async () => {
-  const book = await open('review-book');
+async function checkExamples(book) {
   const sql = book.locator('[data-ids="p011-b08 p011-b09"]');
   assert.match(await sql.innerText(), /「データベース入門」を受講しているか、\nSQL\(SELECT\/INSERT\/UPDATE\/DELETE\)/);
   const style = (selector, prop = 'color') =>
@@ -138,7 +172,12 @@ test('受講条件、Serviceの段落間隔、赤い強調、行番号と構文�
   assert.equal(await style('.code-card .thymeleaf'), 'rgb(124, 58, 237)');
   assert.equal(await book.locator('[data-ids^="p156-b02"] .line-number').count(), 26);
   assert.equal(await book.locator('[data-ids^="p145-b06"] .line-number').count(), 7);
-  assert.deepEqual(await book.locator('#proof-03-116 .line-label').allTextContents(), ['6～7行目', '8～9行目', '10行目']);
+  assert.deepEqual(await book.locator('[data-ids^="p110-b04"] .line-label').allTextContents(), ['6～7行目', '8～9行目', '10行目']);
+}
+
+test('代表ページの受講条件、Serviceの段落間隔、赤字、行番号と構文色を維持する', async () => {
+  const book = await open('review-book');
+  await checkExamples(book);
   await book.close();
 });
 

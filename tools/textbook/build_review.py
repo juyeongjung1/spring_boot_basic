@@ -1,9 +1,8 @@
-"""承認前の代表ページだけを組版する。全冊のHTML・PDFには書き込まない。"""
+"""レイアウト確認用の代表ページだけを組版する。全冊のHTML・PDFには書き込まない。"""
 import base64
-from collections import Counter
 from contextlib import ExitStack
 from functools import cache
-from html import escape, unescape
+from html import escape
 from io import BytesIO
 import json
 from pathlib import Path
@@ -11,8 +10,6 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 from typing import NamedTuple
-from xml.etree import ElementTree
-from zipfile import ZipFile
 
 import pymupdf as fitz
 from PIL import Image
@@ -21,9 +18,9 @@ import exercise_layout as exercise
 import html_components
 from build import plain_symbols, read_markdown, typographic_parts
 from figure_numbers import figure_numbers
-from v6.publication import heading
+from v6.publication import heading, verify_slide
 from v6.publish import finish_pdf
-from v6.template import DOCS, HERE, HTML, PDF, data_url, document, frame, page, read_slides, slide
+from v6.template import DOCS, HERE, HTML, PDF, ROOT, data_url, document, frame, page, read_slides, slide
 
 
 class Sample(NamedTuple):
@@ -91,18 +88,6 @@ def items(parts, layout, is_exercise):
         label, depth = exercise.list_label(marker) if is_exercise else (plain_symbols(marker), 0)
         yield (f'<p class="item level-{depth}"><span class="mark">{escape(label)}</span>'
                f'{prose(values, layout)}</p>')
-
-
-def verify_slide(ch, key, title, content):
-    """図形の配置順は変えても、旧スライドの各段落と全ての文字を残す。"""
-    path = DOCS / 'chapters' / ch / 'assets' / (key + '.sldx')
-    with ZipFile(path) as package:
-        root = ElementTree.fromstring(package.read('ppt/slides/slide1.xml'))
-    paragraphs = [''.join(t.text or '' for t in p.findall('.//{*}t')) for p in root.findall('.//{*}p')]
-    original = ''.join(''.join(paragraphs).split())
-    restored = ''.join(unescape(re.sub(r'<[^>]+>', '', title + content)).split())
-    if Counter(original) != Counter(restored) or any(''.join(p.split()) not in restored for p in paragraphs):
-        raise ValueError(f'{key} の文言が旧版と異なります')
 
 
 def render_page(sample, slide_source):
@@ -219,11 +204,17 @@ def compare(folder):
         def load(path):
             return stack.enter_context(fitz.open(path))
 
+        # 比較画面の中央列は全章反映前のページ番号。完成版を参照すると内容がずれる。
+        def initial(name):
+            revision = 'd92f6d12afb01bb6c031b3a3bfe732ae91c6f2ac'
+            data = subprocess.check_output(['git', 'show', f'{revision}:output/pdf/v6.0.1/{name}.pdf'], cwd=ROOT)
+            return stack.enter_context(fitz.open(stream=data, filetype='pdf'))
+
         old = {k: load(PDF.parent / 'textbook' / k / 'flow.pdf') for k in ('textbook', 'exercise')}
-        current = {k: load(PDF / (k + '.pdf')) for k in old}
+        current = {k: initial(k) for k in old}
         book = load(folder / 'book.pdf')
         deck = load(folder / 'slides.pdf')
-        previous = load(PDF / 'slides.pdf')
+        previous = initial('slides')
         for i, sample in enumerate(SAMPLES, 1):
             ch, n = sample.chapter, sample.current
             kind = 'exercise' if ch.startswith('ex') else 'textbook'

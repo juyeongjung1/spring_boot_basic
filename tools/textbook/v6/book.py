@@ -2,12 +2,11 @@
 from html import escape
 import json
 import re
-from urllib.parse import quote, unquote
 
 import exercise_layout
 import html_components
 from book_index import read_index
-from build import plain_symbols, typographic_parts
+from build import pagination_options, plain_symbols, typographic_parts
 from code_geometry import FILE_LABEL
 from figure_numbers import figure_numbers
 from links import URL
@@ -15,89 +14,110 @@ from .publication import book_credits, cover_data, heading
 from .template import DOCS, divider, document, frame, page, title_page, markdown_html
 
 
-def annotated(parts):
-    # 書体の切り替わりをまたぐURLやキー名を一つの要素にする。
-    text = ''.join(t for t, _ in parts)
-    pos = 0
-    for match in re.finditer(URL.pattern + r'|\[[^][\n]+\]', text):
-        token = match[0].rstrip(').,;')
-        before = match.start() - pos
-        for value, style_id in parts:
-            if before <= 0:
-                break
-            yield value[:before], style_id
-            before -= len(value)
-        yield token, 'key' if token.startswith('[') else 'link%' + quote(token, safe='')
-        end = match.start() + len(token)
-        parts = exercise_layout.trim_prefix(parts, end - pos)
-        pos = end
-    yield from parts
+def inline(parts, layout, keep=False):
+    # PDF原本で折り返された箇所だけをつなぎ、明示改行と段落境界は残す。
+    runs = []
+    parts = typographic_parts(parts, keep_lines=True)
+    for i, (value, style) in enumerate(parts):
+        if value.startswith('\n'):
+            if keep or value == '\n\n':
+                runs.append(('\n', None))
+            elif runs:
+                # Spring と Framework など、行をまたぐ英単語の境界を残す。
+                before = runs[-1][0][-1:]
+                after = parts[i + 1][0][:1] if i + 1 < len(parts) else ''
+                if before == ':' or re.fullmatch(r'[A-Za-z0-9,][A-Za-z0-9]', before + after):
+                    runs.append((' ', None))
+        else:
+            runs.append((plain_symbols(value).replace('\uf0df', '←'), style))
 
-
-def inline(parts, styles, keep=False):
+    # リンクの途中で色や太さが変わっても、末尾までを一つの移動先にする。
+    links = {}
+    for match in URL.finditer(''.join(t for t, _ in runs)):
+        url = match[0].rstrip(').,;')
+        links[match.start()] = f'<a href="{escape(url)}">'
+        links[match.start() + len(url)] = '</a>'
     html = []
-    for value, style_id in annotated(typographic_parts(parts, keep)):
-        effects = (style_id or '').split(':')
-        style = styles.get(effects[-1], {})
-        font = style.get('font', '')
-        body = escape(plain_symbols(value).replace('\uf0df', '←')).replace('\n\n', '<br>').replace('\n', '<br>')
-        if 'Bold' in font or style.get('stroke') or 'strong' in effects:
-            body = '<strong>' + body + '</strong>'
-        if 'Italic' in font or 'emph' in effects:
-            body = '<em>' + body + '</em>'
-        if 'Courier' in font or 'Consolas' in font:
-            body = '<code>' + body + '</code>'
-        if 'key' in effects:
-            body = '<kbd>' + body + '</kbd>'
-        if 'underline' in effects:
-            body = '<u>' + body + '</u>'
-        target = next((unquote(s[5:]) for s in effects if s.startswith('link%')), None)
-        if target:
-            body = f'<a href="{escape(target)}">{body}</a>'
-        html.append(body)
-    return ''.join(html)
+    pos = 0
+    for text, style in runs:
+        end = pos + len(text)
+        for cut in sorted(k for k in links if pos <= k < end):
+            if cut > pos:
+                html.append(html_components.meaning_span(text[:cut-pos], style, layout))
+            html.append(links[cut])
+            text = text[cut-pos:]
+            pos = cut
+        html.append('<br>' if text == '\n' else html_components.meaning_span(text, style, layout))
+        pos = end
+    return ''.join(html) + links.get(pos, '')
 
 
-def paragraph(node, styles, exercise, goal):
-    parts = node['parts']
-    raw = node['text'].strip()
-    keep = node['attrs'].get('keep-lines') == 'true'
-    step = exercise_layout.STEP.match(raw)
-    if step:
-        parts = exercise_layout.trim_prefix(parts, step.end())
-        return ('<p class="step"><span class="marker">' + step[0].strip() + '</span>' +
-                inline(parts, styles, keep) + '</p>'), 'list'
-    if exercise_layout.ITEM.match(raw):
-        rows = []
-        for marker, values in exercise_layout.items(parts, keep):
-            text = inline(values, styles, keep)
-            if re.match(r'\d|[a-z]\)|[➀-➉]', marker):
-                rows.append(f'<p class="step"><span class="marker">{marker}</span>{text}</p>')
-            elif marker:
-                level = 3 if marker in ('▪', '・') else 2 if marker in ('o', '○', '●', '⚫') else 1
-                if goal:
-                    level = 1
-                rows.append(f'<p class="bullet level{level}">{text}</p>')
-            else:
-                rows.append('<p class="continuation">' + text + '</p>')
-        return ''.join(rows), 'list'
-    kind = 'para'
+def items(parts, layout, exercise, goal=False, keep=False):
+    result = []
+    for marker, values in exercise_layout.items(parts, keep_lines=True):
+        label, depth = exercise_layout.list_label(marker, goal) if exercise else (plain_symbols(marker), 0)
+        number = escape(label)
+        if not exercise and marker and marker[0].isdigit():
+            number = html_components.meaning_span(label, parts[0][1], layout)
+        # 演習の記号をダッシュにそろえても、注意書きの先頭記号には原稿の色を残す。
+        color = ''
+        if exercise and marker == parts[0][0].strip():
+            ink = layout['styles'].get(parts[0][1], {}).get('color')
+            if ink and ink != '#000000':
+                color = f' style="color:{ink}"'
+        result.append(f'<p class="item level-{depth}"><span class="mark"{color}>{number}</span>'
+                      f'{inline(values, layout, keep)}</p>')
+    return ''.join(result)
+
+
+def paragraph(node, layout, exercise, goal):
+    parts, raw = node['parts'], node['text'].strip()
+    keep = node['attrs'].get('keep-lines') == 'true' or bool(re.search(r'\n(?:・|https?://)', raw))
     if node['attrs'].get('exercise-warning') == 'true':
-        kind = 'warning'
-    elif FILE_LABEL.fullmatch(raw):
-        kind = 'path'
-    elif re.match(r'^(?:※|【|https?://|問題\d|演習\d+\.|[①-⑳]|＜)', raw):
-        kind = 'note'
-    elif exercise and re.match(r'^(動作確認|ヒント|予想所要時間)', raw):
-        kind = 'note'
-    return f'<p class="{kind}">{inline(parts, styles, keep)}</p>', kind
+        label, message = raw.split('　', 1)
+        return f'<div class="warning"><span>{label}</span><span>{escape(message)}</span></div>'
+    if exercise and (step := exercise_layout.STEP.match(raw)):
+        text = escape(raw[step.end():]).replace('\n', '<br>' if keep else '')
+        return f'<h3 class="instruction"><span>{step[0].strip()}</span>{text}</h3>'
+    if exercise and exercise_layout.CHECK.match(raw):
+        first, rest = exercise_layout.first_line(parts)
+        if marker := exercise_layout.ITEM.match(raw):
+            first = exercise_layout.trim_prefix(first, marker.end())
+        return (f'<div class="check"><p>{inline(first, layout)}</p>'
+                + (items(rest, layout, exercise, keep=keep) if rest else '') + '</div>')
+    if exercise_layout.ITEM.match(raw):
+        rows = items(parts, layout, exercise, goal, keep)
+        return rows if rows.count('<p ') == 1 else f'<div class="items">{rows}</div>'
+    cls = 'para'
+    if FILE_LABEL.fullmatch(raw):
+        cls = 'path'
+    elif keep or re.match(r'^(?:※|【|https?://|問題\d|演習\d+\.|[①-⑳]|＜|・)', raw):
+        cls = 'note'
+    return f'<p class="{cls}">{inline(parts, layout, keep)}</p>'
 
 
-def illustration(folder, ident, src, nodes, numbers, originals, config):
+def hint(keys, nodes, layout, consumed):
+    _, rest = exercise_layout.first_line(nodes[keys[0]]['parts'])
+    rows = [items(rest, layout, True)] if rest else []
+    ids = [keys[0]]
+    for key in keys[1:]:
+        node = nodes.get(key)
+        if key in consumed or not node or node['kind'] != 'paragraph':
+            break
+        raw = node['text'].strip()
+        if any(p.match(raw) for p in (exercise_layout.STEP, exercise_layout.CHECK, exercise_layout.HINT)):
+            break
+        ids.append(key)
+        rows.append(paragraph(node, layout, True, False))
+    return '<aside><h4>ヒント</h4>' + ''.join(rows) + '</aside>', ids
+
+
+def illustration(folder, ident, src, nodes, numbers, originals, config, scales):
     info = originals.get(ident, {})
     number = numbers.get(ident, {}).get('number', '')
     compact = config.get('illustrations', {}).get(ident)
     caption = ''
+    offset = 0
     ids = [ident]
     if compact:
         key = compact['caption_id']
@@ -107,11 +127,14 @@ def illustration(folder, ident, src, nodes, numbers, originals, config):
         caption = '<figcaption>' + escape(label) + '</figcaption>'
     else:
         box = info['box']
-        width = min(box[2] - box[0], 413)
+        width = (box[2] - box[0]) * scales.get(ident, 1)
+        offset = box[0] - 85.104
         label = info['name']
+        if width + 13 > 450:
+            offset = (425.2 - width) / 2
     path = (folder / src).relative_to(DOCS).as_posix()
     tag = f'<div class="figure-no">{number}</div>' if number else ''
-    return (f'<figure class="illustration{" compact" if compact else ""}">{tag}'
+    return (f'<figure style="margin-left:{offset - 6:.2f}pt">{tag}'
             f'<img src="../../../docs/textbook/{escape(path)}" alt="{escape(label)}" '
             f'style="width:{width:.2f}pt">{caption}</figure>'), ids
 
@@ -126,13 +149,22 @@ def chapter_body(chapter, data, slides):
     specs, used = html_components.component_specs(folder, dict(config, native_pages=[]), layout, nodes, figures, order)
     cards = {spec['anchor']: spec for spec in specs}
     exercise = config.get('kind') == 'exercise'
-    joins = dict(config.get('pagination', {}).get('paragraph_continuations', []))
+    boundaries, pairs, scales = pagination_options(config, layout, nodes, figures, order)
+    spacing = config.get('typography', {}).get('minor_heading_extra_space', {})
+    if isinstance(spacing, list):
+        spacing = dict.fromkeys(spacing, 18)
+    joins = dict(pairs)
     goals = set()
     if exercise:
         _, goals, continuations = exercise_layout.layout_info(nodes, order)
         joins.update(continuations)
         joins.update({'ex02': {'p012-b08': 'p012-b09'}, 'ex06': {'p048-b09': 'p048-b10'},
                       'ex07': {'p064-b11': 'p064-b12'}}.get(chapter, {}))
+    # PDFでは見出しの末尾だけが別の本文ブロックに入っている箇所。
+    if chapter == '03':
+        joins['p101-b02'] = 'p101-b03'
+    if chapter == '06':
+        joins['p212-b04'] = 'p212-b05'
     if chapter == 'appendix-a':
         joins['p285-b01'] = 'p285-b02'
     if chapter == 'appendix-b':
@@ -154,6 +186,10 @@ def chapter_body(chapter, data, slides):
     for source in pages:
         entries = source['entries']
         has_slide = any(key in slides for key in entries)
+        boundary = boundaries.get(source['source_page'])
+        if chapter.startswith('appendix') and source is pages[-1]:
+            boundary = 'continued-prose'
+        first = len(blocks)
         for i, key in enumerate(entries):
             count = int(nodes.get(key, {}).get('attrs', {}).get('keep-next', 0))
             together.update(entries[i:i + count])
@@ -164,20 +200,23 @@ def chapter_body(chapter, data, slides):
             if key in cards:
                 card = cards[key]
                 ids = card['consume']
-                html = card['html']
+                width = card['width']
+                offset = (425.2 - width) / 2 if width > 450 else card['offset']
+                # form_sample2.html は深い字下げで閉じタグだけが次頁へ出るため、左右に約5ptずつ広げる。
+                if 'p277-b06' in ids or 'p278-b01' in ids:
+                    width = 446
+                    offset = (425.2 - width) / 2
+                style = f'width:{width:.3f}pt;margin-left:{offset:.3f}pt'
+                html = card['html'].replace('<section ', f'<section style="{style}" ', 1)
             elif chapter == 'appendix-b' and key in ('p292-b05', 'p293-b02', 'p293-b05'):
                 if key == 'p292-b05':
                     ids = entries[i:i+7]
-                command = '\n'.join(nodes[k]['text'] for k in ids)
-                if key in ('p293-b02', 'p293-b05'):
-                    command = re.sub(r'\d+', r'<em>\g<0></em>', escape(command))
-                else:
-                    command = escape(command)
+                command = '\n'.join(inline(nodes[k]['parts'], layout, keep=True) for k in ids)
                 html = '<pre class="body-block console">' + command + '</pre>'
             elif key in slides:
                 html = frame(slides[key], nodes[entries[0]]['text'].strip() != '章の概要')
             elif key in figures:
-                html, ids = illustration(folder, key, figures[key], nodes, numbers, originals, config)
+                html, ids = illustration(folder, key, figures[key], nodes, numbers, originals, config, scales)
             else:
                 node = nodes[key]
                 if node['text'].strip() == '•':
@@ -187,7 +226,11 @@ def chapter_body(chapter, data, slides):
                 if key in joins:
                     following = nodes[joins[key]]
                     ids.append(joins[key])
-                    node = dict(node, text=node['text'] + following['text'], parts=node['parts'] + following['parts'])
+                    parts = node['parts']
+                    if chapter == 'front':
+                        parts = parts + [('\n', None)]
+                        node = dict(node, attrs={'keep-lines': 'true'})
+                    node = dict(node, text=node['text'] + following['text'], parts=parts + following['parts'])
                 raw = node['text'].strip()
                 major = re.match(r'^(?:演習\s*)?\d+\.\d+\.(\d+\.)?', raw)
                 appendix = chapter.startswith('appendix') and node['kind'] == 'heading' and (
@@ -209,17 +252,23 @@ def chapter_body(chapter, data, slides):
                         options += f' data-depth="{depth}"'
                     html = f'<h2 class="{kind}">{escape(heading(raw))}</h2>'
                     options += ' data-keep'
-                    if slide_heading or exercise and i == 0 and not node['attrs'].get('stay-on-page'):
+                    if slide_heading or boundary and not node['attrs'].get('stay-on-page'):
                         options += ' data-break'
+                elif exercise and exercise_layout.HINT.match(raw):
+                    html, ids = hint(entries[i:], nodes, layout, used)
                 elif node['kind'] == 'heading' and key != 'p285-b01' and not raw.startswith(('http:', 'https:')) and not (
                         exercise and (exercise_layout.STEP.match(raw) or raw.startswith('•'))):
-                    html = '<h3 class="minor">' + escape(heading(plain_symbols(raw))) + '</h3>'
+                    margin = f' style="--extra:{spacing[key]}pt"' if key in spacing else ''
+                    html = f'<h3 class="minor"{margin}>' + inline(node['parts'], layout) + '</h3>'
                     options += ' data-keep'
                 else:
-                    inner, kind = paragraph(node, layout['styles'], exercise, key in goals)
-                    html = f'<div class="body-block {kind}">{inner}</div>'
-                    if kind == 'path' or raw in ('【ヒント】', '動作確認', 'ヒント') or raw.endswith(('：', ':')):
+                    html = paragraph(node, layout, exercise, key in goals)
+                    if FILE_LABEL.fullmatch(raw) or raw == '動作確認' or raw.endswith(('：', ':')):
                         options += ' data-keep'
+                # 作業指示だけが前ページの末尾に残らないよう、すぐ後の画面例を伴わせる。
+                following = i + len(ids)
+                if following < len(entries) and entries[following] in originals and 'data-keep' not in options:
+                    options += ' data-keep'
                 previous = nodes.get(entries[i - 1], {}).get('attrs', {}) if i else {}
                 if node['attrs'].get('reference-group') and not previous.get('reference-group'):
                     options += ' data-break'
@@ -229,6 +278,11 @@ def chapter_body(chapter, data, slides):
                         options += ' data-keep'
                 if node['attrs'].get('page-break-before') == 'true' and 'data-break' not in options:
                     options += ' data-break'
+            if len(blocks) == first and 'data-break' not in options:
+                if not boundary:
+                    options += ' data-break'
+                elif boundary == 'short-minor-heading':
+                    options += ' data-half'
             if set(ids) & together and 'data-keep' not in options:
                 options += ' data-keep'
             if set(ids) & covered:
@@ -243,7 +297,8 @@ def chapter_body(chapter, data, slides):
         blocks.append('<h2 class="section intro-head" data-keep data-break>テキストの構成</h2>')
         blocks.append(frame(slides['structure']))
         blocks.append('<div class="notation" data-break>' + markdown_html(folder / 'notation.md') + '</div>')
-    return (start + f'<div class="manuscript" data-part="{chapter}" data-header="{escape(title)}">' +
+    kind = 'manuscript exercise' if exercise else 'manuscript'
+    return (start + f'<div class="{kind}" data-part="{chapter}" data-header="{escape(title)}">' +
             '\n'.join(blocks) + '</div>')
 
 

@@ -27,12 +27,14 @@ def document(title, body, deck=False, sample=False, review=False):
         script = '<script>' + (HERE / 'deck.js').read_text('utf-8') + '</script>'
     else:
         css += (HERE / 'book.css').read_text('utf-8')
-        if review:
+        if not sample:
             css += (HERE.parent / 'components.css').read_text('utf-8') + (HERE / 'review-book.css').read_text('utf-8')
-        else:
+        if not review:
             css += (HERE / 'body.css').read_text('utf-8')
-    if review:
+    if not sample:
         css += (HERE / 'review-slides.css').read_text('utf-8')
+        if not review:
+            css += (HERE / 'course.css').read_text('utf-8')
     if sample:
         css += (HERE / 'sample.css').read_text('utf-8')
     return ('<!doctype html>\n<html lang="ja"><meta charset="utf-8">'
@@ -94,4 +96,4 @@ def divider(title, label, goals=(), kind=''):
 
 
 def frame(html, ruled=True):
-    return '<div class="slide-frame' + (' ruled' if ruled else '') + '">' + html + '</div>'
+    return '<div class="slide-frame' + (' ruled' if ruled else '') + '"><div class="slide-viewport">' + html + '</div></div>'

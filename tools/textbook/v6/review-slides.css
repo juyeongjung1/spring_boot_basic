@@ -1,10 +1,10 @@
 /* v6.0.1 の見出し、ロゴ、ページ番号を維持し、図と本文は旧版の実寸に合わせる。 */
-.slide .content { color: #474747; font: 27.5pt/1.2 "Meiryo UI", sans-serif; }
-.slide .content .red { color: red; }
-.slide .content li { padding-left: 1em; }
-.slide .content li::before { background: #5c5c5c; }
-.slide .content code { font: inherit; }
-.slide .content :is(li, p) { text-wrap: wrap; }
+.slide:where([id^="slide-p"]) .content { color: #474747; font: 27.5pt/1.2 "Meiryo UI", sans-serif; }
+.slide:where([id^="slide-p"]) .content .red { color: red; }
+.slide:where([id^="slide-p"]) .content li { padding-left: 1em; }
+.slide:where([id^="slide-p"]) .content li::before { background: #5c5c5c; }
+.slide:where([id^="slide-p"]) .content code { font: inherit; }
+.slide:where([id^="slide-p"]) .content :is(li, p) { text-wrap: wrap; }
 #slide-p009-f01 .content { top: 97px; font-size: 32.5pt; }
 #slide-p009-f01 li + li { margin-top: 21px; }
 #slide-p009-f01 .term { white-space: nowrap; }

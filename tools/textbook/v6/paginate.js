@@ -8,9 +8,13 @@ function paginate() {
     first.dataset.ids += ' ' + continuation.dataset.ids;
     continuation.remove();
   }
+  // ヒントの前で改ページするときは、対応する手順も一緒に送る。
+  for (const task of document.querySelectorAll('.manuscript.exercise > :has(+ aside)')) {
+    task.dataset.keep = '';
+  }
   const source = [...document.body.children];
   const original = [...document.querySelectorAll(
-    '.manuscript :is(.body-block, h2, h3, figure, .slide-frame, .code-row, .explanation-item, tbody tr, img)')];
+    '.manuscript :is([data-ids], .body-block, h2, h3, figure, .slide-frame, .code-row, .explanation-item, tbody tr, img)')];
   const toc = [];
   for (const part of source) {
     if (part.classList.contains('divider')) {
@@ -65,7 +69,7 @@ function paginate() {
       headings.unshift(h);
       h.remove();
     }
-    column = open();
+    if (column.childElementCount) column = open();
     column.append(...headings);
   }
   function splitCard(card, open) {
@@ -105,14 +109,16 @@ function paginate() {
   function flow(items, open) {
     column = open();
     for (const el of items) {
-      if (el.hasAttribute('data-break') && column.childElementCount) column = open();
+      const previous = column.lastElementChild;
+      const half = el.hasAttribute('data-half') && previous &&
+        previous.getBoundingClientRect().bottom > column.getBoundingClientRect().top + column.clientHeight / 2;
+      if (previous && (el.hasAttribute('data-break') || half)) nextColumn(open);
       column.append(el);
       if (fits(el)) continue;
       const height = el.getBoundingClientRect().height;
-      const space = column.getBoundingClientRect().bottom - el.getBoundingClientRect().top;
       el.remove();
-      if (el.matches('.card') && !el.hasAttribute('data-keep') &&
-          (height > column.clientHeight || height > column.clientHeight / 2 && space > 240)) {
+      // 単独で1ページに入る解説・表・コードは先頭から次ページに載せる。
+      if (el.matches('.card') && !el.hasAttribute('data-keep') && height > column.clientHeight) {
         splitCard(el, open);
         continue;
       }
@@ -222,7 +228,8 @@ function paginate() {
       append(part);
       if (/^\d+$/.test(currentPart)) create('verso', part.querySelector('h1').textContent);
     } else if (part.matches('.manuscript')) {
-      flow([...part.children], () => create('body-page', part.dataset.header));
+      const kind = part.matches('.exercise') ? 'body-page exercise' : 'body-page';
+      flow([...part.children], () => create(kind, part.dataset.header));
       balance(currentPart);
     } else if (part.matches('.index-source')) {
       index(part);
