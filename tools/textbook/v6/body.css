@@ -27,6 +27,8 @@
 .paper .intro-head { padding-top: 0; }
 /* CSS・JSの読み込みと外部参照の説明では、最終行とノンブルの間に余白を残す。 */
 .paper > main > .minor[data-ids="p179-b05"] { margin-top: 24pt; }
+/* th:object の解説と図4.3.2を同じページに収める。 */
+.paper .code-card[data-ids~="p152-b05"] :is(.line-number, .source-code) { line-height: 12pt; }
 .paper > main > figure[data-ids="p198-f03"] img { max-width: 408pt; }
 .paper > main > .path { font-family: var(--code); }
 .paper .items .item { margin-bottom: 6pt; }

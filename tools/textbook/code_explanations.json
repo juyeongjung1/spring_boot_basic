@@ -3516,7 +3516,7 @@
       {
         "line_label": "4 行目",
         "code": "<form th:action=\"@{/login4}\" method=\"post\" th:object=\"${userForm}\">",
-        "meaning": "th:object=\"${userForm}\" で、フォームが参照する UserForm オブジェクトを選びます。\n\nこの例では、Controller の引数 UserForm userForm を Spring MVC が userForm の名前でモデルに用意します。フォーム送信時には、入力値が対応するプロパティに格納されます。\n\nth:field=\"*{empId}\" のような選択式は、選んだオブジェクトの中を参照します。フォーム内の *{empId} は、userForm の empId を指します。",
+        "meaning": "th:object 属性は、「選択対象オブジェクト」と呼ばれ、フォームのデータをController のオブ\nジェクト（この場合は UserForm オブジェクト）にバインド（結びつけ）するために使用されま\nす。\n\nformタグに記述することで、フォームの入力フィールドの値が、UserForm オブジェクトの対応\nするプロパティに自動的に格納されます。\nつまり、Controller のメソッド内でModel にデータを格納しなくても、Form タグの中で、\nThymeleaf 上でデータを受け取れるということです。\n\nフォーム内では、*{...}という選択式を使用して、userForm オブジェクトのプロパティに簡潔にア\nクセスできます。userForm.empId ではなく、*{empId}だけでアクセスできるようになります。",
         "source_ids": [
           "p152-b06",
           "p152-b07",
@@ -3543,37 +3543,42 @@
           {
             "source_id": "p152-b07",
             "start": 0,
-            "end": 57,
+            "end": 106,
             "role": "meaning",
-            "text": "th:object=\"${userForm}\" で、フォームが参照する UserForm オブジェクトを選びます。"
+            "text": "th:object 属性は、「選択対象オブジェクト」と呼ばれ、フォームのデータをController のオブ\nジェクト（この場合は UserForm オブジェクト）にバインド（結びつけ）するために使用されま\nす。"
           },
           {
             "source_id": "p152-b08",
             "start": 0,
-            "end": 108,
+            "end": 152,
             "role": "meaning",
-            "text": "この例では、Controller の引数 UserForm userForm を Spring MVC が userForm の名前でモデルに用意します。フォーム送信時には、入力値が対応するプロパティに格納されます。"
+            "text": "formタグに記述することで、フォームの入力フィールドの値が、UserForm オブジェクトの対応\nするプロパティに自動的に格納されます。\nつまり、Controller のメソッド内でModel にデータを格納しなくても、Form タグの中で、\nThymeleaf 上でデータを受け取れるということです。"
           },
           {
             "source_id": "p152-b09",
             "start": 0,
-            "end": 88,
+            "end": 107,
             "role": "meaning",
-            "text": "th:field=\"*{empId}\" のような選択式は、選んだオブジェクトの中を参照します。フォーム内の *{empId} は、userForm の empId を指します。"
+            "text": "フォーム内では、*{...}という選択式を使用して、userForm オブジェクトのプロパティに簡潔にア\nクセスできます。userForm.empId ではなく、*{empId}だけでアクセスできるようになります。"
           }
         ],
         "word_paragraph_breaks": [
-          59,
-          169
+          108,
+          262
         ],
-        "word_line_breaks": []
+        "word_line_breaks": [
+          178
+        ],
+        "editor_ignored_line_breaks": [
+          178
+        ]
       }
     ],
     "source_texts": {
       "p152-b06": "・4 行目 th:object=\"${userForm}\":",
-      "p152-b07": "th:object=\"${userForm}\" で、フォームが参照する UserForm オブジェクトを選びます。",
-      "p152-b08": "この例では、Controller の引数 UserForm userForm を Spring MVC が userForm の名前でモデルに用意します。フォーム送信時には、入力値が対応するプロパティに格納されます。",
-      "p152-b09": "th:field=\"*{empId}\" のような選択式は、選んだオブジェクトの中を参照します。フォーム内の *{empId} は、userForm の empId を指します。"
+      "p152-b07": "th:object 属性は、「選択対象オブジェクト」と呼ばれ、フォームのデータをController のオブ\nジェクト（この場合は UserForm オブジェクト）にバインド（結びつけ）するために使用されま\nす。",
+      "p152-b08": "formタグに記述することで、フォームの入力フィールドの値が、UserForm オブジェクトの対応\nするプロパティに自動的に格納されます。\nつまり、Controller のメソッド内でModel にデータを格納しなくても、Form タグの中で、\nThymeleaf 上でデータを受け取れるということです。",
+      "p152-b09": "フォーム内では、*{...}という選択式を使用して、userForm オブジェクトのプロパティに簡潔にア\nクセスできます。userForm.empId ではなく、*{empId}だけでアクセスできるようになります。"
     },
     "source_pages": [
       152

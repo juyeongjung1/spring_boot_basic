@@ -1227,19 +1227,25 @@ public String showLoginView4(UserForm userForm) {
 
 ::: {#p152-b07 .paragraph}
 
-[`th:object="${userForm}"` で、フォームが参照する UserForm オブジェクトを選びます。]{.s009}
+[th:object 属性は、]{.s009}[「選択対象オブジェクト」]{.s010}[と呼ばれ、フォームのデータをController のオブ]{.s009}\
+[ジェクト（この場合は UserForm オブジェクト）にバインド（結びつけ）するために使用されま]{.s009}\
+[す。]{.s009}
 
 :::
 
 ::: {#p152-b08 .paragraph}
 
-[この例では、Controller の引数 UserForm userForm を Spring MVC が userForm の名前でモデルに用意します。フォーム送信時には、入力値が対応するプロパティに格納されます。]{.s009}
+[formタグに記述することで、フォームの入力フィールドの値が、UserForm オブジェクトの対応]{.s010}\
+[するプロパティに自動的に格納されます。]{.s010}\
+[つまり、Controller のメソッド内でModel にデータを格納しなくても、Form タグの中で、]{.s010}\
+[Thymeleaf 上でデータを受け取れるということです。]{.s010}
 
 :::
 
 ::: {#p152-b09 .paragraph}
 
-[`th:field="*{empId}"` のような選択式は、選んだオブジェクトの中を参照します。フォーム内の `*{empId}` は、userForm の empId を指します。]{.s009}
+[フォーム内では、]{.s009}[\*\{...\}]{.s010}[という選択式を使用して、userForm オブジェクトのプロパティに簡潔にア]{.s009}\
+[クセスできます。]{.s009}[userForm.empId ではなく、\*\{empId\}だけでアクセスできるように]{.s010}[なります。]{.s009}
 
 :::
 
