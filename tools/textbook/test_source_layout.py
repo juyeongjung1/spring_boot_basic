@@ -118,7 +118,7 @@ class SourceLayoutTests(unittest.TestCase):
                         for name in ('title', 'intro', 'dependency', 'rules', 'form', 'messages',
                                      'insert-title', 'insert-intro', 'insert', 'open',
                                      'update-title', 'update-intro', 'update',
-                                     'view-title', 'view-intro', 'insert-view', 'update-view', 'check'))
+                                     'view-title', 'view-intro', 'insert-view', 'selection', 'update-view', 'check'))
         expected.update(('07', 'revision-grid-flex-' + name)
                         for name in ('title', 'intro', 'code', 'note'))
         expected.update(('appendix-b', 'revision-errors-' + name) for name in errors)
@@ -143,6 +143,12 @@ class SourceLayoutTests(unittest.TestCase):
         self.assertEqual(start['page'], end['page'])
         self.assertGreater(end['y'], start['y'])
         self.assertAlmostEqual(start['x'], 85.104, delta=.02)
+
+    def test_validation_update_matches_distributed_template(self):
+        templates = ROOT / 'projects/spring_answer/spring_answer_6/src/main/resources/templates'
+        sample = (templates / 'product/validation_update.html').read_text(encoding='utf-8')
+        listing = self.chapters['06']['current']['revision-category-validation-update-view']
+        self.assertEqual(listing['text'], sample.rstrip('\n'))
 
     def test_all_figures_keep_the_source_left_edge_and_one_page(self):
         modes = Counter()

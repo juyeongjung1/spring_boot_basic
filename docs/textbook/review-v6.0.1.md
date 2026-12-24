@@ -13,7 +13,7 @@
 | [本冊 117ページ](../../output/html/v6.0.1/textbook.html#page-117) | — | 検索メソッドの先頭を半角の `f` に直し、`findByNameOrPriceAndId` としました。 |
 | [本冊 118ページ](../../output/html/v6.0.1/textbook.html#page-118) | [36枚目](../../output/html/v6.0.1/slides.html#slide-p103-f38) | 表の書式を `countBy[フィールド名][条件]` に直し、[第3章の完成コード](../../projects/spring_answer/spring_answer_3/src/main/java/jp/co/trainocate/answer/repository/ProductRepository.java)の `countByPriceLessThan` とそろえました。本文の「普通のSELECT文のとは」から余分な「の」を取りました。 |
 | [本冊 170ページ](../../output/html/v6.0.1/textbook.html#page-170) | [45枚目](../../output/html/v6.0.1/slides.html#slide-p142-f07) | [本冊 172ページ](../../output/html/v6.0.1/textbook.html#page-172)と[第4章の完成コード](../../projects/spring_answer/spring_answer_4/src/main/java/jp/co/trainocate/answer/controller/LoginController.java)に合わせて、`loginSession` を `/login2` で受け付け、`findByEmpIdAndPassword` で検索する例に直しました。該当者がいなければログイン画面に戻り、見つかったときだけセッションに保存します。 |
-| [本冊 265ページ](../../output/html/v6.0.1/textbook.html#page-265) | [65枚目](../../output/html/v6.0.1/slides.html#slide-p225-f16) | 図の「フィール名」を「フィールド名」に直しました。 |
+| [本冊 266ページ](../../output/html/v6.0.1/textbook.html#page-266) | [65枚目](../../output/html/v6.0.1/slides.html#slide-p225-f16) | 図の「フィール名」を「フィールド名」に直しました。 |
 | [本冊 288ページ](../../output/html/v6.0.1/textbook.html#page-288) | [70枚目](../../output/html/v6.0.1/slides.html#slide-p245-f05) | 見出しを「Bootstrapの導入方法」に直しました。CSSとJavaScriptのCDNのバージョンは[本冊 292ページ](../../output/html/v6.0.1/textbook.html#page-292)と[配布コード](../../projects/spring_answer/spring_answer_7/src/main/resources/templates/bootstrap_setup.html)に合わせて `5.3.8` に統一し、HTMLコメントの開始記号を `<!--` に直しました。 |
 | [本冊 322ページ](../../output/html/v6.0.1/textbook.html#page-322) | [74枚目](../../output/html/v6.0.1/slides.html#slide-p272-f27) | [本冊 328ページ](../../output/html/v6.0.1/textbook.html#page-328)と[配布サンプル](../../projects/spring_answer/spring_answer_7/src/main/resources/templates/form_sample2.html)に合わせ、セレクトメニューを `form-select` に直しました。テキストとパスワードには引き続き `form-control` を使います。 |
 
@@ -43,7 +43,7 @@
 - [本冊 86ページ](../../output/html/v6.0.1/textbook.html#page-86)・[29枚目](../../output/html/v6.0.1/slides.html#slide-p077-f13) の右下は、元のエンティティの画像を使っています。クラス名と主キーの型が赤枠の対象です。途中まで見える `@GeneratedValue` の全体は [28枚目](../../output/html/v6.0.1/slides.html#slide-p072-f09) で確認できます。
 - [本冊 96ページ](../../output/html/v6.0.1/textbook.html#page-96)・[32枚目](../../output/html/v6.0.1/slides.html#slide-p085-f18) は、赤い矢印が商品名や金額を隠さないように「代入」の3本を左側に寄せました。データベースの先頭行と、リストの0番目の対応を確認してください。
 - [本冊 118ページ](../../output/html/v6.0.1/textbook.html#page-118)・[36枚目](../../output/html/v6.0.1/slides.html#slide-p103-f38) と [本冊 189ページ](../../output/html/v6.0.1/textbook.html#page-189)・[47枚目](../../output/html/v6.0.1/slides.html#slide-p157-f18) は一覧表を1枚に収めています。とくに右端の使用例を、実際の投影距離で確認してください。
-- [本冊 262ページ](../../output/html/v6.0.1/textbook.html#page-262)・[64枚目](../../output/html/v6.0.1/slides.html#slide-p222-f15) では、長いメソッド名とJPQLを比較する3点の元画像を掲載しています。上段の長いメソッドは[本冊 264ページ](../../output/html/v6.0.1/textbook.html#page-264)の折り返し表示でも確認できます。
+- [本冊 263ページ](../../output/html/v6.0.1/textbook.html#page-263)・[64枚目](../../output/html/v6.0.1/slides.html#slide-p222-f15) では、長いメソッド名とJPQLを比較する3点の元画像を掲載しています。上段の長いメソッドは[本冊 265ページ](../../output/html/v6.0.1/textbook.html#page-265)の折り返し表示でも確認できます。
 
 ## 書式と表記の確認箇所
 
@@ -67,7 +67,7 @@
 
 初回の移行で減った40ページの内訳は本冊34ページと演習6ページです。16:9の図は同じ幅で高さが低くなります。演習でも段落間隔や改ページの変化がありました。今回は元の段落の間隔とコードの枠を復元し、見出しやヒントを説明から切り離さないように改ページしています。
 
-両面印刷用に、本冊の6・158・280・342ページ、演習の46ページは白紙です。本冊の14・32・70・160・196・226・282ページは章扉の裏で、章名とページ番号だけを載せています。
+両面印刷用に、本冊の6・158・342ページ、演習の46ページは白紙です。本冊の14・32・70・160・196・226・282ページは章扉の裏で、章名とページ番号だけを載せています。
 
 ## 旧版65枚と本冊の対応
 
@@ -128,9 +128,9 @@
 | 203 | 外部参照を用いた検索 | [61枚目](../../output/html/v6.0.1/slides.html#slide-p203-f04) | [本冊 237ページ](../../output/html/v6.0.1/textbook.html#page-237) |
 | 208 | 【参考】 検索結果のエラーハンドリング | [62枚目](../../output/html/v6.0.1/slides.html#slide-p208-f06) | [本冊 243ページ](../../output/html/v6.0.1/textbook.html#page-243) |
 | 213 | 外部参照付きのデータ登録 | [63枚目](../../output/html/v6.0.1/slides.html#slide-p213-f10) | [本冊 248ページ](../../output/html/v6.0.1/textbook.html#page-248) |
-| 222 | 複雑なSQL文の操作方法 | [64枚目](../../output/html/v6.0.1/slides.html#slide-p222-f15) | [本冊 262ページ](../../output/html/v6.0.1/textbook.html#page-262) |
-| 225 | JPQLの基本構文 | [65枚目](../../output/html/v6.0.1/slides.html#slide-p225-f16) | [本冊 265ページ](../../output/html/v6.0.1/textbook.html#page-265) |
-| 236 | 章のまとめ | [66枚目](../../output/html/v6.0.1/slides.html#slide-p236-f19) | [本冊 279ページ](../../output/html/v6.0.1/textbook.html#page-279) |
+| 222 | 複雑なSQL文の操作方法 | [64枚目](../../output/html/v6.0.1/slides.html#slide-p222-f15) | [本冊 263ページ](../../output/html/v6.0.1/textbook.html#page-263) |
+| 225 | JPQLの基本構文 | [65枚目](../../output/html/v6.0.1/slides.html#slide-p225-f16) | [本冊 266ページ](../../output/html/v6.0.1/textbook.html#page-266) |
+| 236 | 章のまとめ | [66枚目](../../output/html/v6.0.1/slides.html#slide-p236-f19) | [本冊 280ページ](../../output/html/v6.0.1/textbook.html#page-280) |
 | 240 | 章の概要 | [68枚目](../../output/html/v6.0.1/slides.html#slide-p240-f01) | [本冊 283ページ](../../output/html/v6.0.1/textbook.html#page-283) |
 | 241 | Bootstrapとは | [69枚目](../../output/html/v6.0.1/slides.html#slide-p241-f02) | [本冊 284ページ](../../output/html/v6.0.1/textbook.html#page-284) |
 | 245 | Bootstrapの導入方法 | [70枚目](../../output/html/v6.0.1/slides.html#slide-p245-f05) | [本冊 288ページ](../../output/html/v6.0.1/textbook.html#page-288) |

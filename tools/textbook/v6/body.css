@@ -29,6 +29,11 @@
 .paper > main > .minor[data-ids="p179-b05"] { margin-top: 24pt; }
 /* th:object の解説と図4.3.2を同じページに収める。 */
 .paper .code-card[data-ids~="p152-b05"] :is(.line-number, .source-code) { line-height: 12pt; }
+/* validation_update.html の先頭から閉じタグまでを1ページに収める。 */
+.paper .code-card[data-ids="revision-category-validation-update-view"] :is(.line-number, .source-code) {
+  line-height: 14pt;
+  letter-spacing: -.14pt;
+}
 .paper > main > figure[data-ids="p198-f03"] img { max-width: 408pt; }
 .paper > main > .path { font-family: var(--code); }
 .paper .items .item { margin-bottom: 6pt; }

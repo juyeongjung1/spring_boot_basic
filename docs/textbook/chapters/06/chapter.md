@@ -1904,18 +1904,77 @@ public String updateProduct(@Valid ProductForm productForm,
 
 :::
 
+::: {#revision-category-validation-selection .paragraph}
+
+[更新画面では、なぜ登録済みのカテゴリが最初から選ばれるのでしょうか。]{.s010}
+
+[上の15行目も次ページの31行目も、]{.s009}[`<select th:field="*{categoryId}">`]{.s010}[です。]{.s009}
+
+[違うのは、画面を開くときに]{.s009}[ProductFormのcategoryIdに入っている値]{.s010}[です。]{.s009}
+
+[登録画面では、categoryIdが空なので「選択してください」と表示されます。]{.s009}
+
+[「ノートパソコン」の更新画面では、showUpdateFormがcategoryIdに2を入れます。]{.s009}
+
+[Thymeleafは、]{.s009}[th:fieldが参照する値と各`<option>`のth:valueを比較]{.s010}[します。]{.s009}
+
+[この例では、値が2の「コンピュータ」が最初から選択されます。]{.s009}
+
+[カテゴリを「冷蔵庫」に変え、価格にabcと入力して［保存］をクリックしてみましょう。]{.s009}
+
+[入力エラーで画面に戻っても、]{.s009}[選び直した「冷蔵庫」]{.s010}[が表示されます。]{.s009}
+
+[部署番号のプロパティがdeptnoなら、]{.s009}[`<select th:field="*{deptno}">`]{.s010}[と書きます。]{.s009}
+
+:::
+
 ::: {#revision-category-validation-update-view .code filename="…/templates/product/validation_update.html"}
 
 ```xml
-<form th:action="@{/product/validation/update}"
-      th:object="${productForm}" method="post">
-    <p>
-        <label for="id">商品番号</label>
-        <input type="text" th:field="*{id}" readonly>
-        <span class="error" th:errors="*{id}"></span>
-    </p>
-    <!-- 以降は登録フォームと同じ -->
-</form>
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品情報修正</title>
+    <style>.error { color: #a1261e; }</style>
+</head>
+<body>
+    <h1>商品情報修正</h1>
+
+    <form th:action="@{/product/validation/update}"
+          th:object="${productForm}" method="post">
+        <p>
+            <label for="id">商品番号</label>
+            <input type="text" th:field="*{id}" readonly>
+            <span class="error" th:errors="*{id}"></span>
+        </p>
+        <p>
+            <label for="name">商品名</label>
+            <input type="text" th:field="*{name}">
+            <span class="error" th:errors="*{name}"></span>
+        </p>
+        <p>
+            <label for="price">商品価格</label>
+            <input type="text" th:field="*{price}">
+            <span class="error" th:errors="*{price}"></span>
+        </p>
+        <p>
+            <label>カテゴリ
+                <select th:field="*{categoryId}">
+                    <option value="">選択してください</option>
+                    <option th:each="category : ${categories}"
+                            th:value="${category.id}"
+                            th:text="${category.name}"></option>
+                </select>
+            </label>
+            <span class="error" th:errors="*{categoryId}"></span>
+        </p>
+        <button type="submit">保存</button>
+    </form>
+    <a th:href="@{/product/findAll}">商品一覧へ</a>
+</body>
+</html>
 ```
 
 :::
